@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { VegaPaperError } from "../src/core/errors";
+import { JikuError } from "../src/core/errors";
 import type { ScalingLawRequest } from "../src/core/template";
 import { buildScalingLawSpec } from "../src/core/templates/scaling-law";
 
@@ -109,7 +109,7 @@ describe("buildScalingLawSpec", () => {
 
   test("rejects fields missing from the CSV header", () => {
     expect(() => buildScalingLawSpec(createRequest({ colorField: "missing" }))).toThrow(
-      new VegaPaperError('Field "missing" was not found.'),
+      new JikuError('Field "missing" was not found.'),
     );
   });
 });

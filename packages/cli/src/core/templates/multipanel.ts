@@ -1,5 +1,5 @@
 import { isAbsolute, relative, resolve } from "node:path";
-import { VegaPaperError } from "../errors";
+import { JikuError } from "../errors";
 import type { JsonObject } from "../spec";
 
 export type MultipanelLayout = "hconcat" | "vconcat";
@@ -19,7 +19,7 @@ const VEGA_LITE_SCHEMA = "https://vega.github.io/schema/vega-lite/v6.json";
 
 export function buildMultipanelSpec(request: MultipanelRequest): JsonObject {
   if (request.panels.length < 2) {
-    throw new VegaPaperError(
+    throw new JikuError(
       "The multipanel template requires at least two panels. Pass --panel twice or more.",
     );
   }

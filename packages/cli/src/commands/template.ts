@@ -1,6 +1,6 @@
 import { dirname, extname } from "node:path";
 import type { Command } from "commander";
-import { VegaPaperError } from "../core/errors";
+import { JikuError } from "../core/errors";
 import {
   buildTemplateFigureMeta,
   type FigureMeta,
@@ -121,7 +121,7 @@ export function registerTemplateCommand(
 
         if (template === "multipanel") {
           if (inputPath !== undefined) {
-            throw new VegaPaperError(
+            throw new JikuError(
               "The multipanel template does not take a <data> argument. Pass panels with --panel <spec-path>:<label>[:<title>].",
             );
           }
@@ -136,11 +136,11 @@ export function registerTemplateCommand(
         }
 
         if (inputPath === undefined) {
-          throw new VegaPaperError("Missing required argument <data>.");
+          throw new JikuError("Missing required argument <data>.");
         }
 
         if ((options.panel ?? []).length > 0 || options.layout !== undefined) {
-          throw new VegaPaperError(
+          throw new JikuError(
             'The "--panel" and "--layout" options are only valid with the multipanel template.',
           );
         }
@@ -315,7 +315,7 @@ export function buildTemplateRequest(
   }
 
   if (template === "multipanel") {
-    throw new VegaPaperError(
+    throw new JikuError(
       "The multipanel template is handled separately and does not use CSV input.",
     );
   }
@@ -340,7 +340,7 @@ function parseBandwidthFactor(value: string | undefined): number | undefined {
   const numericValue = Number(value);
 
   if (!Number.isFinite(numericValue) || numericValue <= 0) {
-    throw new VegaPaperError(
+    throw new JikuError(
       `Invalid value "${value}" for --bandwidth. Expected a positive finite number.`,
     );
   }
@@ -464,7 +464,7 @@ function rejectUnsupportedOptions(template: TemplateName, options: TemplateComma
 
   for (const key of Object.keys(TEMPLATE_OPTION_FLAGS) as TemplateOptionKey[]) {
     if (options[key] !== undefined && !allowed.includes(key)) {
-      throw new VegaPaperError(
+      throw new JikuError(
         `The "${TEMPLATE_OPTION_FLAGS[key]}" option is not supported by template "${template}".`,
       );
     }
@@ -477,13 +477,13 @@ function resolveTemplateOutputs(options: TemplateCommandOptions): string {
     options.specOut ?? (outputPath === undefined ? undefined : toSiblingSpecPath(outputPath));
 
   if (specOutputPath === undefined) {
-    throw new VegaPaperError(
+    throw new JikuError(
       'Missing output destination. Use "--spec-out <path>" and/or "--out <path>".',
     );
   }
 
   if (options.theme !== undefined && outputPath === undefined) {
-    throw new VegaPaperError('The "--theme" option requires "--out <path>".');
+    throw new JikuError('The "--theme" option requires "--out <path>".');
   }
 
   if (outputPath !== undefined) {
@@ -495,11 +495,11 @@ function resolveTemplateOutputs(options: TemplateCommandOptions): string {
         scale: options.scale,
       });
     } catch (error) {
-      if (error instanceof VegaPaperError) {
+      if (error instanceof JikuError) {
         throw error;
       }
 
-      throw new VegaPaperError(
+      throw new JikuError(
         error instanceof Error ? error.message : "Invalid render output options.",
       );
     }
@@ -512,7 +512,7 @@ async function readTemplateCsv(inputPath: string): Promise<TemplateTable> {
   const extension = extname(inputPath).toLowerCase();
 
   if (extension !== ".csv") {
-    throw new VegaPaperError(
+    throw new JikuError(
       `Unsupported input format "${extension}". Template input must be a .csv file.`,
     );
   }
@@ -520,17 +520,17 @@ async function readTemplateCsv(inputPath: string): Promise<TemplateTable> {
   const file = Bun.file(inputPath);
 
   if (!(await file.exists())) {
-    throw new VegaPaperError(`CSV file not found or unreadable: ${inputPath}`);
+    throw new JikuError(`CSV file not found or unreadable: ${inputPath}`);
   }
 
   try {
     return parseCsv(await file.text());
   } catch (error) {
-    if (error instanceof VegaPaperError) {
+    if (error instanceof JikuError) {
       throw error;
     }
 
-    throw new VegaPaperError(`CSV file not found or unreadable: ${inputPath}`);
+    throw new JikuError(`CSV file not found or unreadable: ${inputPath}`);
   }
 }
 
@@ -539,7 +539,7 @@ function parseAxisScale(value: string | undefined): TemplateAxisScale | undefine
     return value;
   }
 
-  throw new VegaPaperError(`Invalid value "${value}" for --x-scale. Expected one of: linear, log.`);
+  throw new JikuError(`Invalid value "${value}" for --x-scale. Expected one of: linear, log.`);
 }
 
 function parseFrontierMode(value: string | undefined): "max-y-min-x" | undefined {
@@ -547,7 +547,7 @@ function parseFrontierMode(value: string | undefined): "max-y-min-x" | undefined
     return value;
   }
 
-  throw new VegaPaperError(`Invalid value "${value}" for --frontier. Expected: max-y-min-x.`);
+  throw new JikuError(`Invalid value "${value}" for --frontier. Expected: max-y-min-x.`);
 }
 
 function parseFitMethod(value: string | undefined): "regression" | undefined {
@@ -555,7 +555,7 @@ function parseFitMethod(value: string | undefined): "regression" | undefined {
     return value;
   }
 
-  throw new VegaPaperError(`Invalid value "${value}" for --fit. Expected: regression.`);
+  throw new JikuError(`Invalid value "${value}" for --fit. Expected: regression.`);
 }
 
 function parseEce(value: string | undefined): number | undefined {
@@ -566,7 +566,7 @@ function parseEce(value: string | undefined): number | undefined {
   const numericValue = Number(value);
 
   if (!Number.isFinite(numericValue) || numericValue < 0) {
-    throw new VegaPaperError(
+    throw new JikuError(
       `Invalid value "${value}" for --ece. Expected a finite non-negative number.`,
     );
   }
@@ -576,7 +576,7 @@ function parseEce(value: string | undefined): number | undefined {
 
 function requireOption(value: string | undefined, flag: string): string {
   if (value === undefined || value === "") {
-    throw new VegaPaperError(`Missing required option ${flag}.`);
+    throw new JikuError(`Missing required option ${flag}.`);
   }
 
   return value;
@@ -590,26 +590,26 @@ function parsePositiveDimension(value: string | undefined, flag: string): number
   const numericValue = Number(value);
 
   if (!Number.isFinite(numericValue) || numericValue <= 0) {
-    throw new VegaPaperError(`Invalid value for ${flag}. Expected a positive finite number.`);
+    throw new JikuError(`Invalid value for ${flag}. Expected a positive finite number.`);
   }
 
   return numericValue;
 }
 
-function toSpecWriteError(specOutputPath: string, error: unknown): VegaPaperError {
-  if (error instanceof VegaPaperError) {
+function toSpecWriteError(specOutputPath: string, error: unknown): JikuError {
+  if (error instanceof JikuError) {
     return error;
   }
 
-  return new VegaPaperError(`Could not write generated spec to ${specOutputPath}.`);
+  return new JikuError(`Could not write generated spec to ${specOutputPath}.`);
 }
 
-function toMetaWriteError(metaOutputPath: string, error: unknown): VegaPaperError {
-  if (error instanceof VegaPaperError) {
+function toMetaWriteError(metaOutputPath: string, error: unknown): JikuError {
+  if (error instanceof JikuError) {
     return error;
   }
 
-  return new VegaPaperError(`Could not write figure meta to ${metaOutputPath}.`);
+  return new JikuError(`Could not write figure meta to ${metaOutputPath}.`);
 }
 
 export type ParsedPanelOption = {
@@ -622,7 +622,7 @@ export function parsePanelOption(value: string): ParsedPanelOption {
   const parts = value.split(":");
 
   if (parts.length < 2) {
-    throw new VegaPaperError(
+    throw new JikuError(
       `Invalid --panel value "${value}". Expected <spec-path>:<label>[:<title>].`,
     );
   }
@@ -630,9 +630,7 @@ export function parsePanelOption(value: string): ParsedPanelOption {
   const [specPath = "", label = "", ...titleParts] = parts;
 
   if (specPath === "" || label === "") {
-    throw new VegaPaperError(
-      `Invalid --panel value "${value}". Spec path and label must be non-empty.`,
-    );
+    throw new JikuError(`Invalid --panel value "${value}". Spec path and label must be non-empty.`);
   }
 
   const title = titleParts.join(":");
@@ -653,9 +651,7 @@ export function parseMultipanelLayout(value: string | undefined): MultipanelLayo
     return "vconcat";
   }
 
-  throw new VegaPaperError(
-    `Invalid value "${value}" for --layout. Expected one of: hconcat, vconcat.`,
-  );
+  throw new JikuError(`Invalid value "${value}" for --layout. Expected one of: hconcat, vconcat.`);
 }
 
 function collectPanelValues(value: string, previous: string[]): string[] {
@@ -676,7 +672,7 @@ async function runMultipanelTemplate(
   const panelValues = options.panel ?? [];
 
   if (panelValues.length < 2) {
-    throw new VegaPaperError("The multipanel template requires at least two --panel values.");
+    throw new JikuError("The multipanel template requires at least two --panel values.");
   }
 
   const layout = parseMultipanelLayout(options.layout);
@@ -689,7 +685,7 @@ async function runMultipanelTemplate(
     const panelSpec = await loadJsonSpec(parsed.specPath);
 
     if (detectSpecType(panelSpec) !== "vega-lite") {
-      throw new VegaPaperError(
+      throw new JikuError(
         `Multipanel panels must be Vega-Lite specs. Not Vega-Lite: ${parsed.specPath}`,
       );
     }

@@ -2,12 +2,12 @@
 
 Compute-performance curve for foundation-model papers: x is a compute or capacity metric (FLOPs, parameters, tokens) on a log scale, y is loss or a quality score, one series per model family.
 
-Conventions: for loss-style metrics lower is better and the curve slopes down; for score-style metrics higher is better and the curve slopes up. VegaPaper does not invert axes automatically — if you want an inverted loss axis, edit the committed spec explicitly so the figure is never silently flipped.
+Conventions: for loss-style metrics lower is better and the curve slopes down; for score-style metrics higher is better and the curve slopes up. Jiku does not invert axes automatically — if you want an inverted loss axis, edit the committed spec explicitly so the figure is never silently flipped.
 
 `--fit regression` overlays a dashed Vega-Lite regression trend per family. With `--x-scale log` the fit uses `method: "log"` (linear in log-x, the usual scaling-law reading); without it the fit is `method: "linear"`.
 
 ```bash
-vega-paper template scaling-law examples/scaling-law/data.csv \
+jiku template scaling-law examples/scaling-law/data.csv \
   --x flops \
   --y loss \
   --color family \
@@ -22,7 +22,7 @@ The default 360×240 size stays readable at single-column paper width; pass `--w
 ## Render
 
 ```bash
-vega-paper render examples/scaling-law/chart.vl.json \
+jiku render examples/scaling-law/chart.vl.json \
   --theme paper-clean \
   --format svg \
   --out examples/scaling-law/output.svg

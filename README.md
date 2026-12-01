@@ -1,4 +1,4 @@
-# VegaPaper
+# Jiku
 
 CLI for building publication-ready figures from CSV/JSON with [Vega-Lite](https://vega.github.io/vega-lite/). Generate specs with `infer`, apply paper themes, lint for common figure issues, and render to SVG, PNG, or PDF.
 
@@ -9,24 +9,24 @@ CLI for building publication-ready figures from CSV/JSON with [Vega-Lite](https:
 
 ## Install
 
-Install `vega-paper` to `~/.local/bin` (includes Vega CLI shims for svg/png/pdf):
+Install `jiku` to `~/.local/bin` (includes Vega CLI shims for svg/png/pdf):
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/nishide-dev/vega-paper/main/scripts/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/nishide-dev/jiku/main/scripts/install.sh | bash
 ```
 
 Open a new shell (or add `~/.local/bin` to your PATH), then verify:
 
 ```bash
-vega-paper doctor
+jiku doctor
 ```
 
-The installer downloads **GitHub Release** tarballs for your platform ([latest release](https://github.com/nishide-dev/vega-paper/releases/latest)).
+The installer downloads **GitHub Release** tarballs for your platform ([latest release](https://github.com/nishide-dev/jiku/releases/latest)).
 
 Pin a version:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/nishide-dev/vega-paper/main/scripts/install.sh | bash -s -- --version 0.2.0
+curl -fsSL https://raw.githubusercontent.com/nishide-dev/jiku/main/scripts/install.sh | bash -s -- --version 0.2.0
 ```
 
 Develop from a clone or a locally built tarball:
@@ -34,7 +34,7 @@ Develop from a clone or a locally built tarball:
 ```bash
 bash scripts/install.sh --from-repo
 bash scripts/build-release-tarball.sh --version 0.1.3 --target darwin-arm64
-bash scripts/install.sh --from-tarball dist/release/vega-paper-0.1.3-darwin-arm64.tar.gz
+bash scripts/install.sh --from-tarball dist/release/jiku-0.1.3-darwin-arm64.tar.gz
 ```
 
 ## Development setup
@@ -48,7 +48,7 @@ bun test
 After install (`bash scripts/install.sh --from-repo` for contributors):
 
 ```bash
-vega-paper --help
+jiku --help
 ```
 
 ## Quick start
@@ -95,19 +95,19 @@ Regenerate: `bun run render:gallery`
 Example:
 
 ```bash
-vega-paper infer data.csv \
+jiku infer data.csv \
   --chart line \
   --x epoch \
   --y f1 \
   --color model \
   --spec-out figures/f1.vl.json
 
-vega-paper render figures/f1.vl.json \
+jiku render figures/f1.vl.json \
   --theme paper-clean \
   --format svg \
   --out figures/f1.svg
 
-vega-paper lint figures/f1.vl.json --profile paper
+jiku lint figures/f1.vl.json --profile paper
 ```
 
 ### `template` highlights
@@ -117,7 +117,7 @@ vega-paper lint figures/f1.vl.json --profile paper
 - **`multipanel`:** composes existing `.vl.json` files with `--panel <spec>:<label>[:<title>]` (repeatable); no CSV argument
 
 ```bash
-vega-paper template scaling-law examples/scaling-law/data.csv \
+jiku template scaling-law examples/scaling-law/data.csv \
   --x flops \
   --y loss \
   --x-scale log \
@@ -138,8 +138,8 @@ See [`examples/`](examples/) for copy-paste commands. Regenerate infer-based spe
 Default for papers is **SVG** (canonical, diff-friendly). Use **PDF** for LaTeX submission and **PNG** for README or slides.
 
 ```bash
-vega-paper render chart.vl.json --format pdf --out figure.pdf
-vega-paper render chart.vl.json --out figure.png --scale 2
+jiku render chart.vl.json --format pdf --out figure.pdf
+jiku render chart.vl.json --out figure.png --scale 2
 ```
 
 `infer --out` accepts `.svg`, `.png`, or `.pdf` with the same `--format` / `--scale` options.
@@ -149,7 +149,7 @@ vega-paper render chart.vl.json --out figure.png --scale 2
 Pass a path to a theme JSON file instead of a built-in name:
 
 ```bash
-vega-paper render chart.vl.json \
+jiku render chart.vl.json \
   --theme path/to/theme.json \
   --format svg \
   --out figure.svg
@@ -159,16 +159,16 @@ Format and example: [`examples/custom-theme/`](examples/custom-theme/) and [`doc
 
 ## AI Skill
 
-Agents can follow [`skills/vega-paper/SKILL.md`](skills/vega-paper/SKILL.md) for infer-first workflows, lint revision loops, and figure meta sidecars.
+Agents can follow [`skills/jiku/SKILL.md`](skills/jiku/SKILL.md) for infer-first workflows, lint revision loops, and figure meta sidecars.
 
 | Reference | Topic |
 |-----------|-------|
-| [chart-selection.md](skills/vega-paper/references/chart-selection.md) | Chart types, decision guide, modifiers |
-| [theme-catalog.md](skills/vega-paper/references/theme-catalog.md) | Built-in themes and selection |
-| [paper-style-guide.md](skills/vega-paper/references/paper-style-guide.md) | Lint profiles, sizes, LaTeX notes |
-| [vega-lite-patterns.md](skills/vega-paper/references/vega-lite-patterns.md) | Hand-written specs and `render` |
+| [chart-selection.md](skills/jiku/references/chart-selection.md) | Chart types, decision guide, modifiers |
+| [theme-catalog.md](skills/jiku/references/theme-catalog.md) | Built-in themes and selection |
+| [paper-style-guide.md](skills/jiku/references/paper-style-guide.md) | Lint profiles, sizes, LaTeX notes |
+| [vega-lite-patterns.md](skills/jiku/references/vega-lite-patterns.md) | Hand-written specs and `render` |
 
-All agent workflows use the installed `vega-paper` CLI — see `SKILL.md` for copy-paste commands.
+All agent workflows use the installed `jiku` CLI — see `SKILL.md` for copy-paste commands.
 
 ## Development
 
@@ -184,14 +184,14 @@ All agent workflows use the installed `vega-paper` CLI — see `SKILL.md` for co
 | `bun run template:examples` | Regenerate template-generated example specs |
 | `bun run render:gallery` | Regenerate README gallery PNGs |
 
-Note: `bun run check` is **code** quality (Biome). `vega-paper lint` is **figure spec** quality (Vega-Lite).
+Note: `bun run check` is **code** quality (Biome). `jiku lint` is **figure spec** quality (Vega-Lite).
 
 ## Repository layout
 
 ```text
-packages/cli/      vega-paper CLI
+packages/cli/      jiku CLI
 packages/themes/   eight built-in themes (paper, ACL, NeurIPS, shadcn, nature, poster, monochrome)
-skills/            agent skills (vega-paper workflow)
+skills/            agent skills (jiku workflow)
 examples/          sample data, reference specs, and READMEs
 docs/              product roadmap and founding design (`roadmap.md`, `initial-design.md`)
 docs/superpowers/  design specs and implementation plans
@@ -199,4 +199,4 @@ docs/superpowers/  design specs and implementation plans
 
 ## License
 
-See repository defaults. Current release: [v0.2.0](https://github.com/nishide-dev/vega-paper/releases/tag/v0.2.0).
+See repository defaults. Current release: [v0.2.0](https://github.com/nishide-dev/jiku/releases/tag/v0.2.0).

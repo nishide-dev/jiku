@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { VegaPaperError } from "../src/core/errors";
+import { JikuError } from "../src/core/errors";
 import type { EcdfRequest } from "../src/core/template";
 import { buildEcdfSpec, uniqueDerivedFieldName } from "../src/core/templates/ecdf";
 
@@ -121,7 +121,7 @@ describe("buildEcdfSpec", () => {
   });
 
   test("rejects unknown fields", () => {
-    expect(() => buildEcdfSpec(createRequest({ xField: "missing" }))).toThrow(VegaPaperError);
-    expect(() => buildEcdfSpec(createRequest({ colorField: "missing" }))).toThrow(VegaPaperError);
+    expect(() => buildEcdfSpec(createRequest({ xField: "missing" }))).toThrow(JikuError);
+    expect(() => buildEcdfSpec(createRequest({ colorField: "missing" }))).toThrow(JikuError);
   });
 });

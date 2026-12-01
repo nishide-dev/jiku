@@ -15,7 +15,7 @@ Both use `--chart bar`; only the field roles change.
 ## Ablation study
 
 ```bash
-vega-paper infer examples/ablation-bar/data.csv \
+jiku infer examples/ablation-bar/data.csv \
   --chart bar \
   --x component \
   --y score \
@@ -29,7 +29,7 @@ vega-paper infer examples/ablation-bar/data.csv \
 ## Grouped benchmark bar
 
 ```bash
-vega-paper infer examples/ablation-bar/grouped.csv \
+jiku infer examples/ablation-bar/grouped.csv \
   --chart bar \
   --x dataset \
   --y score \
@@ -45,7 +45,7 @@ Vega-Lite stacks bars that share an x position, so this variant renders methods 
 ## Render
 
 ```bash
-vega-paper render examples/ablation-bar/chart.vl.json \
+jiku render examples/ablation-bar/chart.vl.json \
   --theme paper-clean \
   --format svg \
   --out examples/ablation-bar/output.svg

@@ -11,7 +11,7 @@ Model × task score matrix (`model,task,score`) — the figure equivalent of a b
 ## Basic heatmap (infer)
 
 ```bash
-vega-paper infer examples/benchmark-heatmap/data.csv \
+jiku infer examples/benchmark-heatmap/data.csv \
   --chart heatmap \
   --x task \
   --y model \
@@ -27,7 +27,7 @@ vega-paper infer examples/benchmark-heatmap/data.csv \
 `chart-labeled.vl.json` is a hand-written layered Vega-Lite spec — a `rect` color layer plus a `text` label layer — because `infer` generates single-mark charts only. Render it directly:
 
 ```bash
-vega-paper render examples/benchmark-heatmap/chart-labeled.vl.json \
+jiku render examples/benchmark-heatmap/chart-labeled.vl.json \
   --theme paper-clean \
   --format svg \
   --out examples/benchmark-heatmap/output-labeled.svg
@@ -40,7 +40,7 @@ Label color flips to white on dark cells via a `condition` on the score; adjust 
 The `benchmark-heatmap` template layers formatted score labels (`.1f`) on top of the heatmap. `--highlight-best` outlines the best score in each task column; the winning cells are computed from the CSV when the spec is generated and embedded inline in the spec.
 
 ```bash
-vega-paper template benchmark-heatmap examples/benchmark-heatmap/data.csv \
+jiku template benchmark-heatmap examples/benchmark-heatmap/data.csv \
   --x task \
   --y model \
   --score score \
@@ -56,12 +56,12 @@ vega-paper template benchmark-heatmap examples/benchmark-heatmap/data.csv \
 ## Render / lint
 
 ```bash
-vega-paper render examples/benchmark-heatmap/chart.vl.json \
+jiku render examples/benchmark-heatmap/chart.vl.json \
   --theme paper-clean \
   --format svg \
   --out examples/benchmark-heatmap/output.svg
 
-vega-paper lint examples/benchmark-heatmap/chart.vl.json --profile paper
+jiku lint examples/benchmark-heatmap/chart.vl.json --profile paper
 ```
 
 `chart.vl.json` is regenerated with `bun run infer:benchmark-heatmap` from the repo root. `chart-labeled.vl.json` is hand-written and NOT overwritten by `bun run infer:examples`. `output*.svg` files are local only.

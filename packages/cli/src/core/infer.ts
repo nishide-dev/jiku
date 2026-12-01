@@ -1,5 +1,5 @@
 import { dirname, extname, relative } from "node:path";
-import { VegaPaperError } from "./errors";
+import { JikuError } from "./errors";
 import type { JsonObject } from "./spec";
 
 export type InferChartType = "line" | "bar" | "scatter" | "area" | "heatmap" | "boxplot";
@@ -106,12 +106,12 @@ export async function inferVegaLiteSpec(request: InferRequest): Promise<InferRes
   let encoding: InferEncoding;
 
   if (chart === "boxplot" && request.aggregateMethod !== undefined) {
-    throw new VegaPaperError('The "--aggregate" option cannot be used with --chart boxplot.');
+    throw new JikuError('The "--aggregate" option cannot be used with --chart boxplot.');
   }
 
   if (chart === "heatmap") {
     if (request.colorField === undefined) {
-      throw new VegaPaperError('The "--color" option is required when --chart heatmap is used.');
+      throw new JikuError('The "--color" option is required when --chart heatmap is used.');
     }
 
     findFieldIndex(tabular.header, request.colorField);
@@ -230,19 +230,19 @@ export function parseCsv(contents: string): ParsedCsv {
   const rows = parseCsvRows(contents);
 
   if (rows.length === 0) {
-    throw new VegaPaperError("CSV is empty.");
+    throw new JikuError("CSV is empty.");
   }
 
   const [rawHeader, ...dataRows] = rows;
 
   if (rawHeader === undefined || rawHeader.length === 0) {
-    throw new VegaPaperError("CSV must contain a header row.");
+    throw new JikuError("CSV must contain a header row.");
   }
 
   const header = rawHeader.map((field) => field.trim());
 
   if (header.some((field) => field.length === 0)) {
-    throw new VegaPaperError("CSV header fields must not be empty.");
+    throw new JikuError("CSV header fields must not be empty.");
   }
 
   return {
@@ -257,11 +257,11 @@ export function parseJsonArray(contents: string): ParsedJsonArray {
   try {
     parsed = JSON.parse(contents);
   } catch {
-    throw new VegaPaperError("Invalid JSON in input file.");
+    throw new JikuError("Invalid JSON in input file.");
   }
 
   if (!Array.isArray(parsed) || parsed.length === 0) {
-    throw new VegaPaperError("JSON input must be a non-empty array of objects.");
+    throw new JikuError("JSON input must be a non-empty array of objects.");
   }
 
   const header: string[] = [];
@@ -269,7 +269,7 @@ export function parseJsonArray(contents: string): ParsedJsonArray {
 
   for (const item of parsed) {
     if (typeof item !== "object" || item === null || Array.isArray(item)) {
-      throw new VegaPaperError("JSON input must contain only objects.");
+      throw new JikuError("JSON input must contain only objects.");
     }
 
     for (const key of Object.keys(item as JsonObject)) {
@@ -297,9 +297,7 @@ function getInputFormat(inputPath: string): InputFormat {
     return "json";
   }
 
-  throw new VegaPaperError(
-    `Unsupported input format "${extension}". Expected a .csv or .json file.`,
-  );
+  throw new JikuError(`Unsupported input format "${extension}". Expected a .csv or .json file.`);
 }
 
 async function loadTabularInput(inputPath: string): Promise<TabularInput> {
@@ -322,17 +320,17 @@ async function readCsv(inputPath: string): Promise<ParsedCsv> {
   const file = Bun.file(inputPath);
 
   if (!(await file.exists())) {
-    throw new VegaPaperError(`CSV file not found or unreadable: ${inputPath}`);
+    throw new JikuError(`CSV file not found or unreadable: ${inputPath}`);
   }
 
   try {
     return parseCsv(await file.text());
   } catch (error) {
-    if (error instanceof VegaPaperError) {
+    if (error instanceof JikuError) {
       throw error;
     }
 
-    throw new VegaPaperError(`CSV file not found or unreadable: ${inputPath}`);
+    throw new JikuError(`CSV file not found or unreadable: ${inputPath}`);
   }
 }
 
@@ -340,28 +338,28 @@ async function readJsonArray(inputPath: string): Promise<ParsedJsonArray> {
   const file = Bun.file(inputPath);
 
   if (!(await file.exists())) {
-    throw new VegaPaperError(`JSON file not found or unreadable: ${inputPath}`);
+    throw new JikuError(`JSON file not found or unreadable: ${inputPath}`);
   }
 
   try {
     return parseJsonArray(await file.text());
   } catch (error) {
-    if (error instanceof VegaPaperError) {
+    if (error instanceof JikuError) {
       if (error.message === "Invalid JSON in input file.") {
-        throw new VegaPaperError(`Invalid JSON in input file: ${inputPath}`);
+        throw new JikuError(`Invalid JSON in input file: ${inputPath}`);
       }
 
       if (
         error.message === "JSON input must be a non-empty array of objects." ||
         error.message === "JSON input must contain only objects."
       ) {
-        throw new VegaPaperError(`${error.message.replace(/\.$/, "")}: ${inputPath}`);
+        throw new JikuError(`${error.message.replace(/\.$/, "")}: ${inputPath}`);
       }
 
       throw error;
     }
 
-    throw new VegaPaperError(`JSON file not found or unreadable: ${inputPath}`);
+    throw new JikuError(`JSON file not found or unreadable: ${inputPath}`);
   }
 }
 
@@ -400,7 +398,7 @@ function normalizeJsonCell(value: unknown, key: string): string {
   }
 
   if (typeof value === "object") {
-    throw new VegaPaperError(`JSON field "${key}" contains a nested value.`);
+    throw new JikuError(`JSON field "${key}" contains a nested value.`);
   }
 
   return String(value);
@@ -408,15 +406,15 @@ function normalizeJsonCell(value: unknown, key: string): string {
 
 function assertErrorBandSupported(chart: InferChartType, request: InferRequest): void {
   if (request.aggregateMethod !== undefined) {
-    throw new VegaPaperError('The "--error-band" option cannot be used with --aggregate.');
+    throw new JikuError('The "--error-band" option cannot be used with --aggregate.');
   }
 
   if (chart === "heatmap") {
-    throw new VegaPaperError('The "--error-band" option cannot be used with --chart heatmap.');
+    throw new JikuError('The "--error-band" option cannot be used with --chart heatmap.');
   }
 
   if (chart === "boxplot") {
-    throw new VegaPaperError('The "--error-band" option cannot be used with --chart boxplot.');
+    throw new JikuError('The "--error-band" option cannot be used with --chart boxplot.');
   }
 }
 
@@ -441,16 +439,16 @@ function buildAggregateTransform(chart: InferChartType, request: InferRequest): 
   const method = request.aggregateMethod;
 
   if (method === undefined) {
-    throw new VegaPaperError("Aggregate method is required to build transform.");
+    throw new JikuError("Aggregate method is required to build transform.");
   }
 
   if (chart === "boxplot") {
-    throw new VegaPaperError('The "--aggregate" option cannot be used with --chart boxplot.');
+    throw new JikuError('The "--aggregate" option cannot be used with --chart boxplot.');
   }
 
   const isHeatmap = chart === "heatmap";
   if (isHeatmap && request.colorField === undefined) {
-    throw new VegaPaperError('The "--color" option is required when --chart heatmap is used.');
+    throw new JikuError('The "--color" option is required when --chart heatmap is used.');
   }
 
   const measureField = isHeatmap ? request.colorField : request.yField;
@@ -481,7 +479,7 @@ function parseChartType(chart: string): InferChartType {
     return chart;
   }
 
-  throw new VegaPaperError(
+  throw new JikuError(
     `Unsupported chart type "${chart}". Expected one of: line, bar, scatter, area, heatmap, boxplot.`,
   );
 }
@@ -490,7 +488,7 @@ export function findFieldIndex(header: string[], field: string): number {
   const index = header.indexOf(field);
 
   if (index === -1) {
-    throw new VegaPaperError(`Field "${field}" was not found.`);
+    throw new JikuError(`Field "${field}" was not found.`);
   }
 
   return index;
@@ -629,7 +627,7 @@ function parseCsvRows(contents: string): string[][] {
   }
 
   if (inQuotes) {
-    throw new VegaPaperError("CSV contains an unterminated quoted field.");
+    throw new JikuError("CSV contains an unterminated quoted field.");
   }
 
   if (rowHasContent || currentField !== "" || currentRow.length > 0) {

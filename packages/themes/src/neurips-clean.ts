@@ -1,10 +1,10 @@
 import { categoryRangeFromPalette } from "./palettes/apply-palette";
 import { getPalette } from "./palettes/registry";
-import type { VegaPaperTheme } from "./registry";
+import type { JikuTheme } from "./registry";
 
 const palette = getPalette("ft-line-web");
 
-export const neuripsClean: VegaPaperTheme = {
+export const neuripsClean: JikuTheme = {
   name: "neurips-clean",
   displayName: "NeurIPS Clean",
   description:

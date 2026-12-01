@@ -1,5 +1,5 @@
 import { extname } from "node:path";
-import { VegaPaperError } from "./errors";
+import { JikuError } from "./errors";
 
 export const MAX_RENDER_SCALE = 32;
 
@@ -41,13 +41,13 @@ export function assertFormatMatchesExtension(format: RenderFormat, outputPath: s
   const inferred = inferFormatFromOutputPath(outputPath);
 
   if (inferred === undefined) {
-    throw new VegaPaperError(
+    throw new JikuError(
       `Output path "${outputPath}" must end with ${FORMAT_EXTENSIONS[format]} when using --format ${format}.`,
     );
   }
 
   if (inferred !== format) {
-    throw new VegaPaperError(
+    throw new JikuError(
       `--format ${format} does not match output extension "${extname(outputPath)}".`,
     );
   }
@@ -59,17 +59,17 @@ export function parseScale(value: string | undefined, format: RenderFormat): num
   }
 
   if (format === "svg") {
-    throw new VegaPaperError('The "--scale" option applies only to png or pdf output.');
+    throw new JikuError('The "--scale" option applies only to png or pdf output.');
   }
 
   const scale = Number(value);
 
   if (!Number.isFinite(scale) || scale <= 0) {
-    throw new VegaPaperError('The "--scale" option must be a positive number.');
+    throw new JikuError('The "--scale" option must be a positive number.');
   }
 
   if (scale > MAX_RENDER_SCALE) {
-    throw new VegaPaperError(`The "--scale" option must be at most ${MAX_RENDER_SCALE}.`);
+    throw new JikuError(`The "--scale" option must be at most ${MAX_RENDER_SCALE}.`);
   }
 
   return scale;
@@ -102,7 +102,7 @@ export function buildRenderRequest(input: BuildRenderRequestInput): BuiltRenderR
   const format = explicitFormat ?? inferredFormat;
 
   if (!format) {
-    throw new VegaPaperError(
+    throw new JikuError(
       "Missing or ambiguous --format <format>. Use svg, png, or pdf, or an .svg/.png/.pdf --out path.",
     );
   }

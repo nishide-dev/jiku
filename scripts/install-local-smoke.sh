@@ -2,8 +2,8 @@
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-SMOKE_HOME="${TMPDIR:-/tmp}/vega-paper-install-smoke-$$"
-SMOKE_PREFIX="${TMPDIR:-/tmp}/vega-paper-install-prefix-$$"
+SMOKE_HOME="${TMPDIR:-/tmp}/jiku-install-smoke-$$"
+SMOKE_PREFIX="${TMPDIR:-/tmp}/jiku-install-prefix-$$"
 
 cleanup() {
   rm -rf "$SMOKE_HOME" "$SMOKE_PREFIX"
@@ -18,11 +18,11 @@ bash "$ROOT_DIR/scripts/install.sh" \
 
 export PATH="$SMOKE_PREFIX/bin:$PATH"
 
-echo "Running vega-paper doctor..."
-vega-paper doctor
+echo "Running jiku doctor..."
+jiku doctor
 
 echo "Rendering basic-line example..."
-vega-paper render "$ROOT_DIR/examples/basic-line/chart.vl.json" \
+jiku render "$ROOT_DIR/examples/basic-line/chart.vl.json" \
   --theme paper-clean \
   --format svg \
   --out "$SMOKE_HOME/output.svg"

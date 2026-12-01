@@ -6,7 +6,7 @@ export type PaletteAttribution = {
   license?: string;
 };
 
-export type VegaPaperPalette = {
+export type JikuPalette = {
   id: string;
   displayName: string;
   sourceKind: PaletteSourceKind;

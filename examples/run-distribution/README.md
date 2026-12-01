@@ -12,7 +12,7 @@ Score variability over random seeds (`method,seed,score`). ML papers report this
 ## Boxplot over seeds (infer)
 
 ```bash
-vega-paper infer examples/run-distribution/data.csv \
+jiku infer examples/run-distribution/data.csv \
   --chart boxplot \
   --x method \
   --y score \
@@ -27,7 +27,7 @@ vega-paper infer examples/run-distribution/data.csv \
 `chart-points.vl.json` layers a translucent boxplot with per-seed points, jittered deterministically from the `seed` column so re-renders are reproducible. `infer` generates single-mark charts only, so this layered spec is hand-written.
 
 ```bash
-vega-paper render examples/run-distribution/chart-points.vl.json \
+jiku render examples/run-distribution/chart-points.vl.json \
   --theme paper-clean \
   --format svg \
   --out examples/run-distribution/output-points.svg
@@ -36,7 +36,7 @@ vega-paper render examples/run-distribution/chart-points.vl.json \
 ## Render
 
 ```bash
-vega-paper render examples/run-distribution/chart-boxplot.vl.json \
+jiku render examples/run-distribution/chart-boxplot.vl.json \
   --theme paper-clean \
   --format svg \
   --out examples/run-distribution/output.svg
@@ -47,7 +47,7 @@ vega-paper render examples/run-distribution/chart-boxplot.vl.json \
 One mirrored kernel-density per method, faceted side by side on a shared score axis. The density extent is padded past the data by ~1.5 kernel bandwidths so every violin tapers to a point instead of ending in a clipped flat edge. Tune smoothing with `--bandwidth <factor>` (a multiplier of the auto bandwidth).
 
 ```bash
-vega-paper template violin examples/run-distribution/runs.csv \
+jiku template violin examples/run-distribution/runs.csv \
   --x method \
   --y score \
   --title "Score distribution over seeds" \
@@ -59,7 +59,7 @@ vega-paper template violin examples/run-distribution/runs.csv \
 Cumulative proportion of runs at or below each score, one step curve per method, normalized per group so every curve ends at 1.0.
 
 ```bash
-vega-paper template ecdf examples/run-distribution/runs.csv \
+jiku template ecdf examples/run-distribution/runs.csv \
   --x score \
   --color method \
   --title "Score ECDF by method" \

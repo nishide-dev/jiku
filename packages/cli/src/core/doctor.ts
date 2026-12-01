@@ -31,11 +31,11 @@ export function getDoctorExitCode(checks: DoctorCheck[]): 0 | 1 {
 export async function runDoctorChecks(
   environment: DoctorEnvironment = defaultDoctorEnvironment,
 ): Promise<DoctorCheck[]> {
-  const [bunVersion, nodeVersion, vegaPaperBin, vl2svg, vl2png, vl2pdf, vg2svg, vg2png, vg2pdf] =
+  const [bunVersion, nodeVersion, jikuBin, vl2svg, vl2png, vl2pdf, vg2svg, vg2png, vg2pdf] =
     await Promise.all([
       environment.getBunVersion(),
       environment.getNodeVersion(),
-      environment.resolveExecutable("vega-paper"),
+      environment.resolveExecutable("jiku"),
       environment.resolveVegaCliBinary("vl2svg"),
       environment.resolveVegaCliBinary("vl2png"),
       environment.resolveVegaCliBinary("vl2pdf"),
@@ -47,7 +47,7 @@ export async function runDoctorChecks(
   return [
     requiredCheck("bun", bunVersion),
     requiredCheck("node", nodeVersion),
-    requiredCheck("vega-paper bin", vegaPaperBin),
+    requiredCheck("jiku bin", jikuBin),
     requiredCheck("vl2svg", vl2svg),
     requiredCheck("vl2png", vl2png),
     requiredCheck("vl2pdf", vl2pdf),

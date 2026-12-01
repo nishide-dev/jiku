@@ -1,10 +1,10 @@
 import { categoryRangeFromPalette } from "./palettes/apply-palette";
 import { getPalette } from "./palettes/registry";
-import type { VegaPaperTheme } from "./registry";
+import type { JikuTheme } from "./registry";
 
 const palette = getPalette("catppuccin-mocha");
 
-export const posterDark: VegaPaperTheme = {
+export const posterDark: JikuTheme = {
   name: "poster-dark",
   displayName: "Poster Dark",
   description: "Dark poster and slide theme with large labels and high-contrast lines.",

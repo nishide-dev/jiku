@@ -1,10 +1,10 @@
 import { categoryRangeFromPalette } from "./palettes/apply-palette";
 import { getPalette } from "./palettes/registry";
-import type { VegaPaperTheme } from "./registry";
+import type { JikuTheme } from "./registry";
 
 const palette = getPalette("carbon-categorical");
 
-export const paperClean: VegaPaperTheme = {
+export const paperClean: JikuTheme = {
   name: "paper-clean",
   displayName: "Paper Clean",
   description: "General publication-ready theme with restrained grids and readable labels.",

@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { VegaPaperError } from "../src/core/errors";
+import { JikuError } from "../src/core/errors";
 import { buildTemplateSpec, parseTemplateName, type TemplateRequest } from "../src/core/template";
 import { parseNumericCell } from "../src/core/templates/shared";
 
@@ -15,7 +15,7 @@ describe("parseTemplateName", () => {
 
   test("rejects unknown template names", () => {
     expect(() => parseTemplateName("sankey")).toThrow(
-      new VegaPaperError(
+      new JikuError(
         'Unknown template "sankey". Expected one of: benchmark-heatmap, pareto-frontier, scaling-law, calibration-curve, violin, ecdf, multipanel.',
       ),
     );
@@ -31,10 +31,10 @@ describe("parseNumericCell", () => {
 
   test("rejects empty and non-numeric cells", () => {
     expect(() => parseNumericCell("", "score")).toThrow(
-      new VegaPaperError('Field "score" contains a non-numeric value "".'),
+      new JikuError('Field "score" contains a non-numeric value "".'),
     );
     expect(() => parseNumericCell("n/a", "score")).toThrow(
-      new VegaPaperError('Field "score" contains a non-numeric value "n/a".'),
+      new JikuError('Field "score" contains a non-numeric value "n/a".'),
     );
   });
 });

@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { buildVegaCliArgs, getVegaCliBinaryName } from "../src/backends/external-vega-cli";
-import { VegaPaperError } from "../src/core/errors";
+import { JikuError } from "../src/core/errors";
 import {
   buildRenderRequest,
   inferFormatFromOutputPath,
@@ -44,7 +44,7 @@ describe("render format helpers", () => {
         outputPath: "chart.png",
         format: "pdf",
       }),
-    ).toThrow(VegaPaperError);
+    ).toThrow(JikuError);
   });
 });
 

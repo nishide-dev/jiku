@@ -1,6 +1,6 @@
-import type { VegaPaperTheme } from "./registry";
+import type { JikuTheme } from "./registry";
 
-export const monochromePrint: VegaPaperTheme = {
+export const monochromePrint: JikuTheme = {
   name: "monochrome-print",
   displayName: "Monochrome Print",
   description: "Grayscale-safe print theme for review PDFs and black-and-white output.",

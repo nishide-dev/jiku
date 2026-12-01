@@ -5,7 +5,7 @@ Raw sample rows for comparing score distributions across models. Vega-Lite's `bo
 ## Boxplot by model
 
 ```bash
-vega-paper infer examples/boxplot/data.csv \
+jiku infer examples/boxplot/data.csv \
   --chart boxplot \
   --x model \
   --y f1 \
@@ -18,7 +18,7 @@ vega-paper infer examples/boxplot/data.csv \
 Use `--color` to separate groups within each model category (for example train vs validation).
 
 ```bash
-vega-paper infer examples/boxplot/data-by-split.csv \
+jiku infer examples/boxplot/data-by-split.csv \
   --chart boxplot \
   --x model \
   --y f1 \
@@ -32,7 +32,7 @@ vega-paper infer examples/boxplot/data-by-split.csv \
 ## Render
 
 ```bash
-vega-paper render examples/boxplot/chart.vl.json \
+jiku render examples/boxplot/chart.vl.json \
   --theme paper-clean \
   --format svg \
   --out examples/boxplot/output.svg

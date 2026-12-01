@@ -8,7 +8,7 @@ OUTDIR="${ROOT_DIR}/dist/release"
 
 usage() {
   cat <<EOF
-Build a GitHub Release tarball for vega-paper.
+Build a GitHub Release tarball for jiku.
 
 Usage:
   build-release-tarball.sh --version <ver> --target <target> [--outdir <path>]
@@ -64,7 +64,7 @@ case "$TARGET" in
 esac
 
 WORK_DIR="$(mktemp -d)"
-ROOT_NAME="vega-paper-${VERSION}-${TARGET}"
+ROOT_NAME="jiku-${VERSION}-${TARGET}"
 STAGING="${WORK_DIR}/${ROOT_NAME}"
 
 cleanup() {
@@ -76,20 +76,20 @@ trap cleanup EXIT
 mkdir -p "${STAGING}/bin" "${STAGING}/lib"
 
 echo "Building themes and validating CLI sources..."
-(cd "$ROOT_DIR" && bun run --filter @vega-paper/themes build && bun run --filter vega-paper build)
+(cd "$ROOT_DIR" && bun run --filter @jiku/themes build && bun run --filter jiku build)
 
-echo "Compiling vega-paper for ${TARGET}..."
+echo "Compiling jiku for ${TARGET}..."
 bun build "${ROOT_DIR}/packages/cli/src/index.ts" \
   --compile \
   --target="${BUN_TARGET}" \
-  --outfile "${STAGING}/bin/vega-paper"
-chmod +x "${STAGING}/bin/vega-paper"
+  --outfile "${STAGING}/bin/jiku"
+chmod +x "${STAGING}/bin/jiku"
 
 echo "${VERSION}" >"${STAGING}/VERSION"
 
 cat >"${STAGING}/lib/package.json" <<EOF
 {
-  "name": "vega-paper-release-lib",
+  "name": "jiku-release-lib",
   "private": true,
   "dependencies": {
     "vega-lite": "latest",

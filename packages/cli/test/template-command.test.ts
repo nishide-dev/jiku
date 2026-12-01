@@ -8,7 +8,7 @@ import {
   buildTemplateRequest,
   registerTemplateCommand,
 } from "../src/commands/template";
-import { VegaPaperError } from "../src/core/errors";
+import { JikuError } from "../src/core/errors";
 import type { FigureMeta } from "../src/core/figure-meta";
 import type { RenderRequest, RenderResult } from "../src/core/render";
 import type { JsonObject } from "../src/core/spec";
@@ -128,7 +128,7 @@ describe("template command", () => {
 
     const meta = (await readJson(metaOutputPath)) as Record<string, unknown>;
 
-    expect(meta.generatedBy).toBe("vega-paper");
+    expect(meta.generatedBy).toBe("jiku");
     expect(meta.command).toBe("template");
     expect(meta.template).toBe("pareto-frontier");
     expect(meta.input).toBe(inputPath);
@@ -150,7 +150,7 @@ describe("template command", () => {
         loadTable: stubLoadTable,
       }),
     ).rejects.toThrow(
-      new VegaPaperError(
+      new JikuError(
         'Unknown template "sankey". Expected one of: benchmark-heatmap, pareto-frontier, scaling-law, calibration-curve, violin, ecdf, multipanel.',
       ),
     );
@@ -172,7 +172,7 @@ describe("template command", () => {
         ],
         { loadTable: stubLoadTable },
       ),
-    ).rejects.toThrow(new VegaPaperError("Missing required option --score <field>."));
+    ).rejects.toThrow(new JikuError("Missing required option --score <field>."));
 
     await expect(
       runTemplateCommand(
@@ -187,7 +187,7 @@ describe("template command", () => {
         ],
         { loadTable: stubLoadTable },
       ),
-    ).rejects.toThrow(new VegaPaperError("Missing required option --accuracy <field>."));
+    ).rejects.toThrow(new JikuError("Missing required option --accuracy <field>."));
   });
 
   test("rejects options that are not supported by the template", async () => {
@@ -209,7 +209,7 @@ describe("template command", () => {
         { loadTable: stubLoadTable },
       ),
     ).rejects.toThrow(
-      new VegaPaperError('The "--score" option is not supported by template "pareto-frontier".'),
+      new JikuError('The "--score" option is not supported by template "pareto-frontier".'),
     );
 
     await expect(
@@ -230,7 +230,7 @@ describe("template command", () => {
         { loadTable: stubLoadTable },
       ),
     ).rejects.toThrow(
-      new VegaPaperError('The "--frontier" option is not supported by template "scaling-law".'),
+      new JikuError('The "--frontier" option is not supported by template "scaling-law".'),
     );
   });
 
@@ -253,7 +253,7 @@ describe("template command", () => {
         { loadTable: stubLoadTable },
       ),
     ).rejects.toThrow(
-      new VegaPaperError('Invalid value "min-y" for --frontier. Expected: max-y-min-x.'),
+      new JikuError('Invalid value "min-y" for --frontier. Expected: max-y-min-x.'),
     );
 
     await expect(
@@ -274,7 +274,7 @@ describe("template command", () => {
         { loadTable: stubLoadTable },
       ),
     ).rejects.toThrow(
-      new VegaPaperError('Invalid value "sqrt" for --x-scale. Expected one of: linear, log.'),
+      new JikuError('Invalid value "sqrt" for --x-scale. Expected one of: linear, log.'),
     );
 
     await expect(
@@ -294,9 +294,7 @@ describe("template command", () => {
         ],
         { loadTable: stubLoadTable },
       ),
-    ).rejects.toThrow(
-      new VegaPaperError('Invalid value "spline" for --fit. Expected: regression.'),
-    );
+    ).rejects.toThrow(new JikuError('Invalid value "spline" for --fit. Expected: regression.'));
 
     await expect(
       runTemplateCommand(
@@ -316,7 +314,7 @@ describe("template command", () => {
         { loadTable: stubLoadTable },
       ),
     ).rejects.toThrow(
-      new VegaPaperError('Invalid value "abc" for --ece. Expected a finite non-negative number.'),
+      new JikuError('Invalid value "abc" for --ece. Expected a finite non-negative number.'),
     );
   });
 
@@ -402,7 +400,7 @@ describe("template command", () => {
         { loadTable: stubLoadTable },
       ),
     ).rejects.toThrow(
-      new VegaPaperError('The "--bandwidth" option is not supported by template "scaling-law".'),
+      new JikuError('The "--bandwidth" option is not supported by template "scaling-law".'),
     );
 
     await expect(
@@ -423,7 +421,7 @@ describe("template command", () => {
         { loadTable: stubLoadTable },
       ),
     ).rejects.toThrow(
-      new VegaPaperError('Invalid value "-1" for --bandwidth. Expected a positive finite number.'),
+      new JikuError('Invalid value "-1" for --bandwidth. Expected a positive finite number.'),
     );
   });
 
@@ -445,16 +443,14 @@ describe("template command", () => {
         ],
         { loadTable: stubLoadTable },
       ),
-    ).rejects.toThrow(new VegaPaperError('The "--theme" option requires "--out <path>".'));
+    ).rejects.toThrow(new JikuError('The "--theme" option requires "--out <path>".'));
 
     await expect(
       runTemplateCommand(["template", "scaling-law", "data.csv", "--x", "flops", "--y", "loss"], {
         loadTable: stubLoadTable,
       }),
     ).rejects.toThrow(
-      new VegaPaperError(
-        'Missing output destination. Use "--spec-out <path>" and/or "--out <path>".',
-      ),
+      new JikuError('Missing output destination. Use "--spec-out <path>" and/or "--out <path>".'),
     );
   });
 
@@ -472,7 +468,7 @@ describe("template command", () => {
         "chart.vl.json",
       ]),
     ).rejects.toThrow(
-      new VegaPaperError('Unsupported input format ".json". Template input must be a .csv file.'),
+      new JikuError('Unsupported input format ".json". Template input must be a .csv file.'),
     );
   });
 
@@ -537,13 +533,13 @@ async function runTemplateCommand(
     harness.loadTable,
   );
 
-  await program.parseAsync(["node", "vega-paper", ...args]);
+  await program.parseAsync(["node", "jiku", ...args]);
 
   return { stdout };
 }
 
 async function createWorkspace(): Promise<string> {
-  const workspace = await mkdtemp(join(tmpdir(), "vega-paper-template-command-"));
+  const workspace = await mkdtemp(join(tmpdir(), "jiku-template-command-"));
   temporaryDirectories.push(workspace);
   return workspace;
 }

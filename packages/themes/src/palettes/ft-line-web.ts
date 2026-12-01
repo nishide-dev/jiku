@@ -1,6 +1,6 @@
-import type { VegaPaperPalette } from "./types";
+import type { JikuPalette } from "./types";
 
-export const ftLineWeb: VegaPaperPalette = {
+export const ftLineWeb: JikuPalette = {
   id: "ft-line-web",
   displayName: "FT Line Web",
   sourceKind: "product-media",

@@ -5,9 +5,9 @@ set -euo pipefail
 # only needed for --from-repo / --from-tarball, which run from a checkout.
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]:-.}")/.." && pwd)"
 VERSION="0.2.0"
-VEGA_PAPER_HOME="${VEGA_PAPER_HOME:-$HOME/.local/share/vega-paper}"
+JIKU_HOME="${JIKU_HOME:-$HOME/.local/share/jiku}"
 PREFIX="${PREFIX:-$HOME/.local}"
-GITHUB_REPO="nishide-dev/vega-paper"
+GITHUB_REPO="nishide-dev/jiku"
 MODIFY_PATH=1
 REPO_ROOT=""
 FROM_REPO=0
@@ -16,14 +16,14 @@ INSTALL_ROOT=""
 
 usage() {
   cat <<EOF
-Install vega-paper into a user prefix.
+Install jiku into a user prefix.
 
 Usage:
   install.sh [options]
 
 Options:
   --version <ver>       Release version without v prefix (default: ${VERSION})
-  --home <path>         Base install directory (default: ~/.local/share/vega-paper)
+  --home <path>         Base install directory (default: ~/.local/share/jiku)
   --prefix <path>       Base prefix for bin shims (default: ~/.local)
   --from-repo           Install from this git checkout (CI/dev smoke)
   --from-tarball <path> Install from a local release tarball
@@ -33,7 +33,7 @@ Options:
 Examples:
   curl -fsSL https://raw.githubusercontent.com/${GITHUB_REPO}/main/scripts/install.sh | bash
   bash scripts/install.sh --from-repo
-  bash scripts/install.sh --from-tarball dist/release/vega-paper-0.1.0-darwin-arm64.tar.gz
+  bash scripts/install.sh --from-tarball dist/release/jiku-0.1.0-darwin-arm64.tar.gz
 EOF
 }
 
@@ -44,7 +44,7 @@ while [[ $# -gt 0 ]]; do
       shift 2
       ;;
     --home)
-      VEGA_PAPER_HOME="${2:-}"
+      JIKU_HOME="${2:-}"
       shift 2
       ;;
     --prefix)
@@ -95,9 +95,9 @@ detect_target() {
 
 install_release_layout() {
   local source_dir="$1"
-  local version_dir="${VEGA_PAPER_HOME}/versions/v${VERSION}"
+  local version_dir="${JIKU_HOME}/versions/v${VERSION}"
 
-  mkdir -p "${VEGA_PAPER_HOME}/versions"
+  mkdir -p "${JIKU_HOME}/versions"
   rm -rf "${version_dir}"
   mkdir -p "${version_dir}"
 
@@ -107,8 +107,8 @@ install_release_layout() {
     cp -R "${source_dir}/." "${version_dir}/"
   fi
 
-  ln -sfn "${version_dir}" "${VEGA_PAPER_HOME}/current"
-  INSTALL_ROOT="${VEGA_PAPER_HOME}/current"
+  ln -sfn "${version_dir}" "${JIKU_HOME}/current"
+  INSTALL_ROOT="${JIKU_HOME}/current"
 }
 
 write_release_shims() {
@@ -120,13 +120,13 @@ write_release_shims() {
     cat >"${bin_dir}/${name}" <<EOF
 #!/usr/bin/env bash
 set -euo pipefail
-export VEGA_PAPER_HOME="${VEGA_PAPER_HOME}/current"
-exec "\${VEGA_PAPER_HOME}/bin/${name}" "\$@"
+export JIKU_HOME="${JIKU_HOME}/current"
+exec "\${JIKU_HOME}/bin/${name}" "\$@"
 EOF
     chmod +x "${bin_dir}/${name}"
   }
 
-  write_shim "vega-paper"
+  write_shim "jiku"
   write_shim "vl2svg"
   write_shim "vl2png"
   write_shim "vl2pdf"
@@ -136,9 +136,9 @@ EOF
 }
 
 if [[ "$FROM_REPO" -eq 1 ]]; then
-  echo "Building vega-paper packages from repository..."
-  (cd "$REPO_ROOT" && bun run --filter @vega-paper/themes build && bun build packages/cli/src/index.ts --outdir packages/cli/dist --target bun && chmod +x packages/cli/dist/index.js)
-  VEGA_PAPER_HOME="$REPO_ROOT"
+  echo "Building jiku packages from repository..."
+  (cd "$REPO_ROOT" && bun run --filter @jiku/themes build && bun build packages/cli/src/index.ts --outdir packages/cli/dist --target bun && chmod +x packages/cli/dist/index.js)
+  JIKU_HOME="$REPO_ROOT"
 
   BIN_DIR="$PREFIX/bin"
   mkdir -p "$BIN_DIR"
@@ -154,13 +154,13 @@ EOF
     chmod +x "$BIN_DIR/$name"
   }
 
-  write_repo_shim "vega-paper" "\"${VEGA_PAPER_HOME}/packages/cli/dist/index.js\""
-  write_repo_shim "vl2svg" "\"${VEGA_PAPER_HOME}/node_modules/.bin/vl2svg\""
-  write_repo_shim "vl2png" "\"${VEGA_PAPER_HOME}/node_modules/.bin/vl2png\""
-  write_repo_shim "vl2pdf" "\"${VEGA_PAPER_HOME}/node_modules/.bin/vl2pdf\""
-  write_repo_shim "vg2svg" "\"${VEGA_PAPER_HOME}/node_modules/.bin/vg2svg\""
-  write_repo_shim "vg2png" "\"${VEGA_PAPER_HOME}/node_modules/.bin/vg2png\""
-  write_repo_shim "vg2pdf" "\"${VEGA_PAPER_HOME}/node_modules/.bin/vg2pdf\""
+  write_repo_shim "jiku" "\"${JIKU_HOME}/packages/cli/dist/index.js\""
+  write_repo_shim "vl2svg" "\"${JIKU_HOME}/node_modules/.bin/vl2svg\""
+  write_repo_shim "vl2png" "\"${JIKU_HOME}/node_modules/.bin/vl2png\""
+  write_repo_shim "vl2pdf" "\"${JIKU_HOME}/node_modules/.bin/vl2pdf\""
+  write_repo_shim "vg2svg" "\"${JIKU_HOME}/node_modules/.bin/vg2svg\""
+  write_repo_shim "vg2png" "\"${JIKU_HOME}/node_modules/.bin/vg2png\""
+  write_repo_shim "vg2pdf" "\"${JIKU_HOME}/node_modules/.bin/vg2pdf\""
 
 elif [[ -n "$FROM_TARBALL" ]]; then
   echo "Installing from tarball ${FROM_TARBALL}..."
@@ -169,12 +169,12 @@ elif [[ -n "$FROM_TARBALL" ]]; then
 
 else
   TARGET="$(detect_target)"
-  ARCHIVE="vega-paper-${VERSION}-${TARGET}.tar.gz"
+  ARCHIVE="jiku-${VERSION}-${TARGET}.tar.gz"
   URL="https://github.com/${GITHUB_REPO}/releases/download/v${VERSION}/${ARCHIVE}"
   # BSD mktemp treats a -t template as a prefix and appends its own suffix,
   # producing a name that does not end in .tar.gz; use a temp directory so the
   # archive keeps the exact name install_release_layout matches on.
-  TMP_DOWNLOAD_DIR="$(mktemp -d "${TMPDIR:-/tmp}/vega-paper-install.XXXXXX")"
+  TMP_DOWNLOAD_DIR="$(mktemp -d "${TMPDIR:-/tmp}/jiku-install.XXXXXX")"
   TMP_ARCHIVE="${TMP_DOWNLOAD_DIR}/${ARCHIVE}"
 
   echo "Downloading ${URL}..."
@@ -190,10 +190,10 @@ else
 fi
 
 if [[ "$FROM_REPO" -ne 1 ]]; then
-  echo "Installed vega-paper v${VERSION} into ${VEGA_PAPER_HOME}/current"
+  echo "Installed jiku v${VERSION} into ${JIKU_HOME}/current"
   echo "Shims written to ${PREFIX}/bin"
 else
-  echo "Installed vega-paper shims into ${PREFIX}/bin"
+  echo "Installed jiku shims into ${PREFIX}/bin"
 fi
 
 if [[ "$MODIFY_PATH" -eq 1 ]]; then
@@ -202,5 +202,5 @@ if [[ "$MODIFY_PATH" -eq 1 ]]; then
   echo "  export PATH=\"${PREFIX}/bin:\$PATH\""
   echo
   echo "Then run:"
-  echo "  vega-paper doctor"
+  echo "  jiku doctor"
 fi

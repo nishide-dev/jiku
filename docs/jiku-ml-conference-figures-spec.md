@@ -1,15 +1,15 @@
-# VegaPaper ML Conference Figure Recipes Spec
+# Jiku ML Conference Figure Recipes Spec
 
 Status: Draft  
 Date: 2026-07-08  
-Repository: `nishide-dev/vega-paper`  
+Repository: `nishide-dev/jiku`  
 Owner: `nishide-dev`
 
 ## 1. Summary
 
-This specification defines the next set of VegaPaper updates for producing figures that commonly appear in machine-learning conference papers such as NeurIPS, ICML, ICLR, ACL, EMNLP, COLM, and related venues.
+This specification defines the next set of Jiku updates for producing figures that commonly appear in machine-learning conference papers such as NeurIPS, ICML, ICLR, ACL, EMNLP, COLM, and related venues.
 
-VegaPaper remains a researcher-facing figure-generation tool, not a machine-learning research contribution by itself. The goal is to make it easier for researchers to turn experiment outputs into publication-ready static figures using Vega/Vega-Lite, with consistent styling, linting, export formats, and reproducibility metadata.
+Jiku remains a researcher-facing figure-generation tool, not a machine-learning research contribution by itself. The goal is to make it easier for researchers to turn experiment outputs into publication-ready static figures using Vega/Vega-Lite, with consistent styling, linting, export formats, and reproducibility metadata.
 
 The focus of this spec is therefore:
 
@@ -21,7 +21,7 @@ The focus of this spec is therefore:
 
 ## 2. Background and Current State
 
-VegaPaper currently provides a CLI for creating publication-ready figures from CSV/JSON using Vega-Lite. The implemented workflow includes:
+Jiku currently provides a CLI for creating publication-ready figures from CSV/JSON using Vega-Lite. The implemented workflow includes:
 
 - `infer`: build a Vega-Lite spec from tabular data and chart options.
 - `render`: render a spec to SVG, PNG, or PDF with a selected theme.
@@ -54,11 +54,11 @@ The existing examples already cover a meaningful subset of ML paper figure needs
 
 Vega-Lite already supports many figure primitives needed for ML conference papers:
 
-| Figure need | Vega-Lite support level | VegaPaper status |
+| Figure need | Vega-Lite support level | Jiku status |
 |---|---:|---|
 | Line chart | High | Supported by `infer`; example exists |
 | Multi-series line chart | High | Supported via `--color`; example exists |
-| Confidence/error bands | High | Needs VegaPaper correction and better example |
+| Confidence/error bands | High | Needs Jiku correction and better example |
 | Bar chart | High | `infer` support exists; dedicated ML example missing |
 | Grouped bar chart | High | Needs recipe/template |
 | Histogram/density | High | Not supported by `infer`; template/example missing |
@@ -74,7 +74,7 @@ Vega-Lite already supports many figure primitives needed for ML conference paper
 
 Vega itself provides lower-level examples useful for figure types that are less natural in Vega-Lite:
 
-| Figure need | Vega support level | VegaPaper status |
+| Figure need | Vega support level | Jiku status |
 |---|---:|---|
 | Violin plot | High | Vega fallback/template needed |
 | Beeswarm plot | High | Vega fallback/template needed |
@@ -82,13 +82,13 @@ Vega itself provides lower-level examples useful for figure types that are less 
 | Parallel coordinates | High | Vega/Vega-Lite fallback/template needed |
 | Network/tree diagrams | High | Out of current ML figure core scope |
 
-Conclusion: the main gap is not Vega/Vega-Lite expressiveness. The gap is VegaPaper-level packaging: recipes, examples, templates, CLI options, lint rules, and docs that target ML paper figures directly.
+Conclusion: the main gap is not Vega/Vega-Lite expressiveness. The gap is Jiku-level packaging: recipes, examples, templates, CLI options, lint rules, and docs that target ML paper figures directly.
 
 ## 4. Goals
 
 ### 4.1 Product Goals
 
-1. Make VegaPaper feel immediately useful to ML researchers preparing conference figures.
+1. Make Jiku feel immediately useful to ML researchers preparing conference figures.
 2. Cover the most common experiment-section figure types from ML papers.
 3. Preserve deterministic, reproducible artifact generation.
 4. Keep the CLI constrained enough for reliable AI-agent use.
@@ -115,7 +115,7 @@ The first complete ML figure catalog should cover:
 Documentation should answer:
 
 - Which figure should I use for my ML result?
-- Can `vega-paper infer` generate it directly?
+- Can `jiku infer` generate it directly?
 - If not, is there a template?
 - What CSV schema is expected?
 - Which lint profile and theme should I use?
@@ -208,7 +208,7 @@ The current `--error-band` path maps a symmetric error field to `encoding.yError
 Current CLI should remain valid:
 
 ```bash
-vega-paper infer examples/training-curve/data-with-error.csv \
+jiku infer examples/training-curve/data-with-error.csv \
   --chart line \
   --x epoch \
   --y f1 \
@@ -321,7 +321,7 @@ GSM8K,ours,61.8,0.9
 Simple ablation:
 
 ```bash
-vega-paper infer examples/ablation-bar/data.csv \
+jiku infer examples/ablation-bar/data.csv \
   --chart bar \
   --x component \
   --y score \
@@ -335,7 +335,7 @@ vega-paper infer examples/ablation-bar/data.csv \
 Grouped benchmark bar:
 
 ```bash
-vega-paper infer examples/ablation-bar/grouped.csv \
+jiku infer examples/ablation-bar/grouped.csv \
   --chart bar \
   --x dataset \
   --y score \
@@ -404,7 +404,7 @@ A heatmap with:
 Basic heatmap already works:
 
 ```bash
-vega-paper infer examples/benchmark-heatmap/data.csv \
+jiku infer examples/benchmark-heatmap/data.csv \
   --chart heatmap \
   --x task \
   --y model \
@@ -420,7 +420,7 @@ vega-paper infer examples/benchmark-heatmap/data.csv \
 Add a template for text labels:
 
 ```bash
-vega-paper template benchmark-heatmap examples/benchmark-heatmap/data.csv \
+jiku template benchmark-heatmap examples/benchmark-heatmap/data.csv \
   --x task \
   --y model \
   --score score \
@@ -478,7 +478,7 @@ Ours-L,ours,77.2,42,13.0
 Start as a template, not an `infer` chart type.
 
 ```bash
-vega-paper template pareto-frontier examples/pareto-frontier/data.csv \
+jiku template pareto-frontier examples/pareto-frontier/data.csv \
   --x latency_ms \
   --y score \
   --label model \
@@ -527,7 +527,7 @@ ours,13.0,1200,5.4e21,2.11,74.8
 Basic line path:
 
 ```bash
-vega-paper infer examples/scaling-law/data.csv \
+jiku infer examples/scaling-law/data.csv \
   --chart line \
   --x flops \
   --y loss \
@@ -541,7 +541,7 @@ vega-paper infer examples/scaling-law/data.csv \
 Template path:
 
 ```bash
-vega-paper template scaling-law examples/scaling-law/data.csv \
+jiku template scaling-law examples/scaling-law/data.csv \
   --x flops \
   --y loss \
   --color family \
@@ -584,7 +584,7 @@ bin,confidence,accuracy,count
 ### Template CLI
 
 ```bash
-vega-paper template calibration-curve examples/calibration-curve/data.csv \
+jiku template calibration-curve examples/calibration-curve/data.csv \
   --confidence confidence \
   --accuracy accuracy \
   --count count \
@@ -668,7 +668,7 @@ Potential panels:
 ### Future Template CLI
 
 ```bash
-vega-paper template multipanel \
+jiku template multipanel \
   --panel examples/training-curve/chart.vl.json:a:"Training" \
   --panel examples/ablation-bar/chart.vl.json:b:"Ablation" \
   --layout hconcat \
@@ -691,7 +691,7 @@ Some ML paper figures require more structure than `infer` should absorb. A templ
 ## 8.2 Proposed Command
 
 ```bash
-vega-paper template <template-name> <data> [options]
+jiku template <template-name> <data> [options]
 ```
 
 Initial template names:
@@ -726,7 +726,7 @@ Extend figure meta with:
 
 ```json
 {
-  "generatedBy": "vega-paper",
+  "generatedBy": "jiku",
   "command": "template",
   "template": "pareto-frontier",
   "input": "examples/pareto-frontier/data.csv",
@@ -771,7 +771,7 @@ Current `chart-selection.md` should be extended from a generic chart guide into 
 New structure:
 
 ```markdown
-# ML paper figure selection for VegaPaper
+# ML paper figure selection for Jiku
 
 ## Quick decision guide
 ## Direct infer recipes
@@ -787,7 +787,7 @@ New structure:
 Create:
 
 ```text
-skills/vega-paper/references/ml-paper-figure-recipes.md
+skills/jiku/references/ml-paper-figure-recipes.md
 ```
 
 Content:
@@ -874,7 +874,7 @@ Add ML-specific rules as optional warnings under `paper` and `acl`, or gate them
 Potential syntax:
 
 ```bash
-vega-paper lint chart.vl.json --profile paper --domain ml
+jiku lint chart.vl.json --profile paper --domain ml
 ```
 
 This avoids making default lint too opinionated for non-ML charts.
@@ -1010,7 +1010,7 @@ examples/
 - Each example README command runs successfully.
 - `bun run infer:examples` regenerates all infer-based examples.
 - `bun run render:gallery` includes new gallery assets.
-- `vega-paper lint` passes or emits documented warnings.
+- `jiku lint` passes or emits documented warnings.
 - `doctor` remains unchanged.
 
 ### Visual Regression / Snapshot Tests
@@ -1025,7 +1025,7 @@ At minimum:
 
 The work described here is complete when:
 
-1. VegaPaper can generate a shaded learning curve with uncertainty.
+1. Jiku can generate a shaded learning curve with uncertainty.
 2. The examples catalog covers at least six common ML paper figure types beyond theme previews.
 3. README and examples README show ML paper figure recipe galleries.
 4. A researcher can copy-paste commands for learning curve, ablation, heatmap, embedding scatter, and run distribution figures.

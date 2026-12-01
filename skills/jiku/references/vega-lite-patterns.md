@@ -1,4 +1,4 @@
-# Vega-Lite patterns for `vega-paper`
+# Vega-Lite patterns for `jiku`
 
 Hand-written Vega-Lite specs and the **`render`** workflow. See [SKILL.md](../SKILL.md) for CLI commands. Prefer **`infer`** for CSV/JSON → spec unless a case below applies.
 
@@ -37,7 +37,7 @@ Required and common flags for **`render <spec>`**:
 |------|------|
 | **`--out <path>`** | Required. Writes rendered output; sibling `*.meta.json` is created next to the output basename |
 | **`--format svg|png|pdf`** | Output format (default inferred from extension when omitted) |
-| **`--theme <name>`** | Strongly recommended for publication; applies VegaPaper theme config — see [Theme catalog](theme-catalog.md) |
+| **`--theme <name>`** | Strongly recommended for publication; applies Jiku theme config — see [Theme catalog](theme-catalog.md) |
 
 Command examples: [SKILL.md](../SKILL.md) Secondary workflow.
 
@@ -147,5 +147,5 @@ After editing snippets, run **`lint`** then **`render`**. Prefer **`infer`** whe
 | Running **`render`** without lint on a new hand-written spec | Size/axis warnings reach the paper | `lint --lint-profile paper` first; fix spec |
 | Expecting **`infer` block in meta** after `render` | Render meta has `"command": "render"` only (input, output, theme, versions) | Use `infer` meta when provenance needs chart/x/y snapshot |
 | Hand-writing JSON when **`infer` supports the chart** | Harder to keep consistent with CLI validation | Use primary `infer` workflow from SKILL |
-| Omitting **`--theme`** on render | Spec renders without VegaPaper styling | Pass e.g. `paper-clean` — see theme catalog |
+| Omitting **`--theme`** on render | Spec renders without Jiku styling | Pass e.g. `paper-clean` — see theme catalog |
 | CSV **`data.url` without `format.parse`** in a hand-written spec | Values load as strings; datum arithmetic (`errorband`, `calculate`) turns `NaN` and the mark vanishes | Add `"format": { "type": "csv", "parse": { "<numeric field>": "number" } }` |

@@ -33,13 +33,13 @@ export function resolveCliPackageRootFromMeta(importMetaUrl: string): string {
   return join(moduleDirectory, "..", "..");
 }
 
-export function resolveVegaPaperHome(): string | undefined {
-  const home = process.env.VEGA_PAPER_HOME?.trim();
+export function resolveJikuHome(): string | undefined {
+  const home = process.env.JIKU_HOME?.trim();
   return home && home.length > 0 ? home : undefined;
 }
 
 export function resolveInstallBinDirectory(importMetaUrl: string = import.meta.url): string {
-  const home = resolveVegaPaperHome();
+  const home = resolveJikuHome();
 
   if (home) {
     return join(home, "node_modules", ".bin");
@@ -51,7 +51,7 @@ export function resolveInstallBinDirectory(importMetaUrl: string = import.meta.u
 export async function resolveInstallBinDirectoryAsync(
   importMetaUrl: string = import.meta.url,
 ): Promise<string> {
-  const home = resolveVegaPaperHome();
+  const home = resolveJikuHome();
 
   if (home) {
     if (await isReleaseInstallHome(home)) {
@@ -67,7 +67,7 @@ export async function resolveInstallBinDirectoryAsync(
 export async function shouldUseCliPackageInstallBin(
   importMetaUrl: string = import.meta.url,
 ): Promise<boolean> {
-  if (resolveVegaPaperHome()) {
+  if (resolveJikuHome()) {
     return true;
   }
 
@@ -92,7 +92,7 @@ export async function shouldUseCliPackageInstallBin(
 export async function resolveCliNodeModulesDirectory(
   importMetaUrl: string = import.meta.url,
 ): Promise<string> {
-  const home = resolveVegaPaperHome();
+  const home = resolveJikuHome();
 
   if (home) {
     if (await isReleaseInstallHome(home)) {

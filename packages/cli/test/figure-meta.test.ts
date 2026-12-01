@@ -82,20 +82,20 @@ describe("buildFigureMeta", () => {
       },
       createdAt: new Date("2026-06-03T12:00:00.000Z"),
       versions: {
-        vegaPaperVersion: "0.1.0",
+        jikuVersion: "0.1.0",
         vegaVersion: "6.2.0",
         vegaLiteVersion: "6.4.1",
       },
     });
 
     expect(meta).toEqual({
-      generatedBy: "vega-paper",
+      generatedBy: "jiku",
       command: "infer",
       input: "examples/training-curve/data.csv",
       output: "examples/training-curve/output.svg",
       specOut: "examples/training-curve/chart.vl.json",
       createdAt: "2026-06-03T12:00:00.000Z",
-      vegaPaperVersion: "0.1.0",
+      jikuVersion: "0.1.0",
       vegaVersion: "6.2.0",
       vegaLiteVersion: "6.4.1",
       infer: {
@@ -121,7 +121,7 @@ describe("buildFigureMeta", () => {
       },
       createdAt: new Date("2026-06-03T12:00:00.000Z"),
       versions: {
-        vegaPaperVersion: "0.1.0",
+        jikuVersion: "0.1.0",
         vegaVersion: "6.2.0",
         vegaLiteVersion: "6.4.1",
       },
@@ -139,19 +139,19 @@ describe("buildRenderFigureMeta", () => {
       format: "svg",
       createdAt: new Date("2026-06-03T12:00:00.000Z"),
       versions: {
-        vegaPaperVersion: "0.1.0",
+        jikuVersion: "0.1.0",
         vegaVersion: "6.2.0",
         vegaLiteVersion: "6.4.1",
       },
     });
 
     expect(meta).toEqual({
-      generatedBy: "vega-paper",
+      generatedBy: "jiku",
       command: "render",
       input: "chart.vl.json",
       output: "figures/f1.svg",
       createdAt: "2026-06-03T12:00:00.000Z",
-      vegaPaperVersion: "0.1.0",
+      jikuVersion: "0.1.0",
       vegaVersion: "6.2.0",
       vegaLiteVersion: "6.4.1",
       format: "svg",
@@ -167,7 +167,7 @@ describe("buildRenderFigureMeta", () => {
       scale: 2,
       createdAt: new Date("2026-06-03T12:00:00.000Z"),
       versions: {
-        vegaPaperVersion: "0.1.0",
+        jikuVersion: "0.1.0",
         vegaVersion: "6.2.0",
         vegaLiteVersion: "6.4.1",
       },
@@ -183,7 +183,7 @@ describe("resolveFigureMetaVersions", () => {
   test("reads installed package versions", async () => {
     const versions = await resolveFigureMetaVersions();
 
-    expect(versions.vegaPaperVersion).toBe("0.2.0");
+    expect(versions.jikuVersion).toBe("0.2.0");
     expect(versions.vegaVersion.length).toBeGreaterThan(0);
     expect(versions.vegaLiteVersion.length).toBeGreaterThan(0);
   });
@@ -201,21 +201,21 @@ describe("buildTemplateFigureMeta", () => {
       options: { x: "latency_ms", y: "score", label: "model", color: "family" },
       createdAt: new Date("2026-07-08T00:00:00.000Z"),
       versions: {
-        vegaPaperVersion: "0.1.5",
+        jikuVersion: "0.1.5",
         vegaVersion: "6.2.0",
         vegaLiteVersion: "6.4.1",
       },
     });
 
     expect(meta).toEqual({
-      generatedBy: "vega-paper",
+      generatedBy: "jiku",
       command: "template",
       template: "pareto-frontier",
       input: "examples/pareto-frontier/data.csv",
       output: "examples/pareto-frontier/output.svg",
       specOut: "examples/pareto-frontier/chart.vl.json",
       createdAt: "2026-07-08T00:00:00.000Z",
-      vegaPaperVersion: "0.1.5",
+      jikuVersion: "0.1.5",
       vegaVersion: "6.2.0",
       vegaLiteVersion: "6.4.1",
       theme: "paper-clean",
@@ -235,7 +235,7 @@ describe("buildTemplateFigureMeta", () => {
       options: { x: "flops", y: "loss" },
       createdAt: new Date("2026-07-08T00:00:00.000Z"),
       versions: {
-        vegaPaperVersion: "0.1.5",
+        jikuVersion: "0.1.5",
         vegaVersion: "6.2.0",
         vegaLiteVersion: "6.4.1",
       },

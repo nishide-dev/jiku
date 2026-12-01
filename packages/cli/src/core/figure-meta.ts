@@ -1,11 +1,11 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join, parse } from "node:path";
-import { VegaPaperError } from "./errors";
+import { JikuError } from "./errors";
 import type { InferAggregateMethod, InferChartType, VegaLiteFieldType } from "./infer";
 import {
   resolveCliNodeModulesDirectory,
   resolveCliPackageRootFromMeta,
-  resolveVegaPaperHome,
+  resolveJikuHome,
 } from "./install-root";
 import type { RenderFormat } from "./render-format";
 import type { TemplateName } from "./template";
@@ -28,13 +28,13 @@ export type FigureMetaInferSnapshot = {
 };
 
 export type InferFigureMeta = {
-  generatedBy: "vega-paper";
+  generatedBy: "jiku";
   command: "infer";
   input: string;
   output: string;
   specOut: string;
   createdAt: string;
-  vegaPaperVersion: string;
+  jikuVersion: string;
   vegaVersion: string;
   vegaLiteVersion: string;
   theme?: string;
@@ -44,12 +44,12 @@ export type InferFigureMeta = {
 };
 
 export type RenderFigureMeta = {
-  generatedBy: "vega-paper";
+  generatedBy: "jiku";
   command: "render";
   input: string;
   output: string;
   createdAt: string;
-  vegaPaperVersion: string;
+  jikuVersion: string;
   vegaVersion: string;
   vegaLiteVersion: string;
   theme?: string;
@@ -60,14 +60,14 @@ export type RenderFigureMeta = {
 export type TemplateOptionsSnapshot = Record<string, string | number | boolean | string[]>;
 
 export type TemplateFigureMeta = {
-  generatedBy: "vega-paper";
+  generatedBy: "jiku";
   command: "template";
   template: TemplateName;
   input?: string;
   output: string;
   specOut: string;
   createdAt: string;
-  vegaPaperVersion: string;
+  jikuVersion: string;
   vegaVersion: string;
   vegaLiteVersion: string;
   theme?: string;
@@ -136,7 +136,7 @@ export type BuildFigureMetaInput = {
 };
 
 export type FigureMetaVersions = {
-  vegaPaperVersion: string;
+  jikuVersion: string;
   vegaVersion: string;
   vegaLiteVersion: string;
 };
@@ -210,17 +210,17 @@ export function buildFigureMeta(input: BuildFigureMetaInput): InferFigureMeta {
   const versions = input.versions;
 
   if (versions === undefined) {
-    throw new VegaPaperError("Figure meta requires version metadata.");
+    throw new JikuError("Figure meta requires version metadata.");
   }
 
   const meta: InferFigureMeta = {
-    generatedBy: "vega-paper",
+    generatedBy: "jiku",
     command: "infer",
     input: input.inputPath,
     output: input.outputPath,
     specOut: input.specOutPath,
     createdAt: createdAt.toISOString(),
-    vegaPaperVersion: versions.vegaPaperVersion,
+    jikuVersion: versions.jikuVersion,
     vegaVersion: versions.vegaVersion,
     vegaLiteVersion: versions.vegaLiteVersion,
     infer: buildInferSnapshot(input.chart, input.options),
@@ -242,16 +242,16 @@ export function buildRenderFigureMeta(input: BuildRenderFigureMetaInput): Render
   const versions = input.versions;
 
   if (versions === undefined) {
-    throw new VegaPaperError("Figure meta requires version metadata.");
+    throw new JikuError("Figure meta requires version metadata.");
   }
 
   const meta: RenderFigureMeta = {
-    generatedBy: "vega-paper",
+    generatedBy: "jiku",
     command: "render",
     input: input.inputPath,
     output: input.outputPath,
     createdAt: createdAt.toISOString(),
-    vegaPaperVersion: versions.vegaPaperVersion,
+    jikuVersion: versions.jikuVersion,
     vegaVersion: versions.vegaVersion,
     vegaLiteVersion: versions.vegaLiteVersion,
     format: input.format,
@@ -271,17 +271,17 @@ export function buildTemplateFigureMeta(input: BuildTemplateFigureMetaInput): Te
   const versions = input.versions;
 
   if (versions === undefined) {
-    throw new VegaPaperError("Figure meta requires version metadata.");
+    throw new JikuError("Figure meta requires version metadata.");
   }
 
   const meta: TemplateFigureMeta = {
-    generatedBy: "vega-paper",
+    generatedBy: "jiku",
     command: "template",
     template: input.template,
     output: input.outputPath,
     specOut: input.specOutPath,
     createdAt: createdAt.toISOString(),
-    vegaPaperVersion: versions.vegaPaperVersion,
+    jikuVersion: versions.jikuVersion,
     vegaVersion: versions.vegaVersion,
     vegaLiteVersion: versions.vegaLiteVersion,
     options: input.options,
@@ -313,27 +313,27 @@ function applyOutputFormatMeta(
 }
 
 export async function resolveFigureMetaVersions(): Promise<FigureMetaVersions> {
-  const home = resolveVegaPaperHome();
+  const home = resolveJikuHome();
   const cliPackageRoot = resolveCliPackageRootFromMeta(import.meta.url);
   const nodeModules = await resolveCliNodeModulesDirectory();
 
-  let vegaPaperVersion: string;
+  let jikuVersion: string;
   if (home) {
     try {
       const version = (await readFile(join(home, "VERSION"), "utf8")).trim();
       if (version.length === 0) {
         throw new Error("empty VERSION");
       }
-      vegaPaperVersion = version;
+      jikuVersion = version;
     } catch {
-      vegaPaperVersion = await readPackageVersion(cliPackageRoot, "vega-paper");
+      jikuVersion = await readPackageVersion(cliPackageRoot, "jiku");
     }
   } else {
-    vegaPaperVersion = await readPackageVersion(cliPackageRoot, "vega-paper");
+    jikuVersion = await readPackageVersion(cliPackageRoot, "jiku");
   }
 
   return {
-    vegaPaperVersion,
+    jikuVersion,
     vegaVersion: await readPackageVersion(join(nodeModules, "vega"), "vega"),
     vegaLiteVersion: await readPackageVersion(join(nodeModules, "vega-lite"), "vega-lite"),
   };
@@ -344,11 +344,11 @@ export async function writeFigureMeta(metaOutputPath: string, meta: FigureMeta):
     await mkdir(dirname(metaOutputPath), { recursive: true });
     await writeFile(metaOutputPath, `${JSON.stringify(meta, null, 2)}\n`, "utf8");
   } catch (error) {
-    if (error instanceof VegaPaperError) {
+    if (error instanceof JikuError) {
       throw error;
     }
 
-    throw new VegaPaperError(`Could not write figure meta to ${metaOutputPath}.`);
+    throw new JikuError(`Could not write figure meta to ${metaOutputPath}.`);
   }
 }
 
@@ -359,16 +359,16 @@ async function readPackageVersion(packageDirectory: string, packageName: string)
     ) as { version?: string };
 
     if (typeof packageJson.version !== "string" || packageJson.version.length === 0) {
-      throw new VegaPaperError(`Could not read version from installed "${packageName}" package.`);
+      throw new JikuError(`Could not read version from installed "${packageName}" package.`);
     }
 
     return packageJson.version;
   } catch (error) {
-    if (error instanceof VegaPaperError) {
+    if (error instanceof JikuError) {
       throw error;
     }
 
-    throw new VegaPaperError(`Could not read version from installed "${packageName}" package.`);
+    throw new JikuError(`Could not read version from installed "${packageName}" package.`);
   }
 }
 
@@ -377,7 +377,7 @@ function parseAggregateMethod(value: string): InferAggregateMethod {
     return value as InferAggregateMethod;
   }
 
-  throw new VegaPaperError(
+  throw new JikuError(
     `Invalid value "${value}" for --aggregate. Expected one of: ${VALID_AGGREGATE_METHODS.join(", ")}.`,
   );
 }
@@ -389,14 +389,14 @@ function parseFieldType(value: string): VegaLiteFieldType {
     return value as VegaLiteFieldType;
   }
 
-  throw new VegaPaperError(
+  throw new JikuError(
     `Invalid value "${value}" for field type override. Expected one of: quantitative, nominal, ordinal, temporal.`,
   );
 }
 
 function requireOption(value: string | undefined, flag: string): string {
   if (value === undefined || value === "") {
-    throw new VegaPaperError(`Missing required option ${flag}.`);
+    throw new JikuError(`Missing required option ${flag}.`);
   }
 
   return value;
@@ -406,7 +406,7 @@ function parsePositiveDimension(value: string): number {
   const numericValue = Number(value);
 
   if (!Number.isFinite(numericValue) || numericValue <= 0) {
-    throw new VegaPaperError("Invalid positive dimension in figure meta snapshot.");
+    throw new JikuError("Invalid positive dimension in figure meta snapshot.");
   }
 
   return numericValue;

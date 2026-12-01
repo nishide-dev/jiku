@@ -28,7 +28,7 @@ describe("loadJsonSpec", () => {
 });
 
 async function tempSpecPath(fileName: string): Promise<string> {
-  return join(await mkdtemp(join(tmpdir(), "vega-paper-spec-")), fileName);
+  return join(await mkdtemp(join(tmpdir(), "jiku-spec-")), fileName);
 }
 
 describe("detectSpecType", () => {

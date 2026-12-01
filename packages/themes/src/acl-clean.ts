@@ -1,10 +1,10 @@
 import { categoryRangeFromPalette } from "./palettes/apply-palette";
 import { getPalette } from "./palettes/registry";
-import type { VegaPaperTheme } from "./registry";
+import type { JikuTheme } from "./registry";
 
 const palette = getPalette("carbon-categorical");
 
-export const aclClean: VegaPaperTheme = {
+export const aclClean: JikuTheme = {
   name: "acl-clean",
   displayName: "ACL Clean",
   description: "Compact two-column NLP paper theme optimized for small figure widths.",

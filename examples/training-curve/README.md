@@ -1,11 +1,11 @@
 # Training curve (infer)
 
-CSV inputs for `vega-paper infer` line charts. `data.csv` has one row per epoch and model. `runs.csv` has duplicate keys so `--aggregate` is meaningful. `data-with-error.csv` adds a symmetric standard-error column for `--error-band`.
+CSV inputs for `jiku infer` line charts. `data.csv` has one row per epoch and model. `runs.csv` has duplicate keys so `--aggregate` is meaningful. `data-with-error.csv` adds a symmetric standard-error column for `--error-band`.
 
 ## Line chart (clean data)
 
 ```bash
-vega-paper infer examples/training-curve/data.csv \
+jiku infer examples/training-curve/data.csv \
   --chart line \
   --x epoch \
   --y f1 \
@@ -17,7 +17,7 @@ vega-paper infer examples/training-curve/data.csv \
 ## Line chart with mean aggregation (raw runs)
 
 ```bash
-vega-paper infer examples/training-curve/runs.csv \
+jiku infer examples/training-curve/runs.csv \
   --chart line \
   --x epoch \
   --y f1 \
@@ -32,7 +32,7 @@ vega-paper infer examples/training-curve/runs.csv \
 `f1_se` is a symmetric standard-error magnitude. On `--chart line`, `--error-band` generates a layered spec: a shaded `errorband` layer (`extent: "stderr"`, `opacity: 0.25`) drawn behind a `line` layer — the shaded uncertainty band expected for learning curves. Error **bars** (per-point whiskers) are different: on `bar`, `scatter`, and `area` charts the same flag maps to `encoding.yError` instead. Do not combine with `--aggregate`.
 
 ```bash
-vega-paper infer examples/training-curve/data-with-error.csv \
+jiku infer examples/training-curve/data-with-error.csv \
   --chart line \
   --x epoch \
   --y f1 \
@@ -45,7 +45,7 @@ vega-paper infer examples/training-curve/data-with-error.csv \
 ## Render
 
 ```bash
-vega-paper render examples/training-curve/chart.vl.json \
+jiku render examples/training-curve/chart.vl.json \
   --theme paper-clean \
   --format svg \
   --out examples/training-curve/output.svg
@@ -54,7 +54,7 @@ vega-paper render examples/training-curve/chart.vl.json \
 ## Lint
 
 ```bash
-vega-paper lint examples/training-curve/chart.vl.json --lint-profile paper
+jiku lint examples/training-curve/chart.vl.json --lint-profile paper
 ```
 
 Committed `.vl.json` files are reference outputs from the commands above. `output.svg` is generated locally and not committed.

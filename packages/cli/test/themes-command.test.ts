@@ -3,7 +3,7 @@ import { mkdir, rm } from "node:fs/promises";
 import { join } from "node:path";
 import { Command } from "commander";
 import { registerThemesCommand } from "../src/commands/themes";
-import { VegaPaperError } from "../src/core/errors";
+import { JikuError } from "../src/core/errors";
 
 describe("themes command", () => {
   test("prints theme list as a table", async () => {
@@ -52,9 +52,9 @@ describe("themes command", () => {
     expect(output.stdout).toContain("IBM Carbon");
   });
 
-  test("throws VegaPaperError for unknown themes", async () => {
+  test("throws JikuError for unknown themes", async () => {
     await expect(runThemesCommand(["themes", "show", "missing-theme"])).rejects.toBeInstanceOf(
-      VegaPaperError,
+      JikuError,
     );
   });
 
@@ -88,7 +88,7 @@ async function runThemesCommand(args: string[]): Promise<{ stdout: string }> {
   registerThemesCommand(program, (value) => {
     stdout += value;
   });
-  await program.parseAsync(["node", "vega-paper", ...args]);
+  await program.parseAsync(["node", "jiku", ...args]);
 
   return { stdout };
 }

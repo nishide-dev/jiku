@@ -1,5 +1,5 @@
 import { basename, extname } from "node:path";
-import type { VegaPaperTheme } from "./registry";
+import type { JikuTheme } from "./registry";
 import {
   assertThemeMode,
   assertThemeName,
@@ -9,7 +9,7 @@ import {
   THEME_FILE_ALLOWED_KEYS,
 } from "./theme-schema";
 
-export async function loadThemeFromFile(filePath: string): Promise<VegaPaperTheme> {
+export async function loadThemeFromFile(filePath: string): Promise<JikuTheme> {
   let contents: string;
 
   try {

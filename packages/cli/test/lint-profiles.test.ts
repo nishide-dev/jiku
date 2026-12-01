@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { VegaPaperError } from "../src/core/errors";
+import { JikuError } from "../src/core/errors";
 import {
   DEFAULT_LINT_PROFILE_NAME,
   getLintProfile,
@@ -77,7 +77,7 @@ describe("lint profiles", () => {
   });
 
   test("throws a CLI error for unknown profiles", () => {
-    expect(() => getLintProfile("unknown")).toThrow(VegaPaperError);
+    expect(() => getLintProfile("unknown")).toThrow(JikuError);
     expect(() => getLintProfile("unknown")).toThrow(
       'Unknown lint profile "unknown". Expected one of: paper, web, acl, print.',
     );

@@ -1,5 +1,5 @@
 {
-  "name": "vega-paper-workspace",
+  "name": "jiku-workspace",
   "private": true,
   "type": "module",
   "workspaces": [
@@ -45,7 +45,7 @@
     "template:multipanel": "bun run packages/cli/src/index.ts template multipanel --panel examples/training-curve/chart.vl.json:a:Training --panel examples/ablation-bar/chart.vl.json:b:Ablation --layout hconcat --spec-out examples/multipanel-paper-figure/chart-composed.vl.json"
   },
   "dependencies": {
-    "vega-paper": "workspace:*"
+    "jiku": "workspace:*"
   },
   "devDependencies": {
     "@biomejs/biome": "2.4.16",

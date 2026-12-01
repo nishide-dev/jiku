@@ -7,7 +7,7 @@ Demonstrates loading a user theme JSON file with `--theme`.
 From the repository root:
 
 ```bash
-vega-paper render examples/custom-theme/chart.vl.json \
+jiku render examples/custom-theme/chart.vl.json \
   --theme examples/custom-theme/theme.json \
   --format svg \
   --out examples/custom-theme/output.svg
@@ -16,7 +16,7 @@ vega-paper render examples/custom-theme/chart.vl.json \
 Inspect the theme:
 
 ```bash
-vega-paper themes show examples/custom-theme/theme.json
+jiku themes show examples/custom-theme/theme.json
 ```
 
 ## Theme file format

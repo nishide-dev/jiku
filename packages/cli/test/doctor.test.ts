@@ -34,8 +34,7 @@ describe("doctor core", () => {
     const environment: DoctorEnvironment = {
       getBunVersion: async () => "1.3.14",
       getNodeVersion: async () => "v25.9.0",
-      resolveExecutable: async (name) =>
-        name === "vega-paper" ? "node_modules/.bin/vega-paper" : undefined,
+      resolveExecutable: async (name) => (name === "jiku" ? "node_modules/.bin/jiku" : undefined),
       resolveVegaCliBinary: async (name) => `bin/${name}`,
     };
 
@@ -43,9 +42,9 @@ describe("doctor core", () => {
       { name: "bun", status: "ok", message: "1.3.14", required: true },
       { name: "node", status: "ok", message: "v25.9.0", required: true },
       {
-        name: "vega-paper bin",
+        name: "jiku bin",
         status: "ok",
-        message: "node_modules/.bin/vega-paper",
+        message: "node_modules/.bin/jiku",
         required: true,
       },
       { name: "vl2svg", status: "ok", message: "bin/vl2svg", required: true },
@@ -64,7 +63,7 @@ describe("doctor core", () => {
       const fakeVg2svg = join(pathDir, "vg2svg");
 
       await createExecutable(
-        join(workspace, "node_modules", ".bin", "vega-paper"),
+        join(workspace, "node_modules", ".bin", "jiku"),
         "#!/bin/sh\nexit 0\n",
       );
       await createExecutable(fakeNode, "#!/bin/sh\necho v99.0.0\nexit 0\n");
@@ -165,7 +164,7 @@ async function runDoctorCommand(
       exitCode = value;
     },
   );
-  await program.parseAsync(["node", "vega-paper", ...args]);
+  await program.parseAsync(["node", "jiku", ...args]);
 
   return { stdout, exitCode };
 }
@@ -175,7 +174,7 @@ async function withTemporaryWorkspace<T>(
 ): Promise<T> {
   const previousCwd = process.cwd();
   const previousPath = process.env.PATH;
-  const workspace = await mkdtemp(join(tmpdir(), "vega-paper-doctor-test-"));
+  const workspace = await mkdtemp(join(tmpdir(), "jiku-doctor-test-"));
   const pathDir = join(workspace, "path-bin");
 
   await mkdir(pathDir, { recursive: true });

@@ -1,4 +1,4 @@
-import { VegaPaperError } from "./errors";
+import { JikuError } from "./errors";
 
 export type LintProfileName = "paper" | "web" | "acl" | "print";
 
@@ -77,7 +77,7 @@ export function getLintProfile(
     return LINT_PROFILES[profileName];
   }
 
-  throw new VegaPaperError(
+  throw new JikuError(
     `Unknown lint profile "${profileName}". Expected one of: ${listLintProfileNames().join(", ")}.`,
   );
 }

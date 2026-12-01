@@ -1,8 +1,8 @@
-# VegaPaper Roadmap
+# Jiku Roadmap
 
 **Last updated:** 2026-06-04 (Phase 4d done)
 
-This document is the **living roadmap** for VegaPaper. It supersedes §13 in [`initial-design.md`](./initial-design.md) for phase ordering and current status.
+This document is the **living roadmap** for Jiku. It supersedes §13 in [`initial-design.md`](./initial-design.md) for phase ordering and current status.
 
 - **Product vision and design rationale:** [`initial-design.md`](./initial-design.md) (founding document, mostly frozen)
 - **Implementation specs and plans:** [`superpowers/specs/`](./superpowers/specs/) and [`superpowers/plans/`](./superpowers/plans/)
@@ -50,9 +50,9 @@ See: `docs/superpowers/specs/2026-06-01-vega-paper-render-mvp-design.md` and rel
 
 ## Phase 2: AI Skill — Done
 
-- `skills/vega-paper/SKILL.md`
+- `skills/jiku/SKILL.md`
 - References: chart selection, theme catalog, paper style guide, Vega-Lite patterns
-- Agents call `vega-paper` directly (skill script wrappers removed; see CLI invocation docs spec)
+- Agents call `jiku` directly (skill script wrappers removed; see CLI invocation docs spec)
 - Cursor install instructions in SKILL.md
 
 ---
@@ -74,7 +74,7 @@ Also delivered:
 
 ## Phase 4a: CLI distribution & install — Done
 
-**Goal:** Use `vega-paper` outside a monorepo checkout. Primary UX: **`curl -fsSL …/install.sh | bash`** → downloads **GitHub Release** assets → `vega-paper` on PATH (with `vl2svg` / `vg2svg` bundled or shimmed).
+**Goal:** Use `jiku` outside a monorepo checkout. Primary UX: **`curl -fsSL …/install.sh | bash`** → downloads **GitHub Release** assets → `jiku` on PATH (with `vl2svg` / `vg2svg` bundled or shimmed).
 
 **Distribution model:** GitHub Release binaries only — **no npm publish**.
 
@@ -84,7 +84,7 @@ Spec: [`superpowers/specs/2026-06-03-vega-paper-github-release-install-design.md
 
 1. **`dist/` builds** — compiled CLI bundle for release packaging
 2. **`install.sh` skeleton** — prefix layout, shims, `--from-repo` for dev/CI
-3. **Install-root resolution** — `VEGA_PAPER_HOME`, Vega CLI lookup from any cwd
+3. **Install-root resolution** — `JIKU_HOME`, Vega CLI lookup from any cwd
 4. **`doctor` + docs** — README, SKILL.md; CI `install:smoke` via `--from-repo`
 
 ### Phase 4a-2 — Done
@@ -102,7 +102,7 @@ Public install: tag `v0.1.0` (or later) + `curl | bash`.
 **Current dev-repo invocation (unchanged for contributors):**
 
 ```bash
-vega-paper --help
+jiku --help
 ```
 
 ---
@@ -116,7 +116,7 @@ vega-paper --help
 
 Delivered:
 
-- `resolveThemeRef` / `loadThemeFromFile` in `@vega-paper/themes`
+- `resolveThemeRef` / `loadThemeFromFile` in `@jiku/themes`
 - `--theme <name|path>` on `render` and `infer`
 - `themes show` for custom JSON files
 - `examples/custom-theme/` + README / Skill docs
