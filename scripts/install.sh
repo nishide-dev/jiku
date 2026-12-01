@@ -4,7 +4,7 @@ set -euo pipefail
 # BASH_SOURCE is unset when piped (curl ... | bash); repo-relative paths are
 # only needed for --from-repo / --from-tarball, which run from a checkout.
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]:-.}")/.." && pwd)"
-VERSION="0.2.0"
+VERSION="0.3.0"
 JIKU_HOME="${JIKU_HOME:-$HOME/.local/share/jiku}"
 PREFIX="${PREFIX:-$HOME/.local}"
 GITHUB_REPO="nishide-dev/jiku"

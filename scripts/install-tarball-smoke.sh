@@ -2,7 +2,7 @@
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-VERSION="0.2.0"
+VERSION="0.3.0"
 SMOKE_HOME="$(mktemp -d "${TMPDIR:-/tmp}/jiku-tarball-home.XXXXXX")"
 SMOKE_PREFIX="$(mktemp -d "${TMPDIR:-/tmp}/jiku-tarball-prefix.XXXXXX")"
 

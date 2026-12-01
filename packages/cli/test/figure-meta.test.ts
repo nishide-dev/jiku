@@ -183,7 +183,7 @@ describe("resolveFigureMetaVersions", () => {
   test("reads installed package versions", async () => {
     const versions = await resolveFigureMetaVersions();
 
-    expect(versions.jikuVersion).toBe("0.2.0");
+    expect(versions.jikuVersion).toBe("0.3.0");
     expect(versions.vegaVersion.length).toBeGreaterThan(0);
     expect(versions.vegaLiteVersion.length).toBeGreaterThan(0);
   });
