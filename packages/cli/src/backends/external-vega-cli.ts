@@ -2,12 +2,12 @@ import { spawn } from "node:child_process";
 import { access, readdir, realpath } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, sep } from "node:path";
-import { VegaPaperError } from "../core/errors";
+import { JikuError } from "../core/errors";
 import {
   resolveCliPackageRootFromMeta,
   resolveExecutableOnPath,
   resolveInstallBinDirectoryAsync,
-  resolveVegaPaperHome,
+  resolveJikuHome,
   shouldUseCliPackageInstallBin,
 } from "../core/install-root";
 import type { RenderFormat } from "../core/render-format";
@@ -54,7 +54,7 @@ export async function resolveVegaCliBinary(binary: VegaCliBinaryName): Promise<s
   const workspace = await getWorkspacePath();
   const candidates: string[] = [];
 
-  if (resolveVegaPaperHome()) {
+  if (resolveJikuHome()) {
     candidates.push(join(await resolveInstallBinDirectoryAsync(), binary));
   }
 
@@ -140,16 +140,14 @@ async function runBinary(command: string, displayName: string, args: string[]): 
 
       if (error.code === "ENOENT") {
         reject(
-          new VegaPaperError(
-            `Missing Vega CLI binary "${displayName}". Install vega-paper via install.sh or ensure ${displayName} is on PATH.`,
+          new JikuError(
+            `Missing Vega CLI binary "${displayName}". Install jiku via install.sh or ensure ${displayName} is on PATH.`,
           ),
         );
         return;
       }
 
-      reject(
-        new VegaPaperError(`Failed to start Vega CLI binary "${displayName}": ${error.message}`),
-      );
+      reject(new JikuError(`Failed to start Vega CLI binary "${displayName}": ${error.message}`));
     });
 
     child.on("close", (code) => {
@@ -166,9 +164,7 @@ async function runBinary(command: string, displayName: string, args: string[]): 
 
       const detail = stderr.trim() ? `\n${stderr.trim()}` : "";
       reject(
-        new VegaPaperError(
-          `Vega CLI binary "${displayName}" failed with exit code ${code}.${detail}`,
-        ),
+        new JikuError(`Vega CLI binary "${displayName}" failed with exit code ${code}.${detail}`),
       );
     });
   });

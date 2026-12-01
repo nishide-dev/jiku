@@ -8,15 +8,15 @@ import { posterDark } from "./poster-dark";
 import { shadcnDark } from "./shadcn-dark";
 import { shadcnLight } from "./shadcn-light";
 
-export type VegaPaperThemeTarget = "paper" | "slide" | "web" | "poster";
-export type VegaPaperThemeMode = "light" | "dark" | "print";
+export type JikuThemeTarget = "paper" | "slide" | "web" | "poster";
+export type JikuThemeMode = "light" | "dark" | "print";
 
-export interface VegaPaperTheme {
+export interface JikuTheme {
   name: string;
   displayName: string;
   description: string;
-  target: VegaPaperThemeTarget;
-  mode: VegaPaperThemeMode;
+  target: JikuThemeTarget;
+  mode: JikuThemeMode;
   paletteId?: string;
   paletteAttribution?: PaletteAttribution;
   config: Record<string, unknown>;
@@ -33,11 +33,11 @@ export const themes = [
   posterDark,
 ] as const;
 
-export function listThemes(): VegaPaperTheme[] {
+export function listThemes(): JikuTheme[] {
   return themes.map(cloneTheme);
 }
 
-export function getTheme(name: string): VegaPaperTheme {
+export function getTheme(name: string): JikuTheme {
   const theme = themes.find((candidate) => candidate.name === name);
 
   if (!theme) {
@@ -47,6 +47,6 @@ export function getTheme(name: string): VegaPaperTheme {
   return cloneTheme(theme);
 }
 
-function cloneTheme(theme: VegaPaperTheme): VegaPaperTheme {
+function cloneTheme(theme: JikuTheme): JikuTheme {
   return structuredClone(theme);
 }

@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { normalizeRenderOptions } from "../src/commands/render";
-import { VegaPaperError } from "../src/core/errors";
+import { JikuError } from "../src/core/errors";
 import { renderChart } from "../src/core/render";
 
 describe("normalizeRenderOptions", () => {
@@ -56,7 +56,7 @@ describe("normalizeRenderOptions", () => {
         format: "gif",
         out: "chart.gif",
       }),
-    ).toThrow(VegaPaperError);
+    ).toThrow(JikuError);
   });
 
   test("requires an output path", () => {
@@ -95,6 +95,6 @@ describe("renderChart", () => {
         format: "svg",
         themeName: "missing-theme",
       }),
-    ).rejects.toBeInstanceOf(VegaPaperError);
+    ).rejects.toBeInstanceOf(JikuError);
   });
 });

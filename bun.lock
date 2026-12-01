@@ -3,9 +3,9 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "vega-paper-workspace",
+      "name": "jiku-workspace",
       "dependencies": {
-        "vega-paper": "workspace:*",
+        "jiku": "workspace:*",
       },
       "devDependencies": {
         "@biomejs/biome": "2.4.16",
@@ -14,13 +14,13 @@
       },
     },
     "packages/cli": {
-      "name": "vega-paper",
+      "name": "jiku",
       "version": "0.1.0",
       "bin": {
-        "vega-paper": "./src/index.ts",
+        "jiku": "./src/index.ts",
       },
       "dependencies": {
-        "@vega-paper/themes": "workspace:*",
+        "@jiku/themes": "workspace:*",
         "commander": "latest",
         "vega": "latest",
         "vega-cli": "latest",
@@ -28,7 +28,7 @@
       },
     },
     "packages/themes": {
-      "name": "@vega-paper/themes",
+      "name": "@jiku/themes",
       "version": "0.1.0",
     },
   },
@@ -62,7 +62,7 @@
 
     "@types/node": ["@types/node@25.9.1", "", { "dependencies": { "undici-types": ">=7.24.0 <7.24.7" } }, "sha512-xfrlY7UD5rMJk3ZVJP8BNzS28J36YJg+xp+LPXV1TdWxr8uMH5A860QNxYDGQe/ylDSgjxE52Q9VnO7p75tJxg=="],
 
-    "@vega-paper/themes": ["@vega-paper/themes@workspace:packages/themes"],
+    "@jiku/themes": ["@jiku/themes@workspace:packages/themes"],
 
     "ansi-regex": ["ansi-regex@6.2.2", "", {}, "sha512-Bq3SmSpyFHaWjPk8If9yc6svM8c56dB5BAtW4Qbw5jHTwwXXcTLoRMkpDJp6VL0XzlWaCHTXrkFURMYmD0sLqg=="],
 
@@ -250,7 +250,7 @@
 
     "vega-loader": ["vega-loader@5.1.0", "", { "dependencies": { "d3-dsv": "^3.0.1", "topojson-client": "^3.1.0", "vega-format": "^2.1.0", "vega-util": "^2.1.0" } }, "sha512-GaY3BdSPbPNdtrBz8SYUBNmNd8mdPc3mtdZfdkFazQ0RD9m+Toz5oR8fKnTamNSk9fRTJX0Lp3uEqxrAlQVreg=="],
 
-    "vega-paper": ["vega-paper@workspace:packages/cli"],
+    "jiku": ["jiku@workspace:packages/cli"],
 
     "vega-parser": ["vega-parser@7.1.0", "", { "dependencies": { "vega-dataflow": "^6.1.0", "vega-event-selector": "^4.0.0", "vega-functions": "^6.1.0", "vega-scale": "^8.1.0", "vega-util": "^2.1.0" } }, "sha512-g0lrYxtmYVW8G6yXpIS4J3Uxt9OUSkc0bLu5afoYDo4rZmoOOdll3x3ebActp5LHPW+usZIE+p5nukRS2vEc7Q=="],
 

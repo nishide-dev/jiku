@@ -1,10 +1,10 @@
 import { categoryRangeFromPalette } from "./palettes/apply-palette";
 import { getPalette } from "./palettes/registry";
-import type { VegaPaperTheme } from "./registry";
+import type { JikuTheme } from "./registry";
 
 const palette = getPalette("ft-line-web");
 
-export const natureSoft: VegaPaperTheme = {
+export const natureSoft: JikuTheme = {
   name: "nature-soft",
   displayName: "Nature Soft",
   description: "Soft biomedical journal style with minimal axes and muted distinguishable colors.",

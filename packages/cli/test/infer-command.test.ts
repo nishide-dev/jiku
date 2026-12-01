@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { Command } from "commander";
 import { registerInferCommand } from "../src/commands/infer";
-import { VegaPaperError } from "../src/core/errors";
+import { JikuError } from "../src/core/errors";
 import type { InferRequest, InferResult } from "../src/core/infer";
 import { inferVegaLiteSpec } from "../src/core/infer";
 import type { LintResult } from "../src/core/lint";
@@ -430,9 +430,7 @@ describe("infer command", () => {
         "score",
         "--strict",
       ]),
-    ).rejects.toThrow(
-      new VegaPaperError('The "--strict" option requires "--lint-profile <name>".'),
-    );
+    ).rejects.toThrow(new JikuError('The "--strict" option requires "--lint-profile <name>".'));
   });
 
   test("rejects unknown lint profiles before lint execution", async () => {
@@ -472,9 +470,7 @@ describe("infer command", () => {
         },
       ),
     ).rejects.toThrow(
-      new VegaPaperError(
-        'Unknown lint profile "unknown". Expected one of: paper, web, acl, print.',
-      ),
+      new JikuError('Unknown lint profile "unknown". Expected one of: paper, web, acl, print.'),
     );
 
     expect(calls.inferCalls).toEqual([]);
@@ -581,20 +577,18 @@ describe("infer command", () => {
         "--spec-out",
         "chart.vl.json",
       ]),
-    ).rejects.toThrow(new VegaPaperError('The "--theme" option requires "--out <path>".'));
+    ).rejects.toThrow(new JikuError('The "--theme" option requires "--out <path>".'));
   });
 
   test("rejects missing both --out and --spec-out", async () => {
     await expect(
       runInferCommand(["infer", "results.csv", "--chart", "line", "--x", "epoch", "--y", "score"]),
     ).rejects.toThrow(
-      new VegaPaperError(
-        'Missing output destination. Use "--spec-out <path>" and/or "--out <path>".',
-      ),
+      new JikuError('Missing output destination. Use "--spec-out <path>" and/or "--out <path>".'),
     );
   });
 
-  test("rejects missing --chart, --x, and --y with VegaPaperError", async () => {
+  test("rejects missing --chart, --x, and --y with JikuError", async () => {
     await expect(
       runInferCommand([
         "infer",
@@ -606,7 +600,7 @@ describe("infer command", () => {
         "--spec-out",
         "chart.vl.json",
       ]),
-    ).rejects.toThrow(new VegaPaperError("Missing required option --chart <type>."));
+    ).rejects.toThrow(new JikuError("Missing required option --chart <type>."));
 
     await expect(
       runInferCommand([
@@ -619,7 +613,7 @@ describe("infer command", () => {
         "--spec-out",
         "chart.vl.json",
       ]),
-    ).rejects.toThrow(new VegaPaperError("Missing required option --x <field>."));
+    ).rejects.toThrow(new JikuError("Missing required option --x <field>."));
 
     await expect(
       runInferCommand([
@@ -632,7 +626,7 @@ describe("infer command", () => {
         "--spec-out",
         "chart.vl.json",
       ]),
-    ).rejects.toThrow(new VegaPaperError("Missing required option --y <field>."));
+    ).rejects.toThrow(new JikuError("Missing required option --y <field>."));
   });
 
   test("accepts png --out paths when rendering", async () => {
@@ -679,7 +673,7 @@ describe("infer command", () => {
     });
   });
 
-  test("wraps spec write failures in VegaPaperError", async () => {
+  test("wraps spec write failures in JikuError", async () => {
     await expect(
       runInferCommand(
         [
@@ -701,7 +695,7 @@ describe("infer command", () => {
           },
         },
       ),
-    ).rejects.toThrow(new VegaPaperError("Could not write generated spec to /tmp/chart.vl.json."));
+    ).rejects.toThrow(new JikuError("Could not write generated spec to /tmp/chart.vl.json."));
   });
 
   test("passes --x-type through to InferRequest", async () => {
@@ -813,7 +807,7 @@ describe("infer command", () => {
         "out.vl.json",
       ]),
     ).rejects.toThrow(
-      new VegaPaperError(
+      new JikuError(
         'Invalid value "invalid" for --x-type. Expected one of: quantitative, nominal, ordinal, temporal.',
       ),
     );
@@ -835,7 +829,7 @@ describe("infer command", () => {
         "--spec-out",
         "out.vl.json",
       ]),
-    ).rejects.toThrow(new VegaPaperError('The "--color-type" option requires "--color <field>".'));
+    ).rejects.toThrow(new JikuError('The "--color-type" option requires "--color <field>".'));
   });
 
   test("runs the real infer path and writes a generated spec", async () => {
@@ -1457,7 +1451,7 @@ describe("infer command", () => {
     };
 
     expect(stdout).toContain(`Wrote ${metaOutputPath}`);
-    expect(meta.generatedBy).toBe("vega-paper");
+    expect(meta.generatedBy).toBe("jiku");
     expect(meta.command).toBe("infer");
     expect(meta.input).toBe("results.csv");
     expect(meta.output).toBe(outputPath);
@@ -1638,13 +1632,13 @@ async function runInferCommand(
     harness.writeFigureMeta,
   );
 
-  await program.parseAsync(["node", "vega-paper", ...args]);
+  await program.parseAsync(["node", "jiku", ...args]);
 
   return { stdout, exitCode };
 }
 
 async function createWorkspace(): Promise<string> {
-  const workspace = await mkdtemp(join(tmpdir(), "vega-paper-infer-command-"));
+  const workspace = await mkdtemp(join(tmpdir(), "jiku-infer-command-"));
   temporaryDirectories.push(workspace);
   return workspace;
 }

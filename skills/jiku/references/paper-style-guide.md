@@ -1,4 +1,4 @@
-# Paper style guide for `vega-paper`
+# Paper style guide for `jiku`
 
 Lint profiles, figure size limits, and style rules for publication-ready specs. See [SKILL.md](../SKILL.md) for the infer → lint → render workflow and CLI commands.
 
@@ -76,7 +76,7 @@ Composite figures — Figure 2(a), 2(b), 2(c) — built with Vega-Lite `hconcat`
 - Compose existing specs with panel labels via the CLI:
 
   ```bash
-  vega-paper template multipanel \
+  jiku template multipanel \
     --panel path/to/first.vl.json:a:Training \
     --panel path/to/second.vl.json:b:Ablation \
     --layout hconcat \
@@ -98,7 +98,7 @@ size each panel, not as something to fix at the top level.
 | Double column / full page width (~700pt) | `paper` (180–720 width range) | ≤ 700 | 2–3 | 180–220 | 150–200 |
 
 Lint the composed spec with the profile matching the layout target:
-`vega-paper lint figure.vl.json --lint-profile acl` for single-column,
+`jiku lint figure.vl.json --lint-profile acl` for single-column,
 `--lint-profile paper` (the default) for double-column figures.
 
 - More than 3 panels in one row is rarely readable at paper scale — switch to
@@ -148,7 +148,7 @@ Errors (always blocking):
 For ML conference figures, add `--domain ml` to opt in to ML-paper rules on top of the selected profile:
 
 ```bash
-vega-paper lint chart.vl.json --profile paper --domain ml
+jiku lint chart.vl.json --profile paper --domain ml
 ```
 
 Without `--domain ml`, none of these rules run and lint output is unchanged. All ML rules are **warnings**; combine with `--strict` to gate CI.

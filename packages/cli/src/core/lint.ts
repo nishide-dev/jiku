@@ -1,4 +1,4 @@
-import { VegaPaperError } from "./errors";
+import { JikuError } from "./errors";
 import { loadLintDataRows } from "./lint-data";
 import { getLintProfile } from "./lint-profiles";
 import { runLintRules } from "./lint-rules";
@@ -30,7 +30,7 @@ export function parseLintDomain(value: string): LintDomain {
     return value as LintDomain;
   }
 
-  throw new VegaPaperError(
+  throw new JikuError(
     `Unknown lint domain "${value}". Expected one of: ${LINT_DOMAINS.join(", ")}.`,
   );
 }
@@ -48,7 +48,7 @@ export async function lintSpec(request: LintRequest): Promise<LintResult> {
   try {
     spec = await loadJsonSpec(request.inputPath);
   } catch (error) {
-    if (error instanceof VegaPaperError) {
+    if (error instanceof JikuError) {
       return createLintResult([
         {
           severity: "error",
@@ -68,7 +68,7 @@ export async function lintSpec(request: LintRequest): Promise<LintResult> {
   try {
     specType = detectSpecType(spec);
   } catch (error) {
-    if (error instanceof VegaPaperError) {
+    if (error instanceof JikuError) {
       return createLintResult([
         {
           severity: "error",

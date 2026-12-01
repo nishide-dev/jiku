@@ -1,10 +1,10 @@
 import { categoryRangeFromPalette } from "./palettes/apply-palette";
 import { getPalette } from "./palettes/registry";
-import type { VegaPaperTheme } from "./registry";
+import type { JikuTheme } from "./registry";
 
 const palette = getPalette("catppuccin-mocha");
 
-export const shadcnDark: VegaPaperTheme = {
+export const shadcnDark: JikuTheme = {
   name: "shadcn-dark",
   displayName: "shadcn Dark",
   description: "Modern dark chart theme for dashboards, demos, and dark UI surfaces.",

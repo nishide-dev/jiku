@@ -1,4 +1,4 @@
-# Chart selection for `vega-paper infer`
+# Chart selection for `jiku infer`
 
 Choose `--chart` and encoding fields **before** running `infer`. This guide covers selection only; see [SKILL.md](../SKILL.md) for the infer → lint → render workflow.
 

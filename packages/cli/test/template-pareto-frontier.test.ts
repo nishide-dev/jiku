@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { VegaPaperError } from "../src/core/errors";
+import { JikuError } from "../src/core/errors";
 import type { ParetoFrontierRequest } from "../src/core/template";
 import {
   buildParetoFrontierSpec,
@@ -60,7 +60,7 @@ describe("computeMaxYMinXFrontier", () => {
     const rows = [["a", "fast", "5"]];
 
     expect(() => computeMaxYMinXFrontier(rows, 1, 2, { xField: "x", yField: "y" })).toThrow(
-      new VegaPaperError('Field "x" contains a non-numeric value "fast".'),
+      new JikuError('Field "x" contains a non-numeric value "fast".'),
     );
   });
 });
@@ -140,7 +140,7 @@ describe("buildParetoFrontierSpec", () => {
 
   test("rejects fields missing from the CSV header", () => {
     expect(() => buildParetoFrontierSpec(createRequest({ sizeField: "missing" }))).toThrow(
-      new VegaPaperError('Field "missing" was not found.'),
+      new JikuError('Field "missing" was not found.'),
     );
   });
 });

@@ -3,7 +3,7 @@
 ## Heatmap from pre-aggregated counts
 
 ```bash
-vega-paper infer examples/confusion-matrix/data.csv \
+jiku infer examples/confusion-matrix/data.csv \
   --chart heatmap \
   --x predicted \
   --y actual \
@@ -17,7 +17,7 @@ vega-paper infer examples/confusion-matrix/data.csv \
 Each trial row sets `n` to `1`. Summing `n` per `(predicted, actual)` recovers cell counts.
 
 ```bash
-vega-paper infer examples/confusion-matrix/trials.csv \
+jiku infer examples/confusion-matrix/trials.csv \
   --chart heatmap \
   --x predicted \
   --y actual \
@@ -30,7 +30,7 @@ vega-paper infer examples/confusion-matrix/trials.csv \
 ## Render
 
 ```bash
-vega-paper render examples/confusion-matrix/chart.vl.json \
+jiku render examples/confusion-matrix/chart.vl.json \
   --theme paper-clean \
   --format svg \
   --out examples/confusion-matrix/output.svg

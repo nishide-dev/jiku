@@ -1,7 +1,7 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { dirname, join, parse } from "node:path";
 import type { Command } from "commander";
-import { VegaPaperError } from "../core/errors";
+import { JikuError } from "../core/errors";
 import {
   buildFigureMeta,
   type FigureMeta,
@@ -177,20 +177,20 @@ export function normalizeInferOptions(
   const outputPath = options.out;
 
   if (options.strict && options.lintProfile === undefined) {
-    throw new VegaPaperError('The "--strict" option requires "--lint-profile <name>".');
+    throw new JikuError('The "--strict" option requires "--lint-profile <name>".');
   }
 
   const specOutputPath =
     options.specOut ?? (outputPath === undefined ? undefined : toSiblingSpecPath(outputPath));
 
   if (specOutputPath === undefined) {
-    throw new VegaPaperError(
+    throw new JikuError(
       'Missing output destination. Use "--spec-out <path>" and/or "--out <path>".',
     );
   }
 
   if (options.theme !== undefined && outputPath === undefined) {
-    throw new VegaPaperError('The "--theme" option requires "--out <path>".');
+    throw new JikuError('The "--theme" option requires "--out <path>".');
   }
 
   if (outputPath !== undefined) {
@@ -202,11 +202,11 @@ export function normalizeInferOptions(
         scale: options.scale,
       });
     } catch (error) {
-      if (error instanceof VegaPaperError) {
+      if (error instanceof JikuError) {
         throw error;
       }
 
-      throw new VegaPaperError(
+      throw new JikuError(
         error instanceof Error ? error.message : "Invalid render output options.",
       );
     }
@@ -217,7 +217,7 @@ export function normalizeInferOptions(
   const colorType = parseFieldType(options.colorType, "--color-type");
 
   if (colorType !== undefined && options.color === undefined) {
-    throw new VegaPaperError('The "--color-type" option requires "--color <field>".');
+    throw new JikuError('The "--color-type" option requires "--color <field>".');
   }
 
   if (
@@ -225,18 +225,18 @@ export function normalizeInferOptions(
     options.color !== undefined &&
     options.facet === options.color
   ) {
-    throw new VegaPaperError('The "--facet" and "--color" options must use different fields.');
+    throw new JikuError('The "--facet" and "--color" options must use different fields.');
   }
 
   const chart = parseInferChartType(options.chart);
   const aggregateMethod = parseInferAggregateMethod(options.aggregate);
 
   if (chart === "boxplot" && aggregateMethod !== undefined) {
-    throw new VegaPaperError('The "--aggregate" option cannot be used with --chart boxplot.');
+    throw new JikuError('The "--aggregate" option cannot be used with --chart boxplot.');
   }
 
   if (options.errorBand !== undefined && aggregateMethod !== undefined) {
-    throw new VegaPaperError('The "--error-band" option cannot be used with --aggregate.');
+    throw new JikuError('The "--error-band" option cannot be used with --aggregate.');
   }
 
   validateHeatmapOptions(chart, options);
@@ -285,7 +285,7 @@ function parseInferChartType(chart: string | undefined): InferChartType {
     return value;
   }
 
-  throw new VegaPaperError(
+  throw new JikuError(
     `Unsupported chart type "${value}". Expected one of: line, bar, scatter, area, heatmap, boxplot.`,
   );
 }
@@ -299,19 +299,19 @@ function validateBoxplotOptions(chart: InferChartType, options: InferCommandOpti
   const y = requireOption(options.y, "--y <field>");
 
   if (x === y) {
-    throw new VegaPaperError("Boxplot requires distinct --x and --y fields.");
+    throw new JikuError("Boxplot requires distinct --x and --y fields.");
   }
 
   const color = options.color;
 
   if (color !== undefined) {
     if (x === color || y === color) {
-      throw new VegaPaperError("Boxplot requires distinct --x, --y, and --color fields.");
+      throw new JikuError("Boxplot requires distinct --x, --y, and --color fields.");
     }
 
     if (options.facet !== undefined) {
       if (options.facet === x || options.facet === y || options.facet === color) {
-        throw new VegaPaperError(
+        throw new JikuError(
           'The "--facet" field must differ from --x, --y, and --color on boxplot charts.',
         );
       }
@@ -321,7 +321,7 @@ function validateBoxplotOptions(chart: InferChartType, options: InferCommandOpti
   }
 
   if (options.facet !== undefined && (options.facet === x || options.facet === y)) {
-    throw new VegaPaperError('The "--facet" field must differ from --x and --y on boxplot charts.');
+    throw new JikuError('The "--facet" field must differ from --x and --y on boxplot charts.');
   }
 }
 
@@ -333,11 +333,11 @@ function validateErrorBandOptions(chart: InferChartType, options: InferCommandOp
   }
 
   if (chart === "heatmap") {
-    throw new VegaPaperError('The "--error-band" option cannot be used with --chart heatmap.');
+    throw new JikuError('The "--error-band" option cannot be used with --chart heatmap.');
   }
 
   if (chart === "boxplot") {
-    throw new VegaPaperError('The "--error-band" option cannot be used with --chart boxplot.');
+    throw new JikuError('The "--error-band" option cannot be used with --chart boxplot.');
   }
 
   const x = requireOption(options.x, "--x <field>");
@@ -345,7 +345,7 @@ function validateErrorBandOptions(chart: InferChartType, options: InferCommandOp
   const color = options.color;
 
   if (errorBand === x || errorBand === y) {
-    throw new VegaPaperError(
+    throw new JikuError(
       color === undefined
         ? 'The "--error-band" field must differ from --x and --y.'
         : 'The "--error-band" field must differ from --x, --y, and --color.',
@@ -353,7 +353,7 @@ function validateErrorBandOptions(chart: InferChartType, options: InferCommandOp
   }
 
   if (color !== undefined && errorBand === color) {
-    throw new VegaPaperError('The "--error-band" field must differ from --x, --y, and --color.');
+    throw new JikuError('The "--error-band" field must differ from --x, --y, and --color.');
   }
 
   if (options.facet === undefined) {
@@ -367,7 +367,7 @@ function validateErrorBandOptions(chart: InferChartType, options: InferCommandOp
       options.facet === color ||
       options.facet === errorBand
     ) {
-      throw new VegaPaperError(
+      throw new JikuError(
         'The "--facet" field must differ from --x, --y, --color, and --error-band.',
       );
     }
@@ -376,7 +376,7 @@ function validateErrorBandOptions(chart: InferChartType, options: InferCommandOp
   }
 
   if (options.facet === x || options.facet === y || options.facet === errorBand) {
-    throw new VegaPaperError('The "--facet" field must differ from --x, --y, and --error-band.');
+    throw new JikuError('The "--facet" field must differ from --x, --y, and --error-band.');
   }
 }
 
@@ -386,7 +386,7 @@ function validateHeatmapOptions(chart: InferChartType, options: InferCommandOpti
   }
 
   if (options.color === undefined) {
-    throw new VegaPaperError('The "--color" option is required when --chart heatmap is used.');
+    throw new JikuError('The "--color" option is required when --chart heatmap is used.');
   }
 
   const x = requireOption(options.x, "--x <field>");
@@ -394,12 +394,12 @@ function validateHeatmapOptions(chart: InferChartType, options: InferCommandOpti
   const color = options.color;
 
   if (x === y || x === color || y === color) {
-    throw new VegaPaperError("Heatmap requires distinct --x, --y, and --color fields.");
+    throw new JikuError("Heatmap requires distinct --x, --y, and --color fields.");
   }
 
   if (options.facet !== undefined) {
     if (options.facet === x || options.facet === y || options.facet === color) {
-      throw new VegaPaperError(
+      throw new JikuError(
         'The "--facet" field must differ from --x, --y, and --color on heatmap charts.',
       );
     }
@@ -417,14 +417,14 @@ function parseInferAggregateMethod(value: string | undefined): InferAggregateMet
     return value as InferAggregateMethod;
   }
 
-  throw new VegaPaperError(
+  throw new JikuError(
     `Invalid value "${value}" for --aggregate. Expected one of: ${VALID_AGGREGATE_METHODS.join(", ")}.`,
   );
 }
 
 function requireOption(value: string | undefined, flag: string): string {
   if (value === undefined || value === "") {
-    throw new VegaPaperError(`Missing required option ${flag}.`);
+    throw new JikuError(`Missing required option ${flag}.`);
   }
 
   return value;
@@ -441,7 +441,7 @@ function parsePositiveDimension(
   const numericValue = Number(value);
 
   if (!Number.isFinite(numericValue) || numericValue <= 0) {
-    throw new VegaPaperError(`Invalid value for ${flag}. Expected a positive finite number.`);
+    throw new JikuError(`Invalid value for ${flag}. Expected a positive finite number.`);
   }
 
   return numericValue;
@@ -457,7 +457,7 @@ function parseFieldType(
   if ((VALID_FIELD_TYPES as readonly string[]).includes(value)) {
     return value as VegaLiteFieldType;
   }
-  throw new VegaPaperError(
+  throw new JikuError(
     `Invalid value "${value}" for ${flag}. Expected one of: quantitative, nominal, ordinal, temporal.`,
   );
 }
@@ -467,18 +467,18 @@ export function toSiblingSpecPath(outputPath: string): string {
   return join(parsedPath.dir, `${parsedPath.name}.vl.json`);
 }
 
-function toSpecWriteError(specOutputPath: string, error: unknown): VegaPaperError {
-  if (error instanceof VegaPaperError) {
+function toSpecWriteError(specOutputPath: string, error: unknown): JikuError {
+  if (error instanceof JikuError) {
     return error;
   }
 
-  return new VegaPaperError(`Could not write generated spec to ${specOutputPath}.`);
+  return new JikuError(`Could not write generated spec to ${specOutputPath}.`);
 }
 
-function toMetaWriteError(metaOutputPath: string, error: unknown): VegaPaperError {
-  if (error instanceof VegaPaperError) {
+function toMetaWriteError(metaOutputPath: string, error: unknown): JikuError {
+  if (error instanceof JikuError) {
     return error;
   }
 
-  return new VegaPaperError(`Could not write figure meta to ${metaOutputPath}.`);
+  return new JikuError(`Could not write figure meta to ${metaOutputPath}.`);
 }

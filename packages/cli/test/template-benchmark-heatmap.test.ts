@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { VegaPaperError } from "../src/core/errors";
+import { JikuError } from "../src/core/errors";
 import type { BenchmarkHeatmapRequest } from "../src/core/template";
 import { buildBenchmarkHeatmapSpec } from "../src/core/templates/benchmark-heatmap";
 
@@ -102,7 +102,7 @@ describe("buildBenchmarkHeatmapSpec", () => {
 
   test("rejects fields missing from the CSV header", () => {
     expect(() => buildBenchmarkHeatmapSpec(createRequest({ scoreField: "missing" }))).toThrow(
-      new VegaPaperError('Field "missing" was not found.'),
+      new JikuError('Field "missing" was not found.'),
     );
   });
 
@@ -111,7 +111,7 @@ describe("buildBenchmarkHeatmapSpec", () => {
     request.table.rows[0] = ["Baseline", "MMLU", "n/a"];
 
     expect(() => buildBenchmarkHeatmapSpec(request)).toThrow(
-      new VegaPaperError('Field "score" contains a non-numeric value "n/a".'),
+      new JikuError('Field "score" contains a non-numeric value "n/a".'),
     );
   });
 });

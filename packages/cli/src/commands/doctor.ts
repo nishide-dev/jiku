@@ -22,7 +22,7 @@ export function registerDoctorCommand(
 ): void {
   program
     .command("doctor")
-    .description("Check whether VegaPaper can render SVG charts")
+    .description("Check whether Jiku can render SVG charts")
     .option("--json", "print JSON")
     .action(async (options: DoctorOptions) => {
       const checks = await runChecks();

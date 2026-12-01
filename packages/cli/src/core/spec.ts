@@ -1,4 +1,4 @@
-import { VegaPaperError } from "./errors";
+import { JikuError } from "./errors";
 
 export type JsonObject = Record<string, unknown>;
 export type SpecType = "vega-lite" | "vega";
@@ -9,7 +9,7 @@ export async function loadJsonSpec(inputPath: string): Promise<JsonObject> {
   try {
     contents = await Bun.file(inputPath).text();
   } catch {
-    throw new VegaPaperError(`Input file not found or unreadable: ${inputPath}`);
+    throw new JikuError(`Input file not found or unreadable: ${inputPath}`);
   }
 
   let parsed: unknown;
@@ -17,11 +17,11 @@ export async function loadJsonSpec(inputPath: string): Promise<JsonObject> {
   try {
     parsed = JSON.parse(contents);
   } catch {
-    throw new VegaPaperError(`Invalid JSON in input file: ${inputPath}`);
+    throw new JikuError(`Invalid JSON in input file: ${inputPath}`);
   }
 
   if (!isPlainObject(parsed)) {
-    throw new VegaPaperError(`Input JSON must be an object: ${inputPath}`);
+    throw new JikuError(`Input JSON must be an object: ${inputPath}`);
   }
 
   return parsed;
@@ -46,7 +46,7 @@ export function detectSpecType(spec: JsonObject): SpecType {
     return "vega";
   }
 
-  throw new VegaPaperError(
+  throw new JikuError(
     "Could not determine whether the input is Vega-Lite or Vega. Include a recognized $schema, or Vega-Lite mark/encoding, or Vega marks/scales.",
   );
 }

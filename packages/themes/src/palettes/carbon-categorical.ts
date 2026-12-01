@@ -1,6 +1,6 @@
-import type { VegaPaperPalette } from "./types";
+import type { JikuPalette } from "./types";
 
-export const carbonCategorical: VegaPaperPalette = {
+export const carbonCategorical: JikuPalette = {
   id: "carbon-categorical",
   displayName: "Carbon Categorical",
   sourceKind: "product-media",

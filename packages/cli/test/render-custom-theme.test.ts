@@ -34,7 +34,7 @@ describe("custom theme rendering", () => {
     expect(merged.config.font).toBe("Georgia, serif");
   });
 
-  test("throws VegaPaperError for invalid theme files", async () => {
+  test("throws JikuError for invalid theme files", async () => {
     await mkdir(workspace, { recursive: true });
     const themePath = join(workspace, "broken.json");
     await writeFile(themePath, '{ "config": {} }\n', "utf8");

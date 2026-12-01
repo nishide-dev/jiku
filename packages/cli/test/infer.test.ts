@@ -2,7 +2,7 @@ import { afterEach, describe, expect, test } from "bun:test";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { VegaPaperError } from "../src/core/errors";
+import { JikuError } from "../src/core/errors";
 import {
   findFieldIndex,
   type InferRequest,
@@ -66,15 +66,15 @@ describe("parseCsv", () => {
   });
 
   test("rejects unterminated quoted fields", () => {
-    expect(() => parseCsv('name,notes\nAlice,"missing end quote')).toThrow(VegaPaperError);
+    expect(() => parseCsv('name,notes\nAlice,"missing end quote')).toThrow(JikuError);
   });
 
   test("rejects empty CSV input", () => {
-    expect(() => parseCsv("\n\n")).toThrow(VegaPaperError);
+    expect(() => parseCsv("\n\n")).toThrow(JikuError);
   });
 
   test("rejects empty header names", () => {
-    expect(() => parseCsv("name, ,value\nAlice,1,2\n")).toThrow(VegaPaperError);
+    expect(() => parseCsv("name, ,value\nAlice,1,2\n")).toThrow(JikuError);
   });
 });
 
@@ -1137,7 +1137,7 @@ describe("inferVegaLiteSpec", () => {
 });
 
 async function createWorkspace(): Promise<string> {
-  const workspace = await mkdtemp(join(tmpdir(), "vega-paper-infer-"));
+  const workspace = await mkdtemp(join(tmpdir(), "jiku-infer-"));
   temporaryDirectories.push(workspace);
   return workspace;
 }
@@ -1147,9 +1147,9 @@ describe("findFieldIndex", () => {
     expect(findFieldIndex(["model", "task", "score"], "task")).toBe(1);
   });
 
-  test("throws VegaPaperError for a missing field", () => {
+  test("throws JikuError for a missing field", () => {
     expect(() => findFieldIndex(["model", "task"], "score")).toThrow(
-      new VegaPaperError('Field "score" was not found.'),
+      new JikuError('Field "score" was not found.'),
     );
   });
 });

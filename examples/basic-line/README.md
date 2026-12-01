@@ -11,7 +11,7 @@ bun run render:example
 Or:
 
 ```bash
-vega-paper render examples/basic-line/chart.vl.json \
+jiku render examples/basic-line/chart.vl.json \
   --theme paper-clean \
   --format svg \
   --out examples/basic-line/output.svg
@@ -20,7 +20,7 @@ vega-paper render examples/basic-line/chart.vl.json \
 ## Lint
 
 ```bash
-vega-paper lint examples/basic-line/chart.vl.json --lint-profile paper
+jiku lint examples/basic-line/chart.vl.json --lint-profile paper
 ```
 
 Generated `output.svg` is not committed; create it locally with the commands above.

@@ -1,11 +1,11 @@
-# VegaPaper palette catalog
+# Jiku palette catalog
 
 Built-in themes use **named, attributed palettes** for series colors (`config.range.category`). Axis, grid, and typography stay per-theme; only categorical colors come from these packs.
 
 Inspect a theme’s palette at runtime:
 
 ```bash
-vega-paper themes show paper-clean
+jiku themes show paper-clean
 ```
 
 Visual comparison: see the [theme grid in the root README](../README.md#figure-previews) or PNG files under [`docs/assets/gallery/themes/`](./assets/gallery/themes/).

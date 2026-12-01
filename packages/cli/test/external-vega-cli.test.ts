@@ -16,7 +16,7 @@ describe("renderWithExternalVegaCli", () => {
         });
       }),
     ).rejects.toThrow(
-      'Missing Vega CLI binary "vl2svg". Install vega-paper via install.sh or ensure vl2svg is on PATH.',
+      'Missing Vega CLI binary "vl2svg". Install jiku via install.sh or ensure vl2svg is on PATH.',
     );
   });
 
@@ -100,8 +100,8 @@ describe("renderWithExternalVegaCli", () => {
 
   test("resolves Vega-Lite binary from install bin before cwd node_modules", async () => {
     await withTemporaryWorkspace(async (workspace) => {
-      const originalHome = process.env.VEGA_PAPER_HOME;
-      process.env.VEGA_PAPER_HOME = join(workspace, "home");
+      const originalHome = process.env.JIKU_HOME;
+      process.env.JIKU_HOME = join(workspace, "home");
 
       try {
         const installBinary = join(workspace, "home", "node_modules", ".bin", "vl2svg");
@@ -112,9 +112,9 @@ describe("renderWithExternalVegaCli", () => {
         expect(await resolveVegaCliBinary("vl2svg")).toBe(installBinary);
       } finally {
         if (originalHome === undefined) {
-          delete process.env.VEGA_PAPER_HOME;
+          delete process.env.JIKU_HOME;
         } else {
-          process.env.VEGA_PAPER_HOME = originalHome;
+          process.env.JIKU_HOME = originalHome;
         }
       }
     });
@@ -124,7 +124,7 @@ describe("renderWithExternalVegaCli", () => {
 async function withTemporaryWorkspace<T>(callback: (workspace: string) => Promise<T>): Promise<T> {
   const previousCwd = process.cwd();
   const previousPath = process.env.PATH;
-  const workspace = await mkdtemp(join(tmpdir(), "vega-paper-cli-test-"));
+  const workspace = await mkdtemp(join(tmpdir(), "jiku-cli-test-"));
 
   process.chdir(workspace);
   process.env.PATH = "";

@@ -1,6 +1,6 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
-  "description": "Basic training curve example for VegaPaper.",
+  "description": "Basic training curve example for Jiku.",
   "data": {
     "values": [
       { "epoch": 1, "accuracy": 0.62, "model": "baseline" },

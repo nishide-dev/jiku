@@ -7,12 +7,12 @@ import { registerLintCommand } from "./commands/lint";
 import { registerRenderCommand } from "./commands/render";
 import { registerTemplateCommand } from "./commands/template";
 import { registerThemesCommand } from "./commands/themes";
-import { VegaPaperError } from "./core/errors";
+import { JikuError } from "./core/errors";
 
 const program = new Command();
 
 program
-  .name("vega-paper")
+  .name("jiku")
   .description("AI-friendly CLI for publication-ready Vega and Vega-Lite figures")
   .version("0.2.0");
 
@@ -26,8 +26,8 @@ registerDoctorCommand(program);
 try {
   await program.parseAsync(process.argv);
 } catch (error) {
-  if (error instanceof VegaPaperError) {
-    console.error(`vega-paper: ${error.message}`);
+  if (error instanceof JikuError) {
+    console.error(`jiku: ${error.message}`);
     process.exit(error.exitCode);
   }
 

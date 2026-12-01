@@ -25,7 +25,7 @@ The theme is applied once at render time and styles all panels uniformly
 concatenated views):
 
 ```bash
-vega-paper render examples/multipanel-paper-figure/chart.vl.json \
+jiku render examples/multipanel-paper-figure/chart.vl.json \
   --theme paper-clean \
   --format svg \
   --out examples/multipanel-paper-figure/output.svg
@@ -40,7 +40,7 @@ template, which reads existing `.vl.json` files, rewrites their relative
 `data.url` values, and wraps them in `hconcat`/`vconcat` with panel labels:
 
 ```bash
-vega-paper template multipanel \
+jiku template multipanel \
   --panel examples/training-curve/chart.vl.json:a:Training \
   --panel examples/ablation-bar/chart.vl.json:b:Ablation \
   --layout hconcat \
@@ -64,7 +64,7 @@ Rule of thumb: same view repeated → facet; different views, one figure →
 concat; panels reused or independently floated → separate files.
 
 Sizing guidance (single- vs double-column widths) lives in
-[skills/vega-paper/references/paper-style-guide.md](../../skills/vega-paper/references/paper-style-guide.md)
+[skills/jiku/references/paper-style-guide.md](../../skills/jiku/references/paper-style-guide.md)
 under "Multi-panel figures".
 
 Committed `.vl.json` files are reference outputs. `output.svg` and

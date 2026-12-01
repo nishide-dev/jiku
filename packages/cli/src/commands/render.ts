@@ -1,5 +1,5 @@
 import type { Command } from "commander";
-import { VegaPaperError } from "../core/errors";
+import { JikuError } from "../core/errors";
 import {
   buildRenderFigureMeta,
   type FigureMeta,
@@ -28,7 +28,7 @@ export function normalizeRenderOptions(
   const outputPath = options.out;
 
   if (!outputPath) {
-    throw new VegaPaperError("Missing --out <path>. Output must be written to a file.");
+    throw new JikuError("Missing --out <path>. Output must be written to a file.");
   }
 
   return buildRenderRequest({
@@ -82,10 +82,10 @@ export function registerRenderCommand(
     });
 }
 
-function toMetaWriteError(metaOutputPath: string, error: unknown): VegaPaperError {
-  if (error instanceof VegaPaperError) {
+function toMetaWriteError(metaOutputPath: string, error: unknown): JikuError {
+  if (error instanceof JikuError) {
     return error;
   }
 
-  return new VegaPaperError(`Could not write figure meta to ${metaOutputPath}.`);
+  return new JikuError(`Could not write figure meta to ${metaOutputPath}.`);
 }

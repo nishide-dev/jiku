@@ -3,8 +3,8 @@ set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 VERSION="0.2.0"
-SMOKE_HOME="$(mktemp -d "${TMPDIR:-/tmp}/vega-paper-tarball-home.XXXXXX")"
-SMOKE_PREFIX="$(mktemp -d "${TMPDIR:-/tmp}/vega-paper-tarball-prefix.XXXXXX")"
+SMOKE_HOME="$(mktemp -d "${TMPDIR:-/tmp}/jiku-tarball-home.XXXXXX")"
+SMOKE_PREFIX="$(mktemp -d "${TMPDIR:-/tmp}/jiku-tarball-prefix.XXXXXX")"
 
 cleanup() {
   rm -rf "$SMOKE_HOME" "$SMOKE_PREFIX"
@@ -30,7 +30,7 @@ detect_target() {
 }
 
 TARGET="$(detect_target)"
-TARBALL="${ROOT_DIR}/dist/release/vega-paper-${VERSION}-${TARGET}.tar.gz"
+TARBALL="${ROOT_DIR}/dist/release/jiku-${VERSION}-${TARGET}.tar.gz"
 
 bash "${ROOT_DIR}/scripts/build-release-tarball.sh" --version "${VERSION}" --target "${TARGET}"
 
@@ -43,11 +43,11 @@ bash "${ROOT_DIR}/scripts/install.sh" \
 
 export PATH="${SMOKE_PREFIX}/bin:${PATH}"
 
-echo "Running vega-paper doctor..."
-vega-paper doctor
+echo "Running jiku doctor..."
+jiku doctor
 
 echo "Rendering basic-line example..."
-vega-paper render "${ROOT_DIR}/examples/basic-line/chart.vl.json" \
+jiku render "${ROOT_DIR}/examples/basic-line/chart.vl.json" \
   --theme paper-clean \
   --format svg \
   --out "${SMOKE_HOME}/output.svg"
@@ -55,7 +55,7 @@ vega-paper render "${ROOT_DIR}/examples/basic-line/chart.vl.json" \
 test -f "${SMOKE_HOME}/output.svg"
 
 echo "Rendering PNG from basic-line example..."
-vega-paper render "${ROOT_DIR}/examples/basic-line/chart.vl.json" \
+jiku render "${ROOT_DIR}/examples/basic-line/chart.vl.json" \
   --theme paper-clean \
   --format png \
   --out "${SMOKE_HOME}/output.png"

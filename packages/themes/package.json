@@ -1,5 +1,5 @@
 {
-  "name": "@vega-paper/themes",
+  "name": "@jiku/themes",
   "version": "0.1.0",
   "type": "module",
   "main": "./src/index.ts",

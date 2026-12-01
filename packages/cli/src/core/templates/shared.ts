@@ -1,4 +1,4 @@
-import { VegaPaperError } from "../errors";
+import { JikuError } from "../errors";
 import { buildCsvNumberParse, toRelativeDataUrl } from "../infer";
 import type { JsonObject } from "../spec";
 import type { TemplateCommonRequest, TemplateTable } from "../template";
@@ -16,7 +16,7 @@ export function parseNumericCell(value: string, field: string): number {
   const numericValue = Number(trimmedValue);
 
   if (trimmedValue === "" || !Number.isFinite(numericValue)) {
-    throw new VegaPaperError(`Field "${field}" contains a non-numeric value "${value}".`);
+    throw new JikuError(`Field "${field}" contains a non-numeric value "${value}".`);
   }
 
   return numericValue;

@@ -21,38 +21,38 @@ describe("install-root", () => {
     expect(root.endsWith(join("packages", "cli"))).toBe(true);
   });
 
-  test("resolveInstallBinDirectory prefers VEGA_PAPER_HOME", () => {
-    const original = process.env.VEGA_PAPER_HOME;
-    process.env.VEGA_PAPER_HOME = "/tmp/vega-paper-home";
+  test("resolveInstallBinDirectory prefers JIKU_HOME", () => {
+    const original = process.env.JIKU_HOME;
+    process.env.JIKU_HOME = "/tmp/jiku-home";
 
     try {
       expect(resolveInstallBinDirectory(import.meta.url)).toBe(
-        join("/tmp/vega-paper-home", "node_modules", ".bin"),
+        join("/tmp/jiku-home", "node_modules", ".bin"),
       );
     } finally {
       if (original === undefined) {
-        delete process.env.VEGA_PAPER_HOME;
+        delete process.env.JIKU_HOME;
       } else {
-        process.env.VEGA_PAPER_HOME = original;
+        process.env.JIKU_HOME = original;
       }
     }
   });
 
   test("resolveInstallBinDirectoryAsync uses release bin directory", async () => {
-    const original = process.env.VEGA_PAPER_HOME;
-    process.env.VEGA_PAPER_HOME = "/tmp/vega-paper-release-home";
+    const original = process.env.JIKU_HOME;
+    process.env.JIKU_HOME = "/tmp/jiku-release-home";
 
     try {
-      await mkdir("/tmp/vega-paper-release-home/lib/node_modules", { recursive: true });
+      await mkdir("/tmp/jiku-release-home/lib/node_modules", { recursive: true });
       expect(await resolveInstallBinDirectoryAsync(import.meta.url)).toBe(
-        join("/tmp/vega-paper-release-home", "bin"),
+        join("/tmp/jiku-release-home", "bin"),
       );
-      expect(await isReleaseInstallHome("/tmp/vega-paper-release-home")).toBe(true);
+      expect(await isReleaseInstallHome("/tmp/jiku-release-home")).toBe(true);
     } finally {
       if (original === undefined) {
-        delete process.env.VEGA_PAPER_HOME;
+        delete process.env.JIKU_HOME;
       } else {
-        process.env.VEGA_PAPER_HOME = original;
+        process.env.JIKU_HOME = original;
       }
     }
   });

@@ -1,4 +1,4 @@
-# Theme catalog for `vega-paper`
+# Theme catalog for `jiku`
 
 Choose `--theme` when rendering SVG (`infer --out` or `render`). This guide covers built-in themes and selection; see [SKILL.md](../SKILL.md) for workflow and CLI commands.
 
@@ -60,6 +60,6 @@ Command examples live in [SKILL.md](../SKILL.md) (**Other commands** and infer/r
 | Mistake | Why it fails / looks wrong | Fix |
 |---------|---------------------------|-----|
 | Unknown `--theme` name (typo or invented name) | CLI error: unknown theme | Run `themes list`; use an exact `name` from the table above |
-| Render or `infer --out` without `--theme` | Spec renders without VegaPaper theme config; labels/colors may not match paper expectations | Always pass `--theme` (e.g. `paper-clean`) when producing SVG for publication |
+| Render or `infer --out` without `--theme` | Spec renders without Jiku theme config; labels/colors may not match paper expectations | Always pass `--theme` (e.g. `paper-clean`) when producing SVG for publication |
 | Picking a **web** or **poster** theme for print-first paper | Colors and contrast tuned for screens | Prefer `paper-clean`, `acl-clean`, `nature-soft`, or `monochrome-print` for print |
 | Expecting theme to fix lint issues | Themes do not change spec size, titles, or data | Fix lint via infer flags or spec edits; match `--lint-profile` to the venue |

@@ -1,4 +1,4 @@
-import { VegaPaperError } from "../errors";
+import { JikuError } from "../errors";
 import { findFieldIndex } from "../infer";
 import type { JsonObject } from "../spec";
 import type { BenchmarkHeatmapRequest } from "../template";
@@ -77,7 +77,7 @@ export function computeBestCells(
     const best = bestByColumn.get(x);
 
     if (best === undefined) {
-      throw new VegaPaperError(`Could not determine the best score for column "${x}".`);
+      throw new JikuError(`Could not determine the best score for column "${x}".`);
     }
 
     return { [options.xField]: x, [options.yField]: best.y };

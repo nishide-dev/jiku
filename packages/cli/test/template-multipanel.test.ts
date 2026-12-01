@@ -3,7 +3,7 @@ import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { parseMultipanelLayout, parsePanelOption } from "../src/commands/template";
-import { VegaPaperError } from "../src/core/errors";
+import { JikuError } from "../src/core/errors";
 import type { JsonObject } from "../src/core/spec";
 import { buildMultipanelSpec, rebaseDataUrl } from "../src/core/templates/multipanel";
 
@@ -143,7 +143,7 @@ describe("buildMultipanelSpec", () => {
         layout: "hconcat",
         panels: [{ spec: linePanel(), label: "a", title: "Training" }],
       }),
-    ).toThrow(VegaPaperError);
+    ).toThrow(JikuError);
   });
 });
 
@@ -219,15 +219,15 @@ describe("parsePanelOption", () => {
   });
 
   test("rejects a value without a label", () => {
-    expect(() => parsePanelOption("chart.vl.json")).toThrow(VegaPaperError);
+    expect(() => parsePanelOption("chart.vl.json")).toThrow(JikuError);
     expect(() => parsePanelOption("chart.vl.json")).toThrow(
       'Invalid --panel value "chart.vl.json". Expected <spec-path>:<label>[:<title>].',
     );
   });
 
   test("rejects empty path or empty label", () => {
-    expect(() => parsePanelOption(":a:Training")).toThrow(VegaPaperError);
-    expect(() => parsePanelOption("chart.vl.json::Training")).toThrow(VegaPaperError);
+    expect(() => parsePanelOption(":a:Training")).toThrow(JikuError);
+    expect(() => parsePanelOption("chart.vl.json::Training")).toThrow(JikuError);
   });
 });
 
@@ -239,7 +239,7 @@ describe("parseMultipanelLayout", () => {
   });
 
   test("rejects unknown layouts", () => {
-    expect(() => parseMultipanelLayout("grid")).toThrow(VegaPaperError);
+    expect(() => parseMultipanelLayout("grid")).toThrow(JikuError);
   });
 });
 
@@ -248,7 +248,7 @@ async function createPanelWorkspace(): Promise<{
   panelA: string;
   panelB: string;
 }> {
-  const workspace = await mkdtemp(join(tmpdir(), "vega-paper-multipanel-"));
+  const workspace = await mkdtemp(join(tmpdir(), "jiku-multipanel-"));
   temporaryDirectories.push(workspace);
 
   const panelsDirectory = join(workspace, "panels");

@@ -1,4 +1,4 @@
-# VegaPaper examples
+# Jiku examples
 
 Small datasets and reference Vega-Lite specs for trying the CLI. Each folder has a README with exact commands.
 

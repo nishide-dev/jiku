@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { VegaPaperError } from "../src/core/errors";
+import { JikuError } from "../src/core/errors";
 import type { CalibrationCurveRequest } from "../src/core/template";
 import { buildCalibrationCurveSpec } from "../src/core/templates/calibration-curve";
 
@@ -85,7 +85,7 @@ describe("buildCalibrationCurveSpec", () => {
 
   test("rejects fields missing from the CSV header", () => {
     expect(() => buildCalibrationCurveSpec(createRequest({ countField: "missing" }))).toThrow(
-      new VegaPaperError('Field "missing" was not found.'),
+      new JikuError('Field "missing" was not found.'),
     );
   });
 });

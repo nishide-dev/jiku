@@ -5,7 +5,7 @@ Synthetic 2D embedding points for ML paper figures (t-SNE, UMAP, PCA projection)
 ## Scatter with class color
 
 ```bash
-vega-paper infer examples/embedding-scatter/data.csv \
+jiku infer examples/embedding-scatter/data.csv \
   --chart scatter \
   --x x \
   --y y \
@@ -19,7 +19,7 @@ vega-paper infer examples/embedding-scatter/data.csv \
 ## Render
 
 ```bash
-vega-paper render examples/embedding-scatter/chart.vl.json \
+jiku render examples/embedding-scatter/chart.vl.json \
   --theme paper-clean \
   --format svg \
   --out examples/embedding-scatter/output.svg
@@ -28,7 +28,7 @@ vega-paper render examples/embedding-scatter/chart.vl.json \
 ## Lint
 
 ```bash
-vega-paper lint examples/embedding-scatter/chart.vl.json --profile paper
+jiku lint examples/embedding-scatter/chart.vl.json --profile paper
 ```
 
 ## Use your own embeddings
@@ -36,7 +36,7 @@ vega-paper lint examples/embedding-scatter/chart.vl.json --profile paper
 Export a CSV with two numeric columns and a label column, then adjust field names:
 
 ```bash
-vega-paper infer your-embeddings.csv \
+jiku infer your-embeddings.csv \
   --chart scatter \
   --x umap_1 --y umap_2 --color label \
   --title "UMAP embedding" \

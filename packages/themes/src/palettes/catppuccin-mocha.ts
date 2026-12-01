@@ -1,6 +1,6 @@
-import type { VegaPaperPalette } from "./types";
+import type { JikuPalette } from "./types";
 
-export const catppuccinMocha: VegaPaperPalette = {
+export const catppuccinMocha: JikuPalette = {
   id: "catppuccin-mocha",
   displayName: "Catppuccin Mocha",
   sourceKind: "curated-design",

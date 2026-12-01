@@ -931,7 +931,7 @@ function cleanVegaLiteSpec(overrides: JsonObject = {}): JsonObject {
 }
 
 async function withTemporaryWorkspace(callback: (workspacePath: string) => Promise<void>) {
-  const workspacePath = await mkdtemp(join(tmpdir(), "vega-paper-lint-test-"));
+  const workspacePath = await mkdtemp(join(tmpdir(), "jiku-lint-test-"));
 
   try {
     await callback(workspacePath);
@@ -971,7 +971,7 @@ async function runLintCommandWithRunner(
       exitCode = value;
     },
   );
-  await program.parseAsync(["node", "vega-paper", ...args]);
+  await program.parseAsync(["node", "jiku", ...args]);
 
   return { stdout, exitCode };
 }

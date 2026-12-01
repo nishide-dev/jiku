@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { VegaPaperError } from "../src/core/errors";
+import { JikuError } from "../src/core/errors";
 import type { ViolinRequest } from "../src/core/template";
 import {
   buildViolinSpec,
@@ -105,7 +105,7 @@ describe("computeViolinDensitySettings", () => {
 
     expect(() =>
       computeViolinDensitySettings(request.table, "score", ["method"], undefined),
-    ).toThrow(new VegaPaperError('Field "score" contains a non-numeric value "fast".'));
+    ).toThrow(new JikuError('Field "score" contains a non-numeric value "fast".'));
   });
 });
 
@@ -195,7 +195,7 @@ describe("buildViolinSpec", () => {
   });
 
   test("rejects unknown fields", () => {
-    expect(() => buildViolinSpec(createRequest({ xField: "missing" }))).toThrow(VegaPaperError);
-    expect(() => buildViolinSpec(createRequest({ yField: "missing" }))).toThrow(VegaPaperError);
+    expect(() => buildViolinSpec(createRequest({ xField: "missing" }))).toThrow(JikuError);
+    expect(() => buildViolinSpec(createRequest({ yField: "missing" }))).toThrow(JikuError);
   });
 });

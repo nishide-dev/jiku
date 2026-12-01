@@ -1,4 +1,4 @@
-import { VegaPaperError } from "./errors";
+import { JikuError } from "./errors";
 import type { JsonObject } from "./spec";
 import { buildBenchmarkHeatmapSpec } from "./templates/benchmark-heatmap";
 import { buildCalibrationCurveSpec } from "./templates/calibration-curve";
@@ -127,7 +127,7 @@ export function parseTemplateName(value: string): TemplateName {
     return value as TemplateName;
   }
 
-  throw new VegaPaperError(
+  throw new JikuError(
     `Unknown template "${value}". Expected one of: ${TEMPLATE_NAMES.join(", ")}.`,
   );
 }

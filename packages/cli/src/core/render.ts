@@ -32,7 +32,7 @@ export async function renderChart(request: RenderRequest): Promise<RenderResult>
   const specDirectory = dirname(resolve(request.inputPath));
   const tempSpecPath = join(
     specDirectory,
-    `.vega-paper-render-${randomBytes(8).toString("hex")}.${specType === "vega-lite" ? "vl" : "vg"}.json`,
+    `.jiku-render-${randomBytes(8).toString("hex")}.${specType === "vega-lite" ? "vl" : "vg"}.json`,
   );
 
   await writeFile(tempSpecPath, `${JSON.stringify(renderedSpec, null, 2)}\n`, "utf8");

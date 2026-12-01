@@ -1,4 +1,4 @@
-import { listThemes } from "@vega-paper/themes";
+import { listThemes } from "@jiku/themes";
 import type { Command } from "commander";
 import { formatTable, toPrettyJson } from "../core/format";
 import { getCliTheme } from "../core/theme";
@@ -15,7 +15,7 @@ export function registerThemesCommand(
     process.stdout.write(value);
   },
 ): void {
-  const themes = program.command("themes").description("Inspect VegaPaper themes");
+  const themes = program.command("themes").description("Inspect Jiku themes");
 
   themes
     .command("list")

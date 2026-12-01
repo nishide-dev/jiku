@@ -1,24 +1,24 @@
 {
-  "name": "vega-paper",
+  "name": "jiku",
   "version": "0.2.0",
   "type": "module",
   "bin": {
-    "vega-paper": "./dist/index.js"
+    "jiku": "./dist/index.js"
   },
   "files": [
     "dist/**"
   ],
   "publishConfig": {
     "bin": {
-      "vega-paper": "./dist/index.js"
+      "jiku": "./dist/index.js"
     }
   },
   "scripts": {
-    "build": "bun ../../scripts/run-if-sources.ts build -- bun run --filter @vega-paper/themes build && bun build ./src/index.ts --outdir dist --target bun",
+    "build": "bun ../../scripts/run-if-sources.ts build -- bun run --filter @jiku/themes build && bun build ./src/index.ts --outdir dist --target bun",
     "typecheck": "bun ../../scripts/run-if-sources.ts typecheck -- tsc --noEmit --types bun"
   },
   "dependencies": {
-    "@vega-paper/themes": "workspace:*",
+    "@jiku/themes": "workspace:*",
     "commander": "latest",
     "vega": "latest",
     "vega-cli": "latest",

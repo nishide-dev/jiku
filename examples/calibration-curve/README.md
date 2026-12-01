@@ -5,7 +5,7 @@ Reliability diagram for classifier or LLM confidence calibration: mean predicted
 **Input must be pre-binned.** Each CSV row is one confidence bin with its mean `confidence`, empirical `accuracy`, and sample `count`. The template does not compute bins, accuracies, or calibration metrics — compute them in your evaluation code. `--ece` is a display-only annotation for a value you computed yourself; `--count` scales point size by bin population.
 
 ```bash
-vega-paper template calibration-curve examples/calibration-curve/data.csv \
+jiku template calibration-curve examples/calibration-curve/data.csv \
   --confidence confidence \
   --accuracy accuracy \
   --count count \
@@ -17,7 +17,7 @@ vega-paper template calibration-curve examples/calibration-curve/data.csv \
 ## Render
 
 ```bash
-vega-paper render examples/calibration-curve/chart.vl.json \
+jiku render examples/calibration-curve/chart.vl.json \
   --theme paper-clean \
   --format svg \
   --out examples/calibration-curve/output.svg

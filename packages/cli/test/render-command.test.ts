@@ -108,13 +108,13 @@ async function runRenderCommand(
     harness.writeFigureMeta,
   );
 
-  await program.parseAsync(["node", "vega-paper", ...args]);
+  await program.parseAsync(["node", "jiku", ...args]);
 
   return { stdout };
 }
 
 async function createWorkspace(): Promise<string> {
-  const workspace = await mkdtemp(join(tmpdir(), "vega-paper-render-command-"));
+  const workspace = await mkdtemp(join(tmpdir(), "jiku-render-command-"));
   temporaryDirectories.push(workspace);
   return workspace;
 }

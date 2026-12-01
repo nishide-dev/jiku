@@ -1,7 +1,7 @@
 import { homedir } from "node:os";
 import { isAbsolute, join } from "node:path";
 import { loadThemeFromFile } from "./load-theme-file";
-import { getTheme, type VegaPaperTheme } from "./registry";
+import { getTheme, type JikuTheme } from "./registry";
 
 export type ResolveThemeRefOptions = {
   cwd?: string;
@@ -26,7 +26,7 @@ export function looksLikeThemePath(ref: string): boolean {
 export async function resolveThemeRef(
   ref: string,
   options: ResolveThemeRefOptions = {},
-): Promise<VegaPaperTheme> {
+): Promise<JikuTheme> {
   const cwd = options.cwd ?? process.cwd();
 
   if (!looksLikeThemePath(ref)) {
@@ -64,7 +64,7 @@ export async function resolveThemeRef(
   }
 
   throw new Error(
-    `Unknown theme "${ref}". Use a built-in name (vega-paper themes list) or a path to a .json theme file.`,
+    `Unknown theme "${ref}". Use a built-in name (jiku themes list) or a path to a .json theme file.`,
   );
 }
 

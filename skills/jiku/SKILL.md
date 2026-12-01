@@ -1,31 +1,31 @@
 ---
-name: vega-paper
-description: Generate publication-ready academic figures with the vega-paper CLI (infer, template, lint, render, themes). Use when building paper figures from CSV/JSON, Vega-Lite specs, training curves, heatmaps, boxplots, Pareto/scaling/calibration figures, multipanel layouts, or when the user mentions vega-paper, Vega-Lite charts, or figure meta sidecars.
+name: jiku
+description: Generate publication-ready academic figures with the jiku CLI (infer, template, lint, render, themes). Use when building paper figures from CSV/JSON, Vega-Lite specs, training curves, heatmaps, boxplots, Pareto/scaling/calibration figures, multipanel layouts, or when the user mentions jiku, Vega-Lite charts, or figure meta sidecars.
 disable-model-invocation: true
 ---
 
-# VegaPaper Skill
+# Jiku Skill
 
-Guide agents to produce **publication-ready figures** with the VegaPaper CLI. Prefer **constrained CLI generation** over hand-written Vega-Lite unless the user already has a spec.
+Guide agents to produce **publication-ready figures** with the Jiku CLI. Prefer **constrained CLI generation** over hand-written Vega-Lite unless the user already has a spec.
 
 ## Prerequisites
 
 Run before any render:
 
 ```bash
-vega-paper doctor
+jiku doctor
 ```
 
-If `vega-paper` is not on PATH, install from [README Install](../../../README.md#install) or, for vega-paper monorepo contributors, `bash scripts/install.sh --from-repo`.
+If `jiku` is not on PATH, install from [README Install](../../../README.md#install) or, for jiku monorepo contributors, `bash scripts/install.sh --from-repo`.
 
 Requires Vega CLI binaries (`vl2svg`, `vl2png`, `vl2pdf`, …). Fix `doctor` failures before rendering.
 
 ## CLI invocation
 
-**IRON RULE:** Use `vega-paper <subcommand> …` for all CLI operations. Do not use `bun run packages/cli/src/index.ts`.
+**IRON RULE:** Use `jiku <subcommand> …` for all CLI operations. Do not use `bun run packages/cli/src/index.ts`.
 
 ```bash
-vega-paper <command> ...
+jiku <command> ...
 ```
 
 ## Constrained inputs
@@ -75,7 +75,7 @@ Pick `--chart`, `--x`, `--y`, and optional `--color` / modifiers from the data a
 ### Step 3 — Generate spec with lint
 
 ```bash
-vega-paper infer DATA.csv \
+jiku infer DATA.csv \
   --chart line \
   --x epoch \
   --y f1 \
@@ -97,7 +97,7 @@ On lint issues:
 4. Optionally run standalone lint:
 
 ```bash
-vega-paper lint figures/f1.vl.json --profile paper
+jiku lint figures/f1.vl.json --profile paper
 ```
 
 Repeat until clean enough for the user's goal (or until `--strict` passes if requested).
@@ -107,7 +107,7 @@ Repeat until clean enough for the user's goal (or until `--strict` passes if req
 When the spec is acceptable, add `--out` and `--theme` (same infer flags as before):
 
 ```bash
-vega-paper infer DATA.csv \
+jiku infer DATA.csv \
   --chart line \
   --x epoch \
   --y f1 \
@@ -134,7 +134,7 @@ If `--strict` lint fails, the command exits before render and **no** `.meta.json
 Use when the figure needs layers, annotations, or computed fields that `infer` does not emit:
 
 ```bash
-vega-paper template pareto-frontier examples/pareto-frontier/data.csv \
+jiku template pareto-frontier examples/pareto-frontier/data.csv \
   --x latency_ms \
   --y score \
   --label model \
@@ -150,12 +150,12 @@ vega-paper template pareto-frontier examples/pareto-frontier/data.csv \
 Distribution over seeds/runs (prefer `violin` for shape with ~15+ runs per group, `ecdf` for percentile reads; `infer --chart boxplot` covers small n):
 
 ```bash
-vega-paper template violin examples/run-distribution/runs.csv \
+jiku template violin examples/run-distribution/runs.csv \
   --x method \
   --y score \
   --spec-out figures/violin.vl.json
 
-vega-paper template ecdf examples/run-distribution/runs.csv \
+jiku template ecdf examples/run-distribution/runs.csv \
   --x score \
   --color method \
   --spec-out figures/ecdf.vl.json
@@ -164,7 +164,7 @@ vega-paper template ecdf examples/run-distribution/runs.csv \
 Compose existing specs into a labeled multi-panel figure (no CSV argument):
 
 ```bash
-vega-paper template multipanel \
+jiku template multipanel \
   --panel figures/curve.vl.json:a:Training \
   --panel figures/ablation.vl.json:b:Ablation \
   --layout hconcat \
@@ -178,7 +178,7 @@ Regenerate committed template examples from the repo root: `bun run template:exa
 Use when the user already has a Vega-Lite spec. Read [Vega-Lite patterns](references/vega-lite-patterns.md) for when to prefer `render`, spec requirements, repo examples, and hand-written lint.
 
 ```bash
-vega-paper render figures/f1.vl.json \
+jiku render figures/f1.vl.json \
   --theme paper-clean \
   --format svg \
   --out figures/f1.svg
@@ -195,8 +195,8 @@ Default for academic papers: **`paper-clean`**.
 ## Other commands
 
 ```bash
-vega-paper themes show paper-clean
-vega-paper doctor
+jiku themes show paper-clean
+jiku doctor
 ```
 
 ## References
@@ -211,7 +211,7 @@ vega-paper doctor
 - [ ] Data columns match `--x`, `--y`, `--color`, etc.
 - [ ] Chart type fits the user's analytical goal (`infer`, `template`, or hand-written path chosen deliberately)
 - [ ] `--lint-profile paper` on infer/template render path (and `--strict` only if requested)
-- [ ] For ML conference figures, consider `vega-paper lint SPEC.vl.json --profile paper --domain ml`
+- [ ] For ML conference figures, consider `jiku lint SPEC.vl.json --profile paper --domain ml`
 - [ ] Output format matches user goal (`svg` for papers; `png` / `pdf` when requested)
-- [ ] Commands in notes use `vega-paper`, not monorepo `bun run` paths
+- [ ] Commands in notes use `jiku`, not monorepo `bun run` paths
 - [ ] Final deliverable includes rendered output and mention `.meta.json` for reproducibility
