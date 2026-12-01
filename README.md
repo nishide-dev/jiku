@@ -199,4 +199,6 @@ docs/superpowers/  design specs and implementation plans
 
 ## License
 
-See repository defaults. Current release: [v0.3.0](https://github.com/nishide-dev/jiku/releases/tag/v0.3.0).
+[MIT](LICENSE). Bundled third-party components (Vega, Vega-Lite and the palettes listed in [docs/palettes.md](docs/palettes.md)) keep their own licenses.
+
+Current release: [v0.3.0](https://github.com/nishide-dev/jiku/releases/tag/v0.3.0).
