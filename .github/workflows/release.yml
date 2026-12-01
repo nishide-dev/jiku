@@ -14,7 +14,7 @@ jobs:
       matrix:
         include:
           - target: darwin-arm64
-            runs-on: macos-14
+            runs-on: macos-15
           # Cross-compile via `bun build --target=bun-darwin-x64`; macos-13 runners are deprecated/unavailable.
           - target: darwin-x64
             runs-on: macos-15
