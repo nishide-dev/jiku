@@ -9,6 +9,7 @@ import {
   parseLintDomain,
 } from "../core/lint";
 import { getLintProfile } from "../core/lint-profiles";
+import { getPlacementProfile } from "../core/placement-profiles";
 
 type LintOptions = {
   json?: boolean;
@@ -17,6 +18,7 @@ type LintOptions = {
   domain?: string;
   rendered?: boolean;
   theme?: string;
+  placement?: string;
   widthMm?: string;
   minFontPt?: string;
 };
@@ -50,8 +52,9 @@ export function registerLintCommand(
     .option("--domain <name>", "lint domain: ml (adds ML paper figure rules)")
     .option("--rendered", "also measure the rendered figure")
     .option("--theme <nameOrPath>", "apply the render theme before measuring")
+    .option("--placement <name>", "publication placement: paper-single or paper-double")
     .option("--width-mm <mm>", "final placed width for checking print text size")
-    .option("--min-font-pt <pt>", "minimum print font size (default: 8 pt with --width-mm)")
+    .option("--min-font-pt <pt>", "minimum print font size (default: 8 pt with a placement width)")
     .option("--strict", "exit with code 1 when warnings are present")
     .action(async (inputPath: string, options: LintOptions) => {
       if (options.profile !== undefined) {
@@ -81,21 +84,27 @@ function parseRenderedOptions(options: LintOptions): LintRequest["rendered"] {
   if (!options.rendered) {
     if (
       options.theme !== undefined ||
+      options.placement !== undefined ||
       options.widthMm !== undefined ||
       options.minFontPt !== undefined
     ) {
-      throw new JikuError("--theme, --width-mm, and --min-font-pt require --rendered.");
+      throw new JikuError(
+        "--theme, --placement, --width-mm, and --min-font-pt require --rendered.",
+      );
     }
     return undefined;
   }
-  if (options.minFontPt !== undefined && options.widthMm === undefined) {
-    throw new JikuError("--min-font-pt requires --width-mm.");
+  const placement =
+    options.placement === undefined ? undefined : getPlacementProfile(options.placement);
+  const widthMm = parsePositiveNumber(options.widthMm, "--width-mm") ?? placement?.widthMm;
+  if (options.minFontPt !== undefined && widthMm === undefined) {
+    throw new JikuError("--min-font-pt requires --width-mm or --placement.");
   }
 
   return {
     themeName: options.theme,
-    widthMm: parsePositiveNumber(options.widthMm, "--width-mm"),
-    minFontPt: parsePositiveNumber(options.minFontPt, "--min-font-pt"),
+    widthMm,
+    minFontPt: parsePositiveNumber(options.minFontPt, "--min-font-pt") ?? placement?.minFontPt,
   };
 }
 
