@@ -31,6 +31,14 @@ type SceneNode = {
   strokeOpacity?: number;
   fill?: string;
   stroke?: string;
+  orient?: string;
+  shape?: string;
+  size?: number;
+  strokeWidth?: number;
+  strokeDash?: number[];
+  strokeDashOffset?: number;
+  strokeCap?: string;
+  datum?: { type?: string; index?: number; value?: unknown; scales?: Record<string, unknown> };
 };
 
 export async function lintRenderedSpec(
@@ -75,7 +83,7 @@ export async function lintRenderedSpec(
       throw new Error("The rendered figure has no measurable width or height.");
     }
     const { root } = view.scenegraph() as unknown as { root: SceneNode };
-    return measureScene(root, width, height, options);
+    return measureScene(root, width, height, options, legendScaleSources(vegaSpec));
   } catch (error) {
     return [
       {
@@ -96,28 +104,38 @@ function measureScene(
   width: number,
   height: number,
   options: RenderedLintOptions,
+  scaleSources: Map<string, string | undefined>,
 ): LintIssue[] {
   const issues: LintIssue[] = [];
   const minFontPt = options.minFontPt ?? DEFAULT_MIN_FONT_PT;
   const pointsPerUnit =
     options.widthMm === undefined ? undefined : (options.widthMm / 25.4 / width) * 72;
   let smallest: { pt: number; text: string; path: string } | undefined;
+  const legendGroups = new Map<string, { title: string; panels: Map<string, string> }>();
   const warn = (ruleId: string, path: string, message: string, suggestion: string) => {
     issues.push({ severity: "warning", ruleId, path, message, suggestion });
   };
 
-  function visit(node: SceneNode, path: string): void {
+  function visit(node: SceneNode, path: string, parentPath = ""): void {
     if (node.opacity === 0) return;
     if (node.role === "legend" && node.bounds) {
       const widthShare = (node.bounds.x2 - node.bounds.x1) / width;
       const heightShare = (node.bounds.y2 - node.bounds.y1) / height;
-      if (widthShare >= LEGEND_WIDTH_LIMIT || heightShare >= LEGEND_HEIGHT_LIMIT) {
+      const orient = node.items?.[0]?.orient;
+      const horizontal = orient === "top" || orient === "bottom";
+      if (heightShare >= LEGEND_HEIGHT_LIMIT || (!horizontal && widthShare >= LEGEND_WIDTH_LIMIT)) {
         warn(
           "rendered-legend-large",
           path,
           `Legend spans ${percent(widthShare)} of figure width and ${percent(heightShare)} of figure height.`,
           "Use fewer legend entries, arrange them in columns, or label the series directly.",
         );
+      }
+      const legend = symbolLegendSignature(node, scaleSources);
+      if (legend) {
+        const group = legendGroups.get(legend.key) ?? { title: legend.title, panels: new Map() };
+        if (!group.panels.has(parentPath)) group.panels.set(parentPath, path);
+        legendGroups.set(legend.key, group);
       }
     }
 
@@ -152,12 +170,23 @@ function measureScene(
     } else if (node.marktype === "group" || node.marktype === undefined) {
       node.items?.forEach((child, index) => {
         const name = child.role ?? child.marktype;
-        visit(child, `${path}.items[${index}]${name ? `(${name})` : ""}`);
+        visit(child, `${path}.items[${index}]${name ? `(${name})` : ""}`, path);
       });
     }
   }
 
   visit(root, "scene");
+  for (const { title, panels } of legendGroups.values()) {
+    const [first, duplicate] = panels.values();
+    if (first !== undefined && duplicate !== undefined) {
+      warn(
+        "rendered-legend-repeated",
+        duplicate,
+        `Legend ${JSON.stringify(title)} repeats across ${panels.size} panels with the same entries and symbol styles (first at ${first}).`,
+        "If the keys describe the same series across panels, use one shared legend.",
+      );
+    }
+  }
   if (smallest && smallest.pt < minFontPt) {
     warn(
       "rendered-text-too-small",
@@ -167,6 +196,116 @@ function measureScene(
     );
   }
   return issues;
+}
+
+function legendScaleSources(spec: Spec): Map<string, string | undefined> {
+  const sources = new Map<string, string | undefined>();
+  function visit(scope: Pick<Spec, "scales" | "marks">): void {
+    for (const scale of scope.scales ?? []) {
+      const domain = scale.domain;
+      const field =
+        domain && !Array.isArray(domain) && "field" in domain ? domain.field : undefined;
+      // An explicit domain gives no field provenance. Compare only instances of
+      // the very same scale definition (e.g. a scale repeated by faceting).
+      const identity = typeof field === "string" ? ["field", field] : ["scale", scale.name];
+      sources.set(
+        scale.name,
+        sources.has(scale.name) ? undefined : JSON.stringify([scale.type, identity]),
+      );
+    }
+    for (const mark of scope.marks ?? []) {
+      if (mark.type === "group") visit(mark);
+    }
+  }
+  visit(spec);
+  return sources;
+}
+
+function symbolLegendSignature(
+  node: SceneNode,
+  scaleSources: Map<string, string | undefined>,
+): { key: string; title: string } | undefined {
+  const [legend, ...rest] = node.items ?? [];
+  if (!legend || rest.length > 0 || legend.opacity === 0 || legend.datum?.type !== "symbol") {
+    return undefined;
+  }
+  const channels = Object.entries(legend.datum.scales ?? {}).sort(([a], [b]) => a.localeCompare(b));
+  const sources = channels.map(([channel, name]) => [
+    channel,
+    typeof name === "string" ? scaleSources.get(name) : undefined,
+  ]);
+  if (sources.length === 0 || sources.some(([, source]) => source === undefined)) return undefined;
+  const titles: string[] = [];
+  const labels = new Map<number, { text: SceneNode["text"]; value: string | number | boolean }>();
+  const symbols = new Map<number, unknown[]>();
+  let incomplete = false;
+
+  function collect(mark: SceneNode): void {
+    if (mark.role === "legend-symbol" || mark.role === "legend-label") {
+      for (const item of mark.items ?? []) {
+        const index = item.datum?.index;
+        if (index === undefined || mark.opacity === 0 || item.opacity === 0) {
+          incomplete = true;
+          continue;
+        }
+        if (mark.role === "legend-symbol") {
+          symbols.set(index, [
+            item.shape,
+            item.size,
+            item.fill,
+            item.stroke,
+            item.strokeWidth,
+            item.strokeDash,
+            item.strokeDashOffset,
+            item.strokeCap,
+            item.opacity,
+            item.fillOpacity,
+            item.strokeOpacity,
+          ]);
+        } else {
+          const value = item.datum?.value;
+          if (
+            !isVisibleText(item) ||
+            (typeof value !== "string" && typeof value !== "number" && typeof value !== "boolean")
+          ) {
+            incomplete = true;
+          } else {
+            labels.set(index, { text: item.text, value });
+          }
+        }
+      }
+    } else if (mark.role === "legend-title") {
+      for (const item of mark.items ?? []) {
+        if (isVisibleText(item)) {
+          titles.push(Array.isArray(item.text) ? item.text.join(" ") : String(item.text));
+        }
+      }
+    } else {
+      mark.items?.forEach(collect);
+    }
+  }
+
+  collect(legend);
+  const [title] = titles;
+  if (
+    incomplete ||
+    !title ||
+    titles.length !== 1 ||
+    labels.size === 0 ||
+    labels.size !== symbols.size
+  ) {
+    return undefined;
+  }
+  const entries = [...labels.entries()].sort(([a], [b]) => a - b);
+  if (entries.some(([index]) => !symbols.has(index))) return undefined;
+  return {
+    title,
+    key: JSON.stringify([
+      title,
+      sources,
+      entries.map(([index, label]) => [label, symbols.get(index)]),
+    ]),
+  };
 }
 
 function isVisibleText(node: SceneNode): boolean {

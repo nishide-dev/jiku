@@ -8,6 +8,7 @@ const themeName = "paper-clean";
 const rotation = "rendered-axis-label-rotation";
 const overlap = "rendered-axis-label-overlap";
 const largeLegend = "rendered-legend-large";
+const repeatedLegend = "rendered-legend-repeated";
 const smallText = "rendered-text-too-small";
 const ruleIds = (issues: Awaited<ReturnType<typeof lintRenderedSpec>>) =>
   issues.map((issue) => issue.ruleId);
@@ -48,6 +49,75 @@ test("the multipanel gallery is legible at its double-column width", async () =>
   expect(ruleIds(narrow)).toEqual([smallText]);
   expect(await lintRenderedSpec(spec, "vega-lite", path, { themeName, widthMm: 180 })).toEqual([]);
 });
+
+test("wide top and bottom legends do not warn based on width alone", async () => {
+  for (const orient of ["top", "bottom"]) {
+    const { data, ...chart } = legendPanel(["#663399", "#005D5D"]);
+    chart.encoding.color.legend.orient = orient;
+    chart.encoding.color.legend.columns = 2;
+    expect(await lintRenderedSpec({ data, ...chart }, "vega-lite", "chart.json", {})).toEqual([]);
+  }
+});
+
+test("repeated legends warn only when title, fields, entries, and mappings agree", async () => {
+  const colors = ["#663399", "#005D5D"];
+  const panel = () => legendPanel(colors);
+  const lint = async (next: ReturnType<typeof panel>) =>
+    ruleIds(
+      await lintRenderedSpec(
+        {
+          $schema: "https://vega.github.io/schema/vega-lite/v6.json",
+          hconcat: [panel(), next],
+          resolve: { scale: { color: "independent" } },
+        },
+        "vega-lite",
+        "chart.json",
+        {},
+      ),
+    );
+
+  expect(await lint(panel())).toEqual([repeatedLegend]);
+  expect(await lint(legendPanel([...colors].reverse()))).not.toContain(repeatedLegend);
+  const distinct = panel();
+  distinct.encoding.color.title = "Group";
+  expect(await lint(distinct)).not.toContain(repeatedLegend);
+  const differentEntries = panel();
+  differentEntries.data.values[1] = { series: "Third method", score: 2 };
+  expect(await lint(differentEntries)).not.toContain(repeatedLegend);
+
+  const differentField = panel();
+  differentField.encoding.color.field = "reference";
+  const referenceValues = differentField.data.values.map((row) => ({
+    ...row,
+    reference: row.series,
+  }));
+  differentField.data.values = referenceValues;
+  expect(await lint(differentField)).not.toContain(repeatedLegend);
+});
+
+function legendPanel(range: string[]) {
+  return {
+    width: 190,
+    height: 200,
+    data: {
+      values: [
+        { series: "First method", score: 1 },
+        { series: "Second method", score: 2 },
+      ],
+    },
+    mark: "point",
+    encoding: {
+      x: { field: "score", type: "quantitative" },
+      color: {
+        field: "series",
+        type: "nominal",
+        title: "Method",
+        scale: { range },
+        legend: { orient: "bottom", columns: 1 },
+      },
+    },
+  };
+}
 
 test("axis labels hidden by Vega's overlap policy do not produce false overlaps", async () => {
   const spec = {
