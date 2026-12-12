@@ -1,0 +1,92 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "EfficientNet Fig. 1 adaptation, arXiv:1905.11946v5 Table 2 values. A line connects only EfficientNet variants.",
+  "title": {
+    "text": "Model size and ImageNet accuracy",
+    "subtitle": "Single-crop, single-model · selected models"
+  },
+  "width": 530,
+  "height": 237,
+  "data": {
+    "values": [
+      { "model": "B0", "family": "EfficientNet", "params": 5.3, "accuracy": 77.1 },
+      { "model": "B1", "family": "EfficientNet", "params": 7.8, "accuracy": 79.1 },
+      { "model": "B2", "family": "EfficientNet", "params": 9.2, "accuracy": 80.1 },
+      { "model": "B3", "family": "EfficientNet", "params": 12, "accuracy": 81.6 },
+      { "model": "B4", "family": "EfficientNet", "params": 19, "accuracy": 82.9 },
+      { "model": "B5", "family": "EfficientNet", "params": 30, "accuracy": 83.6 },
+      { "model": "B6", "family": "EfficientNet", "params": 43, "accuracy": 84.0 },
+      { "model": "B7", "family": "EfficientNet", "params": 66, "accuracy": 84.3 },
+      { "model": "ResNet-152", "family": "Comparators", "params": 60, "accuracy": 77.8 },
+      { "model": "ResNeXt-101", "family": "Comparators", "params": 84, "accuracy": 80.9 },
+      { "model": "NASNet-A", "family": "Comparators", "params": 89, "accuracy": 82.7 },
+      { "model": "SENet", "family": "Comparators", "params": 146, "accuracy": 82.7 }
+    ]
+  },
+  "encoding": {
+    "x": {
+      "field": "params",
+      "type": "quantitative",
+      "title": "Parameters (millions)",
+      "scale": { "domain": [0, 165] },
+      "axis": { "values": [0, 25, 50, 75, 100, 125, 150], "grid": false }
+    },
+    "y": {
+      "field": "accuracy",
+      "type": "quantitative",
+      "title": "ImageNet top-1 accuracy (%)",
+      "scale": { "domain": [76, 85], "zero": false },
+      "axis": { "values": [76, 78, 80, 82, 84] }
+    }
+  },
+  "layer": [
+    {
+      "transform": [{ "filter": "datum.family === 'EfficientNet'" }],
+      "mark": { "type": "line", "strokeWidth": 2.5, "color": "#00689e" }
+    },
+    {
+      "mark": { "type": "point", "filled": true, "size": 62, "opacity": 1 },
+      "encoding": {
+        "color": {
+          "field": "family",
+          "type": "nominal",
+          "scale": { "domain": ["EfficientNet", "Comparators"], "range": ["#00689e", "#595959"] },
+          "legend": { "title": null, "orient": "top" }
+        },
+        "shape": {
+          "field": "family",
+          "type": "nominal",
+          "scale": { "domain": ["EfficientNet", "Comparators"], "range": ["circle", "diamond"] },
+          "legend": { "title": null, "orient": "top" }
+        },
+        "tooltip": [
+          { "field": "model", "type": "nominal" },
+          { "field": "family", "type": "nominal" },
+          { "field": "params", "type": "quantitative", "title": "Parameters (M)" },
+          {
+            "field": "accuracy",
+            "type": "quantitative",
+            "title": "Top-1 accuracy (%)",
+            "format": ".1f"
+          }
+        ]
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.family === 'Comparators' || datum.model === 'B0' || datum.model === 'B7'"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "baseline": "middle",
+        "dx": 8,
+        "fontSize": 13,
+        "color": "#333333"
+      },
+      "encoding": { "text": { "field": "model", "type": "nominal" } }
+    }
+  ]
+}

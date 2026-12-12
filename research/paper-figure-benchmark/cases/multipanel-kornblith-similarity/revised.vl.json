@@ -1,0 +1,80 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "Layer correspondence across model runs",
+    "subtitle": "Synthetic data · two illustrative similarity matrices",
+    "anchor": "start",
+    "fontSize": 16,
+    "subtitleFontSize": 12,
+    "offset": 14
+  },
+  "data": {
+    "values": [
+      { "method": "(a) CCA", "layerB": 1, "l1": 0.78, "l2": 0.81, "l3": 0.73, "l4": 0.69 },
+      { "method": "(a) CCA", "layerB": 2, "l1": 0.72, "l2": 0.82, "l3": 0.86, "l4": 0.77 },
+      { "method": "(a) CCA", "layerB": 3, "l1": 0.65, "l2": 0.8, "l3": 0.84, "l4": 0.88 },
+      { "method": "(a) CCA", "layerB": 4, "l1": 0.57, "l2": 0.75, "l3": 0.81, "l4": 0.83 },
+      { "method": "(b) Linear CKA", "layerB": 1, "l1": 0.96, "l2": 0.64, "l3": 0.36, "l4": 0.2 },
+      { "method": "(b) Linear CKA", "layerB": 2, "l1": 0.62, "l2": 0.93, "l3": 0.62, "l4": 0.38 },
+      { "method": "(b) Linear CKA", "layerB": 3, "l1": 0.33, "l2": 0.6, "l3": 0.91, "l4": 0.65 },
+      { "method": "(b) Linear CKA", "layerB": 4, "l1": 0.18, "l2": 0.35, "l3": 0.61, "l4": 0.89 }
+    ]
+  },
+  "transform": [
+    { "fold": ["l1", "l2", "l3", "l4"], "as": ["column", "similarity"] },
+    { "calculate": "toNumber(slice(datum.column, 1))", "as": "layerA" }
+  ],
+  "spacing": 22,
+  "facet": {
+    "column": {
+      "field": "method",
+      "type": "nominal",
+      "title": null,
+      "header": {
+        "labelFontSize": 14,
+        "labelFontWeight": "bold",
+        "labelAnchor": "start",
+        "labelPadding": 8
+      }
+    }
+  },
+  "resolve": { "scale": { "color": "shared" } },
+  "spec": {
+    "width": 212,
+    "height": 212,
+    "mark": "rect",
+    "encoding": {
+      "x": {
+        "field": "layerA",
+        "type": "ordinal",
+        "sort": "ascending",
+        "title": "Layer in model A",
+        "axis": { "labelAngle": 0 }
+      },
+      "y": {
+        "field": "layerB",
+        "type": "ordinal",
+        "sort": "ascending",
+        "title": "Layer in model B",
+        "axis": { "labelAngle": 0 }
+      },
+      "color": {
+        "field": "similarity",
+        "type": "quantitative",
+        "title": "Similarity",
+        "scale": { "domain": [0, 1], "scheme": "viridis" },
+        "legend": {
+          "orient": "bottom",
+          "direction": "horizontal",
+          "gradientLength": 160,
+          "values": [0, 0.25, 0.5, 0.75, 1],
+          "format": "~g"
+        }
+      }
+    }
+  },
+  "config": {
+    "axis": { "labelFontSize": 12, "titleFontSize": 13 },
+    "legend": { "labelFontSize": 12, "titleFontSize": 12 }
+  }
+}

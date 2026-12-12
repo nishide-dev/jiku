@@ -1,0 +1,64 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "EfficientNet Fig. 1 adaptation, arXiv:1905.11946v5 Table 2 values. A line connects only EfficientNet variants.",
+  "title": {
+    "text": "Model size and ImageNet accuracy",
+    "subtitle": "Single-crop, single-model · selected models"
+  },
+  "width": 520,
+  "height": 250,
+  "data": {
+    "values": [
+      { "model": "B0", "family": "EfficientNet", "params": 5.3, "accuracy": 77.1 },
+      { "model": "B1", "family": "EfficientNet", "params": 7.8, "accuracy": 79.1 },
+      { "model": "B2", "family": "EfficientNet", "params": 9.2, "accuracy": 80.1 },
+      { "model": "B3", "family": "EfficientNet", "params": 12, "accuracy": 81.6 },
+      { "model": "B4", "family": "EfficientNet", "params": 19, "accuracy": 82.9 },
+      { "model": "B5", "family": "EfficientNet", "params": 30, "accuracy": 83.6 },
+      { "model": "B6", "family": "EfficientNet", "params": 43, "accuracy": 84.0 },
+      { "model": "B7", "family": "EfficientNet", "params": 66, "accuracy": 84.3 },
+      { "model": "ResNet-152", "family": "Comparators", "params": 60, "accuracy": 77.8 },
+      { "model": "ResNeXt-101", "family": "Comparators", "params": 84, "accuracy": 80.9 },
+      { "model": "NASNet-A", "family": "Comparators", "params": 89, "accuracy": 82.7 },
+      { "model": "SENet", "family": "Comparators", "params": 146, "accuracy": 82.7 }
+    ]
+  },
+  "encoding": {
+    "x": {
+      "field": "params",
+      "type": "quantitative",
+      "title": "Parameters (millions)",
+      "scale": { "domain": [0, 165] }
+    },
+    "y": {
+      "field": "accuracy",
+      "type": "quantitative",
+      "title": "ImageNet top-1 accuracy (%)",
+      "scale": { "domain": [76, 85], "zero": false }
+    }
+  },
+  "layer": [
+    {
+      "transform": [{ "filter": "datum.family === 'EfficientNet'" }],
+      "mark": "line",
+      "encoding": { "color": { "field": "family", "type": "nominal" } }
+    },
+    {
+      "mark": "point",
+      "encoding": {
+        "color": { "field": "family", "type": "nominal" },
+        "tooltip": [
+          { "field": "model", "type": "nominal" },
+          { "field": "family", "type": "nominal" },
+          { "field": "params", "type": "quantitative", "title": "Parameters (M)" },
+          {
+            "field": "accuracy",
+            "type": "quantitative",
+            "title": "Top-1 accuracy (%)",
+            "format": ".1f"
+          }
+        ]
+      }
+    }
+  ]
+}

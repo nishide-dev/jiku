@@ -1,0 +1,51 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "Reliability diagram",
+    "subtitle": ["Synthetic data", "Solid bars: accuracy; light bars: gap"]
+  },
+  "width": 400,
+  "height": 400,
+  "data": {
+    "values": [
+      { "lo": 0.2, "hi": 0.3, "confidence": 0.25, "accuracy": 0.22 },
+      { "lo": 0.3, "hi": 0.4, "confidence": 0.35, "accuracy": 0.3 },
+      { "lo": 0.4, "hi": 0.5, "confidence": 0.45, "accuracy": 0.37 },
+      { "lo": 0.5, "hi": 0.6, "confidence": 0.55, "accuracy": 0.43 },
+      { "lo": 0.6, "hi": 0.7, "confidence": 0.65, "accuracy": 0.52 },
+      { "lo": 0.7, "hi": 0.8, "confidence": 0.75, "accuracy": 0.6 },
+      { "lo": 0.8, "hi": 0.9, "confidence": 0.85, "accuracy": 0.68 },
+      { "lo": 0.9, "hi": 1.0, "confidence": 0.95, "accuracy": 0.81 }
+    ]
+  },
+  "encoding": {
+    "x": {
+      "field": "lo",
+      "type": "quantitative",
+      "title": "Confidence",
+      "scale": { "domain": [0, 1] },
+      "axis": { "format": ".0%", "values": [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1] }
+    },
+    "y": {
+      "field": "accuracy",
+      "type": "quantitative",
+      "title": "Accuracy",
+      "scale": { "domain": [0, 1] },
+      "axis": { "format": ".0%", "values": [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1] }
+    }
+  },
+  "layer": [
+    {
+      "mark": { "type": "rect", "color": "#4c78a8", "stroke": "white", "strokeWidth": 1 },
+      "encoding": { "x2": { "field": "hi" }, "y2": { "datum": 0 } }
+    },
+    {
+      "mark": { "type": "rect", "color": "#c9d9ea", "stroke": "white", "strokeWidth": 1 },
+      "encoding": { "x2": { "field": "hi" }, "y2": { "field": "confidence" } }
+    },
+    {
+      "data": { "values": [{ "lo": 0, "accuracy": 0 }, { "lo": 1, "accuracy": 1 }] },
+      "mark": { "type": "line", "color": "#333333", "strokeDash": [4, 3] }
+    }
+  ]
+}

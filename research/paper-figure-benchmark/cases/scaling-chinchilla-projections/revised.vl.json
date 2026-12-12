@@ -1,0 +1,69 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "Compute-optimal training",
+    "subtitle": "Approach 1 projections from Table 3",
+    "anchor": "start",
+    "fontSize": 16,
+    "subtitleFontSize": 13
+  },
+  "data": {
+    "values": [
+      { "flops": 1.92e19, "parameters": 4e8, "tokens": 8e9 },
+      { "flops": 1.21e20, "parameters": 1e9, "tokens": 20.2e9 },
+      { "flops": 1.23e22, "parameters": 10e9, "tokens": 205.1e9 },
+      { "flops": 5.76e23, "parameters": 67e9, "tokens": 1.5e12 },
+      { "flops": 3.85e24, "parameters": 175e9, "tokens": 3.7e12 },
+      { "flops": 9.9e24, "parameters": 280e9, "tokens": 5.9e12 },
+      { "flops": 3.43e25, "parameters": 520e9, "tokens": 11e12 },
+      { "flops": 1.27e26, "parameters": 1e12, "tokens": 21.2e12 },
+      { "flops": 1.3e28, "parameters": 10e12, "tokens": 216.2e12 }
+    ]
+  },
+  "spacing": 20,
+  "hconcat": [
+    {
+      "width": 250,
+      "height": 150,
+      "mark": { "type": "line", "color": "#265885", "point": { "filled": true, "size": 32 } },
+      "encoding": {
+        "x": {
+          "field": "flops",
+          "type": "quantitative",
+          "title": "Training compute (FLOPs)",
+          "scale": { "type": "log", "nice": false },
+          "axis": { "values": [1e19, 1e21, 1e23, 1e25, 1e27], "format": ".0e" }
+        },
+        "y": {
+          "field": "parameters",
+          "type": "quantitative",
+          "title": "Optimal parameters",
+          "scale": { "type": "log", "nice": false },
+          "axis": { "values": [1e9, 1e10, 1e11, 1e12, 1e13], "format": ".0e" }
+        }
+      }
+    },
+    {
+      "width": 250,
+      "height": 150,
+      "mark": { "type": "line", "color": "#265885", "point": { "filled": true, "size": 32 } },
+      "encoding": {
+        "x": {
+          "field": "flops",
+          "type": "quantitative",
+          "title": "Training compute (FLOPs)",
+          "scale": { "type": "log", "nice": false },
+          "axis": { "values": [1e19, 1e21, 1e23, 1e25, 1e27], "format": ".0e" }
+        },
+        "y": {
+          "field": "tokens",
+          "type": "quantitative",
+          "title": "Optimal training tokens",
+          "scale": { "type": "log", "nice": false },
+          "axis": { "values": [1e10, 1e11, 1e12, 1e13, 1e14], "format": ".0e" }
+        }
+      }
+    }
+  ],
+  "config": { "axis": { "labelFontSize": 12, "titleFontSize": 13 }, "view": { "stroke": null } }
+}

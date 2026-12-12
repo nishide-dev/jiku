@@ -1,0 +1,9 @@
+{
+  "title": "EfficientNet model size versus ImageNet accuracy",
+  "source": "https://arxiv.org/html/1905.11946v5#S0.F1",
+  "figure": "Figure 1, size–accuracy plot (table-matched subset)",
+  "widthMm": 180,
+  "dataStatus": "table",
+  "manualEdits": 1,
+  "notes": "Hand-authored Vega-Lite layered trade-off chart: EfficientNet-B0–B7 and the four plotted comparators identified in the figure's inset, with values from Table 2 of arXiv v5. The line connects only EfficientNet variants; it is not a computed frontier. One design pass emphasizes the scaling series and adds selective direct labels and redundant shapes."
+}

@@ -1,0 +1,76 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Selected FlashAttention Fig. 3 (left) methods, arXiv:2205.14135v2 Table 11, with dropout and masking. Null means no runtime reported.",
+  "title": { "text": "Attention runtime", "subtitle": "A100 · forward + backward" },
+  "width": 265,
+  "height": 174,
+  "data": {
+    "values": [
+      { "tokens": 128, "PyTorch": 0.84, "FlashAttention": 0.43, "Block-sparse FA": 0.44 },
+      { "tokens": 256, "PyTorch": 0.86, "FlashAttention": 0.41, "Block-sparse FA": 0.44 },
+      { "tokens": 512, "PyTorch": 2.35, "FlashAttention": 0.95, "Block-sparse FA": 0.45 },
+      { "tokens": 1024, "PyTorch": 8.29, "FlashAttention": 2.55, "Block-sparse FA": 0.89 },
+      { "tokens": 2048, "PyTorch": 31.75, "FlashAttention": 9.56, "Block-sparse FA": 1.95 },
+      { "tokens": 4096, "PyTorch": 124.19, "FlashAttention": 37.49, "Block-sparse FA": 4.12 },
+      { "tokens": 8192, "PyTorch": null, "FlashAttention": 147.75, "Block-sparse FA": 7.64 },
+      { "tokens": 16384, "PyTorch": null, "FlashAttention": 586.61, "Block-sparse FA": 16.6 },
+      { "tokens": 32768, "PyTorch": null, "FlashAttention": 2339.11, "Block-sparse FA": 32.73 },
+      { "tokens": 65536, "PyTorch": null, "FlashAttention": 9341.3, "Block-sparse FA": 64.11 }
+    ]
+  },
+  "transform": [
+    { "fold": ["PyTorch", "FlashAttention", "Block-sparse FA"], "as": ["Method", "ms"] },
+    { "filter": "isValid(datum.ms)" }
+  ],
+  "mark": { "type": "line", "point": { "filled": true, "size": 25 }, "strokeWidth": 2 },
+  "encoding": {
+    "x": {
+      "field": "tokens",
+      "type": "quantitative",
+      "title": "Sequence length (tokens)",
+      "scale": { "type": "log", "base": 2, "domain": [128, 65536] },
+      "axis": {
+        "values": [128, 1024, 8192, 65536],
+        "labelExpr": "datum.value < 1024 ? datum.label : format(datum.value / 1024, '.0f') + 'k'",
+        "grid": false
+      }
+    },
+    "y": {
+      "field": "ms",
+      "type": "quantitative",
+      "title": "Runtime (ms)",
+      "scale": { "type": "log", "domain": [0.3, 10000], "nice": false },
+      "axis": { "values": [1, 10, 100, 1000, 10000], "format": "~s" }
+    },
+    "color": {
+      "field": "Method",
+      "type": "nominal",
+      "scale": {
+        "domain": ["PyTorch", "FlashAttention", "Block-sparse FA"],
+        "range": ["#565656", "#00689e", "#a04400"]
+      },
+      "legend": {
+        "title": null,
+        "orient": "top",
+        "columns": 2,
+        "labelLimit": 140,
+        "symbolSize": 190
+      }
+    },
+    "strokeDash": {
+      "field": "Method",
+      "type": "nominal",
+      "scale": {
+        "domain": ["PyTorch", "FlashAttention", "Block-sparse FA"],
+        "range": [[5, 3], [1, 0], [2, 2]]
+      },
+      "legend": {
+        "title": null,
+        "orient": "top",
+        "columns": 2,
+        "labelLimit": 140,
+        "symbolSize": 190
+      }
+    }
+  }
+}

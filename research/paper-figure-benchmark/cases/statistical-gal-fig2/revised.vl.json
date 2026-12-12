@@ -1,0 +1,80 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "Predictive uncertainty",
+    "subtitle": [
+      "Synthetic data",
+      "Band: mean ±2 SD; dots: observations",
+      "Dashed line: end of observed range"
+    ],
+    "anchor": "start",
+    "fontSize": 18,
+    "subtitleFontSize": 14,
+    "subtitlePadding": 5,
+    "offset": 12
+  },
+  "width": 250,
+  "height": 170,
+  "data": {
+    "values": [
+      { "time": 0, "mean": 1.0, "lower": 0.7, "upper": 1.3, "observed": 0.92 },
+      { "time": 1, "mean": 1.12, "lower": 0.84, "upper": 1.4, "observed": 1.26 },
+      { "time": 2, "mean": 1.18, "lower": 0.94, "upper": 1.42, "observed": 1.05 },
+      { "time": 3, "mean": 1.3, "lower": 1.06, "upper": 1.54, "observed": 1.41 },
+      { "time": 4, "mean": 1.43, "lower": 1.15, "upper": 1.71, "observed": 1.32 },
+      { "time": 5, "mean": 1.54, "lower": 1.2, "upper": 1.88, "observed": 1.61 },
+      { "time": 6, "mean": 1.64, "lower": 1.16, "upper": 2.12 },
+      { "time": 7, "mean": 1.74, "lower": 1.08, "upper": 2.4 },
+      { "time": 8, "mean": 1.82, "lower": 0.94, "upper": 2.7 },
+      { "time": 9, "mean": 1.9, "lower": 0.76, "upper": 3.04 },
+      { "time": 10, "mean": 1.98, "lower": 0.54, "upper": 3.42 }
+    ]
+  },
+  "encoding": {
+    "x": {
+      "field": "time",
+      "type": "quantitative",
+      "title": "Time (arbitrary units)",
+      "scale": { "domain": [0, 10] },
+      "axis": { "values": [0, 2, 4, 6, 8, 10], "grid": false }
+    }
+  },
+  "layer": [
+    {
+      "mark": { "type": "area", "color": "#c9d9ea" },
+      "encoding": {
+        "y": {
+          "field": "lower",
+          "type": "quantitative",
+          "title": "Response",
+          "scale": { "domain": [0, 3.5] },
+          "axis": { "values": [0, 1, 2, 3], "grid": true }
+        },
+        "y2": { "field": "upper" }
+      }
+    },
+    {
+      "data": { "values": [{ "time": 5 }] },
+      "mark": { "type": "rule", "color": "#555555", "strokeDash": [4, 3] }
+    },
+    {
+      "mark": { "type": "line", "color": "#235c86" },
+      "encoding": { "y": { "field": "mean", "type": "quantitative", "title": "Response" } }
+    },
+    {
+      "transform": [{ "filter": "isValid(datum.observed)" }],
+      "mark": { "type": "point", "filled": true, "color": "#333333", "opacity": 1, "size": 32 },
+      "encoding": { "y": { "field": "observed", "type": "quantitative", "title": "Response" } }
+    }
+  ],
+  "config": {
+    "axis": {
+      "labelFontSize": 14,
+      "titleFontSize": 15,
+      "labelPadding": 4,
+      "titlePadding": 8,
+      "gridColor": "#e5e7eb"
+    },
+    "view": { "stroke": null }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "title": "FlashAttention runtime by sequence length",
+  "source": "https://arxiv.org/html/2205.14135v2#S4.F3",
+  "figure": "Figure 3, left (three-method subset)",
+  "widthMm": 85,
+  "dataStatus": "table",
+  "manualEdits": 1,
+  "notes": "Hand-authored Vega-Lite multi-series log–log line chart; exact Appendix E.6 Table 11 runtimes for three selected methods, with no imputation. Forward + backward on an A100, not end-to-end inference. One design pass adds sample markers, redundant dashes, and compact axes and legend."
+}

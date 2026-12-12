@@ -1,0 +1,75 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Synthetic two-panel layout study inspired by DINO Figure 7. Not experimental results.",
+  "title": {
+    "text": "Centering and sharpening",
+    "subtitle": "Synthetic data — not experimental results"
+  },
+  "data": {
+    "values": [
+      { "epoch": 0, "setting": "Sharpening only", "entropy": 5.6, "kl": 1.7 },
+      { "epoch": 5, "setting": "Sharpening only", "entropy": 2.3, "kl": 2.6 },
+      { "epoch": 10, "setting": "Sharpening only", "entropy": 0.8, "kl": 1.1 },
+      { "epoch": 20, "setting": "Sharpening only", "entropy": 0.15, "kl": 0.25 },
+      { "epoch": 40, "setting": "Sharpening only", "entropy": 0.05, "kl": 0.06 },
+      { "epoch": 70, "setting": "Sharpening only", "entropy": 0.03, "kl": 0.03 },
+      { "epoch": 100, "setting": "Sharpening only", "entropy": 0.03, "kl": 0.01 },
+      { "epoch": 0, "setting": "Centering only", "entropy": 5.8, "kl": 1.4 },
+      { "epoch": 5, "setting": "Centering only", "entropy": 7.4, "kl": 0.8 },
+      { "epoch": 10, "setting": "Centering only", "entropy": 8.0, "kl": 0.38 },
+      { "epoch": 20, "setting": "Centering only", "entropy": 8.4, "kl": 0.12 },
+      { "epoch": 40, "setting": "Centering only", "entropy": 8.6, "kl": 0.03 },
+      { "epoch": 70, "setting": "Centering only", "entropy": 8.6, "kl": 0.01 },
+      { "epoch": 100, "setting": "Centering only", "entropy": 8.6, "kl": 0.01 },
+      { "epoch": 0, "setting": "Both", "entropy": 5.7, "kl": 1.5 },
+      { "epoch": 5, "setting": "Both", "entropy": 4.1, "kl": 2.1 },
+      { "epoch": 10, "setting": "Both", "entropy": 3.7, "kl": 2.0 },
+      { "epoch": 20, "setting": "Both", "entropy": 3.8, "kl": 1.8 },
+      { "epoch": 40, "setting": "Both", "entropy": 4.0, "kl": 1.6 },
+      { "epoch": 70, "setting": "Both", "entropy": 4.1, "kl": 1.5 },
+      { "epoch": 100, "setting": "Both", "entropy": 4.2, "kl": 1.4 }
+    ]
+  },
+  "hconcat": [
+    {
+      "width": 350,
+      "height": 220,
+      "mark": "line",
+      "encoding": {
+        "x": {
+          "field": "epoch",
+          "type": "quantitative",
+          "title": "Epoch",
+          "scale": { "domain": [0, 100] }
+        },
+        "y": {
+          "field": "entropy",
+          "type": "quantitative",
+          "title": "Teacher target entropy",
+          "scale": { "domain": [0, 9], "nice": false }
+        },
+        "color": { "field": "setting", "type": "nominal", "title": "Setting" }
+      }
+    },
+    {
+      "width": 350,
+      "height": 220,
+      "mark": "line",
+      "encoding": {
+        "x": {
+          "field": "epoch",
+          "type": "quantitative",
+          "title": "Epoch",
+          "scale": { "domain": [0, 100] }
+        },
+        "y": {
+          "field": "kl",
+          "type": "quantitative",
+          "title": "Teacher–student KL divergence",
+          "scale": { "domain": [0, 3], "nice": false }
+        },
+        "color": { "field": "setting", "type": "nominal", "title": "Setting" }
+      }
+    }
+  ]
+}

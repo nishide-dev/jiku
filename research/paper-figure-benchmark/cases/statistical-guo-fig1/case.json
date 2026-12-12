@@ -1,0 +1,9 @@
+{
+  "title": "Reliability diagram with calibration gaps",
+  "source": "https://proceedings.mlr.press/v70/guo17a/guo17a.pdf",
+  "figure": "Figure 1, bottom right",
+  "widthMm": 85,
+  "dataStatus": "synthetic",
+  "manualEdits": 1,
+  "notes": "Eight hand-authored nonempty confidence bins illustrate overconfidence. Both variants show the same bin edges, mean confidence, accuracy, positive gap and identity line. This single-panel analog omits the confidence histogram, other model and sample-weighted ECE. See ../../notes/statistical.md for the layout pass and lint workflow."
+}
