@@ -12,48 +12,41 @@ const smallText = "rendered-text-too-small";
 const ruleIds = (issues: Awaited<ReturnType<typeof lintRenderedSpec>>) =>
   issues.map((issue) => issue.ruleId);
 
-async function gallery(name: string) {
-  const path = resolve(import.meta.dir, `../../../examples/${name}/chart.vl.json`);
+async function gallery(name: string, filename = "chart.vl.json") {
+  const path = resolve(import.meta.dir, `../../../examples/${name}/${filename}`);
   return { path, spec: await Bun.file(path).json() };
 }
 
-test("ablation chart loses its rotation warning after moving long labels to the y axis", async () => {
+test("the ablation gallery clears the bar layout's warnings at 85 mm", async () => {
   const { path, spec } = await gallery("ablation-bar");
-  const before = ruleIds(await lintRenderedSpec(spec, "vega-lite", path, { themeName }));
-  expect(before).toContain(rotation);
-  expect(before).not.toContain(smallText);
-
-  const { x, y, color } = spec.encoding;
-  const revised = { ...spec, encoding: { x: y, y: x, color } };
-  expect(await lintRenderedSpec(revised, "vega-lite", path, { themeName })).toEqual([]);
-});
-
-test("Pareto legend warning clears with three explicit size keys", async () => {
-  const { path, spec } = await gallery("pareto-frontier");
-  const before = await lintRenderedSpec(spec, "vega-lite", path, { themeName, widthMm: 85 });
-  expect(ruleIds(before)).toContain(largeLegend);
-  expect(ruleIds(before)).toContain(smallText);
-
-  spec.layer[1].encoding.size.legend = { title: "Parameters (B)", values: [2, 6, 12] };
-  const after = await lintRenderedSpec(spec, "vega-lite", path, { themeName, widthMm: 85 });
-  expect(ruleIds(after)).toEqual([smallText]);
-});
-
-test("multipanel text is sized against the whole placed figure", async () => {
-  const { path, spec } = await gallery("multipanel-paper-figure");
-  const options = { themeName, widthMm: 180 };
+  const options = { themeName, widthMm: 85 };
   const before = ruleIds(await lintRenderedSpec(spec, "vega-lite", path, options));
   expect(before).toContain(rotation);
   expect(before).toContain(smallText);
 
-  spec.hconcat[1].encoding.x.axis = { labelAngle: 0, labelLimit: 45 };
-  spec.config = {
-    axis: { labelFontSize: 18, titleFontSize: 18 },
-    legend: { labelFontSize: 18, titleFontSize: 18 },
-    title: { fontSize: 18 },
-  };
-  const after = ruleIds(await lintRenderedSpec(spec, "vega-lite", path, options));
-  expect(after).toEqual([]);
+  const revised = await gallery("ablation-bar", "gallery.vl.json");
+  expect(await lintRenderedSpec(revised.spec, "vega-lite", revised.path, options)).toEqual([]);
+});
+
+test("the published Pareto gallery clears the default layout's warnings at 85 mm", async () => {
+  const { path, spec } = await gallery("pareto-frontier");
+  const autoLayout = structuredClone(spec);
+  autoLayout.width = 360;
+  delete autoLayout.config;
+  delete autoLayout.layer[1].encoding.size.legend;
+  const options = { themeName, widthMm: 85 };
+  const before = await lintRenderedSpec(autoLayout, "vega-lite", path, options);
+  expect(ruleIds(before)).toContain(largeLegend);
+  expect(ruleIds(before)).toContain(smallText);
+
+  expect(await lintRenderedSpec(spec, "vega-lite", path, options)).toEqual([]);
+});
+
+test("the multipanel gallery is legible at its double-column width", async () => {
+  const { path, spec } = await gallery("multipanel-paper-figure");
+  const narrow = await lintRenderedSpec(spec, "vega-lite", path, { themeName, widthMm: 85 });
+  expect(ruleIds(narrow)).toEqual([smallText]);
+  expect(await lintRenderedSpec(spec, "vega-lite", path, { themeName, widthMm: 180 })).toEqual([]);
 });
 
 test("axis labels hidden by Vega's overlap policy do not produce false overlaps", async () => {

@@ -14,7 +14,7 @@ jiku template pareto-frontier examples/pareto-frontier/data.csv \
   --x-scale log \
   --frontier max-y-min-x \
   --title "Score vs latency" \
-  --spec-out examples/pareto-frontier/chart.vl.json
+  --spec-out examples/pareto-frontier/out.vl.json
 ```
 
 Use `--x-scale log` whenever the resource axis spans an order of magnitude or more. Keep `--label` to a handful of points; dense labels overlap at paper sizes.
@@ -28,4 +28,14 @@ jiku render examples/pareto-frontier/chart.vl.json \
   --out examples/pareto-frontier/output.svg
 ```
 
-Committed `.vl.json` files are reference outputs from the commands above. `output.svg` is generated locally and not committed.
+`chart.vl.json` is the gallery version, tuned for an 85 mm placement. The template
+command writes the unstyled starting point to `out.vl.json`. If the CSV changes, use
+the regenerated frontier layer to refresh the inline frontier points in `chart.vl.json`.
+
+Check the gallery version at its intended width and refresh its preview:
+
+```bash
+jiku lint examples/pareto-frontier/chart.vl.json --rendered --theme paper-clean --width-mm 85 --strict
+jiku render examples/pareto-frontier/chart.vl.json --theme paper-clean --scale 2 \
+  --out docs/assets/gallery/examples/pareto-frontier.png
+```

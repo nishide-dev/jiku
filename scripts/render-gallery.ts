@@ -51,7 +51,7 @@ const exampleJobs: GalleryJob[] = [
     out: `${GALLERY}/examples/embedding-scatter.png`,
   },
   {
-    spec: "examples/ablation-bar/chart.vl.json",
+    spec: "examples/ablation-bar/gallery.vl.json",
     theme: "paper-clean",
     out: `${GALLERY}/examples/ablation-bar.png`,
   },

@@ -51,6 +51,17 @@ jiku render examples/ablation-bar/chart.vl.json \
   --out examples/ablation-bar/output.svg
 ```
 
-The `stderr` column is not used by `infer` yet; value labels, error bars, sorting, and best-method highlighting are planned as a `leaderboard-bar` template.
+### Publication gallery
 
-Committed `.vl.json` files are regenerated with `bun run infer:ablation-bar` and `bun run infer:ablation-bar-grouped` from the repo root. `output.svg` is local only.
+`gallery.vl.json` shows the same scores as a horizontal dot plot. The 80–88 axis
+makes small differences visible without implying a bar-length baseline. Direct
+labels show the scores, and the intervals show ±1 standard error from `stderr`
+(not confidence intervals).
+
+```bash
+jiku lint examples/ablation-bar/gallery.vl.json --rendered --theme paper-clean --width-mm 85 --strict
+jiku render examples/ablation-bar/gallery.vl.json --theme paper-clean --scale 2 \
+  --out docs/assets/gallery/examples/ablation-bar.png
+```
+
+Regenerate the infer examples with `bun run infer:ablation-bar` and `bun run infer:ablation-bar-grouped` from the repo root. `output.svg` is local only.

@@ -7,7 +7,7 @@ This is a hand-written spec — `infer` does not generate multi-panel layouts.
 | Panel | Content | Data |
 |-------|---------|------|
 | (a) | Learning curve (line, two models) | `learning-curve.csv` |
-| (b) | Ablation bars (kept in CSV order via `"sort": null`) | `ablation.csv` |
+| (b) | Ablation dot plot (variants kept in CSV order) | `ablation.csv` |
 | (c) | Quality vs latency scatter (Pareto-style trade-off) | `pareto.csv` |
 
 Panel labels are panel `title` objects:
@@ -33,6 +33,18 @@ jiku render examples/multipanel-paper-figure/chart.vl.json \
 
 Or from the repo root: `bun run render:multipanel`.
 
+The `Model` and `Family` legends have independent color scales and sit beneath
+their respective panels. The gallery is tuned for a 180 mm double-column width:
+
+```bash
+jiku lint examples/multipanel-paper-figure/chart.vl.json --rendered --theme paper-clean --width-mm 180
+jiku render examples/multipanel-paper-figure/chart.vl.json --theme paper-clean --scale 2 \
+  --out docs/assets/gallery/examples/multipanel-paper-figure.png
+```
+
+The static `size-missing` warning checks top-level dimensions; in this `hconcat`
+spec, width and height are set on each panel. The rendered check measures the full figure.
+
 ## Compose from existing specs with the template CLI
 
 `chart-composed.vl.json` is generated (not hand-written) by the `multipanel`
@@ -57,7 +69,7 @@ takes no `<data>` argument.
 | Approach | Use when | Trade-off |
 |----------|----------|-----------|
 | `--facet` (`infer`) / `facet` spec | Same chart repeated over one field's values (same data, same encodings) | Shared scales and legend for free; panels cannot differ in chart type |
-| `hconcat` / `vconcat` (this example) | Panels are **different chart types or datasets** but belong in one figure with one caption | One coherent artifact, one theme pass, panel labels inside the figure; scales are independent unless you add `resolve` |
+| `hconcat` / `vconcat` (this example) | Panels are **different chart types or datasets** but belong in one figure with one caption | One coherent artifact with one theme; use `resolve.scale` to keep unrelated color encodings independent |
 | Separate files + LaTeX `subfigure` | Panels need independent placement, sizing, or reuse across papers | Maximum layout control in LaTeX; label styling drifts (LaTeX labels vs figure labels) and panels can render with inconsistent themes |
 
 Rule of thumb: same view repeated → facet; different views, one figure →

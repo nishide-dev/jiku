@@ -1,0 +1,43 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "data": {
+    "url": "data.csv",
+    "format": { "type": "csv", "parse": { "score": "number", "stderr": "number" } }
+  },
+  "title": { "text": "Ablation study", "subtitle": "Error bars: ±1 standard error" },
+  "width": 235,
+  "height": 165,
+  "config": {
+    "axis": { "labelFontSize": 14, "titleFontSize": 14 },
+    "title": { "fontSize": 16, "subtitleFontSize": 14 }
+  },
+  "encoding": {
+    "y": {
+      "field": "component",
+      "type": "nominal",
+      "title": "Variant",
+      "sort": ["full", "no reranking", "no retrieval", "none"],
+      "axis": { "labelExpr": "datum.label === 'none' ? 'baseline' : datum.label" }
+    },
+    "x": {
+      "field": "score",
+      "type": "quantitative",
+      "title": "Score",
+      "scale": { "domain": [80, 88], "zero": false },
+      "axis": { "values": [80, 82, 84, 86, 88] }
+    }
+  },
+  "layer": [
+    {
+      "mark": { "type": "errorbar", "ticks": true, "color": "#005D5D" },
+      "encoding": { "xError": { "field": "stderr" } }
+    },
+    { "mark": { "type": "point", "filled": true, "size": 65, "color": "#005D5D" } },
+    {
+      "mark": { "type": "text", "align": "left", "baseline": "middle", "dx": 19, "fontSize": 14 },
+      "encoding": {
+        "text": { "field": "score", "type": "quantitative", "format": ".1f" }
+      }
+    }
+  ]
+}
