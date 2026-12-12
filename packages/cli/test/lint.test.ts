@@ -15,18 +15,22 @@ describe("runLintRules", () => {
     expect(runRules(cleanVegaLiteSpec())).toEqual([]);
   });
 
-  test("warns when axis titles are missing", () => {
+  test("distinguishes a generated title, a blank title, and a hidden axis", () => {
     const spec = cleanVegaLiteSpec({
       encoding: {
         x: { field: "epoch", type: "quantitative" },
-        y: { field: "accuracy", type: "quantitative" },
+        y: { field: "accuracy", type: "quantitative", title: "Accuracy", axis: { title: null } },
       },
     });
 
     expect(runRules(spec).map((issue) => issue.ruleId)).toEqual([
-      "axis-title-missing",
+      "axis-title-generated",
       "axis-title-missing",
     ]);
+    const hidden = cleanVegaLiteSpec({
+      encoding: { x: { field: "epoch", type: "quantitative", axis: null } },
+    });
+    expect(runRules(hidden)).toEqual([]);
   });
 
   test("accepts axis titles on Vega-Lite axis definitions", () => {
@@ -96,6 +100,20 @@ describe("runLintRules", () => {
     expect(runRules(spec).map((issue) => issue.ruleId)).toEqual([
       "size-out-of-range",
       "size-out-of-range",
+    ]);
+  });
+
+  test("reports missing dimensions on the affected compound view only", () => {
+    const unit = { mark: "point", width: 200, height: 150 };
+    const spec = {
+      hconcat: [
+        { facet: { field: "model", type: "nominal" }, spec: unit },
+        { layer: [{ mark: "line" }, { mark: "point" }], width: 200, height: 150 },
+        { vconcat: [unit, { mark: "line", width: 200 }] },
+      ],
+    };
+    expect(runRules(spec).filter((issue) => issue.ruleId === "size-missing")).toMatchObject([
+      { path: "$.hconcat[2].vconcat[1]", message: "Height is missing." },
     ]);
   });
 
@@ -437,7 +455,7 @@ describe("runLintRules", () => {
     expect(runRules(spec)).toEqual([]);
   });
 
-  test("warns for missing axis titles inside layered Vega-Lite specs", () => {
+  test("warns for generated axis titles inside layered Vega-Lite specs", () => {
     const spec = cleanVegaLiteSpec({
       data: {
         values: [
@@ -467,12 +485,12 @@ describe("runLintRules", () => {
 
     expect(
       runRules(spec)
-        .filter((issue) => issue.ruleId === "axis-title-missing")
+        .filter((issue) => issue.ruleId === "axis-title-generated")
         .map((issue) => issue.path),
     ).toEqual(["$.layer[0].encoding.x", "$.layer[0].encoding.y", "$.layer[1].encoding.y"]);
   });
 
-  test("warns for missing axis titles inside facet and repeat specs", () => {
+  test("warns for generated axis titles inside facet and repeat specs", () => {
     const facetSpec = cleanVegaLiteSpec({
       facet: { field: "model", type: "nominal" },
       spec: {
@@ -501,17 +519,17 @@ describe("runLintRules", () => {
 
     expect(
       runRules(facetSpec)
-        .filter((issue) => issue.ruleId === "axis-title-missing")
+        .filter((issue) => issue.ruleId === "axis-title-generated")
         .map((issue) => issue.path),
     ).toEqual(["$.spec.encoding.x"]);
     expect(
       runRules(repeatSpec)
-        .filter((issue) => issue.ruleId === "axis-title-missing")
+        .filter((issue) => issue.ruleId === "axis-title-generated")
         .map((issue) => issue.path),
     ).toEqual(["$.spec.encoding.y"]);
   });
 
-  test("warns for missing axis titles inside concat specs", () => {
+  test("warns for generated axis titles inside concat specs", () => {
     const spec = cleanVegaLiteSpec({
       concat: [
         {
@@ -546,7 +564,7 @@ describe("runLintRules", () => {
 
     expect(
       runRules(spec)
-        .filter((issue) => issue.ruleId === "axis-title-missing")
+        .filter((issue) => issue.ruleId === "axis-title-generated")
         .map((issue) => issue.path),
     ).toEqual(["$.concat[0].encoding.x", "$.hconcat[0].encoding.y", "$.vconcat[0].encoding.x"]);
   });
@@ -571,7 +589,7 @@ describe("runLintRules", () => {
 
     expect(
       runRules(spec)
-        .filter((issue) => issue.ruleId === "axis-title-missing")
+        .filter((issue) => issue.ruleId === "axis-title-generated")
         .map((issue) => issue.path),
     ).toEqual(["$.layer[0].spec.encoding.x"]);
   });
@@ -583,7 +601,7 @@ describe("runLintRules", () => {
       repeat: { spec: null },
       concat: ["not an object"],
       hconcat: [null],
-      vconcat: [{ mark: "point" }],
+      vconcat: [{ mark: "point", width: 200, height: 150 }],
     });
     delete spec.mark;
     delete spec.encoding;

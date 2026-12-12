@@ -6,7 +6,7 @@
 | [Micheli Fig. 2](https://raw.githubusercontent.com/mlresearch/v258/main/assets/micheli25a/micheli25a.pdf#page=8) | 180 mm | [Inferred facet](micheli-fig2/baseline.svg) → [four-column layout](micheli-fig2/shared.svg) | Seven panels, 35 lines and 35 overlapping synthetic SE bands, independent y scales and one shared key below the grid. The 4.36 pt text warning clears; the bottom key still triggers `rendered-legend-large` (70% width, 7% height). |
 | [Bisht Fig. 2](https://raw.githubusercontent.com/mlresearch/v267/main/assets/bisht25a/bisht25a.pdf#page=8) | 180 mm | [Three repeated keys](bisht-fig2/repeated.svg) → [one shared key](bisht-fig2/shared.svg) | All 135 SVG points retain their local coordinates and colors. The repeated layout triggers no rendered warning; the shared layout triggers `rendered-legend-large` (90% width, 10% height). |
 
-Micheli and Bisht are layout exercises with invented values and method names. The Micheli bands show the generated `estimate ± se`, not uncertainty measured from experimental runs. The Micheli key is below the entire grid; the eighth cell is empty. All compound specs retain the current static `size-missing` warning.
+Micheli and Bisht are layout exercises with invented values and method names. The Micheli bands show the generated `estimate ± se`, not uncertainty measured from experimental runs. The Micheli key is below the entire grid; the eighth cell is empty. At review time all six specs produced a static `size-missing` warning. The compound size check now recognizes the explicit view dimensions (#67).
 
 With the current checkout's `jiku` on `PATH`, regenerate and check the synthetic cases from the repository root:
 
@@ -16,7 +16,7 @@ python3 research/60-figure-dogfood/verify-synthetic.py
 python3 research/60-figure-dogfood/narayan-fig3/verify.py
 ```
 
-The generator uses the workspace's Biome and the `paper-double` placement. The SVG checks test preservation of the intended curves, bands, keys, and marker positions. The [Narayan notes](narayan-fig3/README.md) describe how to regenerate its inputs and renditions.
+The generator uses the workspace's Biome and the `paper-double` placement. The SVG checks compare both edges of every Micheli uncertainty band against the inputs, verify that all 135 Bisht marker positions and colors survive legend consolidation, and check both Narayan versions against the nine published coordinates. The [Narayan notes](narayan-fig3/README.md) describe how to regenerate its inputs and renditions.
 
 ## Independent review and repeat run
 

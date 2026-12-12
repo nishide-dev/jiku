@@ -87,10 +87,10 @@ Composite figures — Figure 2(a), 2(b), 2(c) — built with Vega-Lite `hconcat`
 
 Total rendered width ≈ sum of per-panel `width` + roughly 40–60px per panel
 for axes, legends, and concat spacing. Set explicit `width`/`height` on
-**every panel view**: lint's `size-out-of-range` only reads top-level
-dimensions (which concat specs do not have), and `size-missing` will warn on
-the missing top-level size regardless — treat that warning as a reminder to
-size each panel, not as something to fix at the top level.
+**every panel view**: `size-missing` points at an unsized view, including nested
+concat, facet, and repeat views. Layers share their enclosing view's dimensions.
+`size-out-of-range` checks only top-level dimensions; use rendered lint with a
+placement width to check the complete figure.
 
 | Layout target | Lint profile | Total width budget | Panels (`hconcat`) | Per-panel `width` | Per-panel `height` |
 |---------------|--------------|-------------------|--------------------|-------------------|--------------------|
@@ -126,7 +126,8 @@ Prefer fixing **`infer` flags** (`--title`, `--width`, `--height`, `--aggregate`
 | ruleId | Meaning | Typical fix |
 |--------|---------|-------------|
 | `title-too-long` | Title exceeds profile character limit | Shorten `--title`; move detail to paper caption |
-| `axis-title-missing` | Vega-Lite x/y channel lacks explicit title | Add axis titles in spec, or ensure infer sets readable titles |
+| `axis-title-generated` | Vega-Lite generates an axis title from the field | Add a descriptive title with units where applicable |
+| `axis-title-missing` | A visible Vega-Lite x/y axis has an empty or suppressed title | Add a title if the visible axis needs one |
 | `size-missing` | `width` and/or `height` absent | Add `--width` / `--height` on infer, or set in spec |
 | `size-out-of-range` | Width or height outside profile range | Adjust dimensions to fit profile; use acl range for narrow columns |
 | `inline-data-large` | Inline `data.values` exceeds row cap | Use external data file; aggregate with `--aggregate` on infer |

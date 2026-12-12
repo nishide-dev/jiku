@@ -42,8 +42,7 @@ jiku render examples/multipanel-paper-figure/chart.vl.json --theme paper-clean -
   --out docs/assets/gallery/examples/multipanel-paper-figure.png
 ```
 
-The static `size-missing` warning checks top-level dimensions; in this `hconcat`
-spec, width and height are set on each panel. The rendered check measures the full figure.
+The static size check reads each panel's width and height. The rendered check measures the full figure.
 
 ## Compose from existing specs with the template CLI
 
