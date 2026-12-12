@@ -1,0 +1,51 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "data": {
+    "url": "synthetic.csv",
+    "format": { "type": "csv", "parse": { "alpha": "number", "set_size": "number" } }
+  },
+  "facet": { "field": "panel", "type": "nominal", "title": null },
+  "spec": {
+    "mark": { "type": "line", "point": { "filled": true, "size": 18 } },
+    "width": 145,
+    "height": 145,
+    "encoding": {
+      "x": {
+        "field": "alpha",
+        "type": "quantitative",
+        "title": "Alpha",
+        "scale": { "zero": false },
+        "axis": { "values": [0.1, 0.3, 0.5] }
+      },
+      "y": {
+        "field": "set_size",
+        "type": "quantitative",
+        "title": "Average set size",
+        "axis": { "tickCount": 4 }
+      },
+      "color": {
+        "field": "method",
+        "type": "nominal",
+        "title": "Method",
+        "scale": {
+          "domain": ["Method A", "Method B", "Method C", "Method D", "Method E"],
+          "range": ["#6929C4", "#0072B2", "#005D5D", "#9F1853", "#9F580A"]
+        },
+        "legend": { "orient": "bottom", "columns": 2, "symbolOpacity": 1 }
+      }
+    }
+  },
+  "title": {
+    "text": "Synthetic set-size sweeps",
+    "subtitle": "Illustrative data",
+    "anchor": "start"
+  },
+  "config": {
+    "axis": { "titleFontSize": 13, "labelFontSize": 13 },
+    "header": { "labelFontSize": 15, "title": null },
+    "legend": { "labelFontSize": 13, "titleFontSize": 13 },
+    "title": { "fontSize": 17, "subtitleFontSize": 13 }
+  },
+  "columns": 3,
+  "resolve": { "scale": { "color": "independent" } }
+}

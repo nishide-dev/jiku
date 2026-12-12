@@ -1,0 +1,27 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "data": {
+    "url": "subtasks.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "subtasks": "number",
+        "accuracy": "number"
+      }
+    }
+  },
+  "mark": "line",
+  "width": 160,
+  "height": 135,
+  "encoding": {
+    "x": {
+      "field": "subtasks",
+      "type": "quantitative"
+    },
+    "y": {
+      "field": "accuracy",
+      "type": "quantitative"
+    }
+  },
+  "title": "Task complexity"
+}

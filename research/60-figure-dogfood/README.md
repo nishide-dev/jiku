@@ -1,0 +1,40 @@
+# Figure dogfood baseline (#60)
+
+| Case | Target | First pass → comparison | Observed result |
+| --- | ---: | --- | --- |
+| [Narayan Fig. 3](narayan-fig3/README.md) | 85 mm | Inferred lines → marked lines with explicit domains | All 9 coordinates match Tables 5–6; the exported SVG has 9.19 pt minimum text. No rendered warnings after revision. |
+| [Micheli Fig. 2](https://raw.githubusercontent.com/mlresearch/v258/main/assets/micheli25a/micheli25a.pdf#page=8) | 180 mm | [Inferred facet](micheli-fig2/baseline.svg) → [four-column layout](micheli-fig2/shared.svg) | Seven panels, 35 lines and 35 overlapping synthetic SE bands, independent y scales and one shared key below the grid. The 4.36 pt text warning clears; the bottom key still triggers `rendered-legend-large` (70% width, 7% height). |
+| [Bisht Fig. 2](https://raw.githubusercontent.com/mlresearch/v267/main/assets/bisht25a/bisht25a.pdf#page=8) | 180 mm | [Three repeated keys](bisht-fig2/repeated.svg) → [one shared key](bisht-fig2/shared.svg) | All 135 SVG points retain their local coordinates and colors. The repeated layout triggers no rendered warning; the shared layout triggers `rendered-legend-large` (90% width, 10% height). |
+
+Micheli and Bisht are layout exercises with invented values and method names. The Micheli bands show the generated `estimate ± se`, not uncertainty measured from experimental runs. The Micheli key is below the entire grid; the eighth cell is empty. All compound specs retain the current static `size-missing` warning.
+
+With the current checkout's `jiku` on `PATH`, regenerate and check the synthetic cases from the repository root:
+
+```sh
+python3 research/60-figure-dogfood/synthetic.py
+python3 research/60-figure-dogfood/verify-synthetic.py
+python3 research/60-figure-dogfood/narayan-fig3/verify.py
+```
+
+The generator uses the workspace's Biome and the `paper-double` placement. The SVG checks test preservation of the intended curves, bands, keys, and marker positions. The [Narayan notes](narayan-fig3/README.md) describe how to regenerate its inputs and renditions.
+
+## Independent review and repeat run
+
+Use the same CSV, theme, and placement for the next run so the effect of the tooling changes can be measured. Give each criterion 0 (fails), 1 (partially meets) or 2 (fully meets):
+
+- **Data fidelity:** source/synthetic labeling is accurate; coordinates, series and interval values are preserved.
+- **Readability:** at least 8 pt at the target width; labels, units and the meaning of intervals are clear.
+- **Layout:** legends apply to the intended panels without unnecessary copies, and axes and marks do not collide.
+- **Reproducibility:** the inputs, settings, commands and verification regenerate the figure.
+
+Record the evidence and scores for the first pass and repeat run. Independent scores are pending.
+
+### #62 repeat run
+
+Rebuilt Jiku with the legend changes and reran `jiku lint --rendered --theme paper-clean --width-mm <target> --json` on the same specs. The table lists rendered diagnostics only; no lint errors occurred.
+
+| Case | Before #62 | After #62 |
+| --- | --- | --- |
+| Narayan, initial / revised | Small text / none | Small text / none; 9 SVG coordinates still match the tables |
+| Micheli, inferred / shared | Large side legend and small text / large bottom legend | Large side legend and small text / none |
+| Bisht, repeated / shared | None / large bottom legend | Equivalent legend repeated 3 times / none |

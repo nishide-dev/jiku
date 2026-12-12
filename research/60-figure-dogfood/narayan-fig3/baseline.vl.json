@@ -1,0 +1,65 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "hconcat": [
+    {
+      "data": {
+        "url": "chunks.csv",
+        "format": {
+          "type": "csv",
+          "parse": {
+            "chunks": "number",
+            "accuracy": "number"
+          }
+        }
+      },
+      "mark": "line",
+      "width": 160,
+      "height": 135,
+      "encoding": {
+        "x": {
+          "field": "chunks",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "accuracy",
+          "type": "quantitative"
+        }
+      },
+      "title": {
+        "text": "(a) Context length",
+        "anchor": "start",
+        "fontWeight": "bold"
+      }
+    },
+    {
+      "data": {
+        "url": "subtasks.csv",
+        "format": {
+          "type": "csv",
+          "parse": {
+            "subtasks": "number",
+            "accuracy": "number"
+          }
+        }
+      },
+      "mark": "line",
+      "width": 160,
+      "height": 135,
+      "encoding": {
+        "x": {
+          "field": "subtasks",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "accuracy",
+          "type": "quantitative"
+        }
+      },
+      "title": {
+        "text": "(b) Task complexity",
+        "anchor": "start",
+        "fontWeight": "bold"
+      }
+    }
+  ]
+}
