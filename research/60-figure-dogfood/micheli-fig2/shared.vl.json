@@ -1,0 +1,88 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "data": {
+    "url": "synthetic.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "iteration": "number",
+        "estimate": "number",
+        "se": "number",
+        "low": "number",
+        "high": "number"
+      }
+    }
+  },
+  "facet": { "field": "panel", "type": "nominal", "title": null },
+  "columns": 4,
+  "resolve": { "scale": { "x": "independent", "y": "independent" } },
+  "title": {
+    "text": "Synthetic regret curves",
+    "subtitle": "Shading: synthetic \u00b11 standard error",
+    "anchor": "start"
+  },
+  "config": {
+    "axis": { "titleFontSize": 13, "labelFontSize": 13 },
+    "header": { "labelFontSize": 15, "title": null },
+    "legend": { "labelFontSize": 13, "titleFontSize": 13 },
+    "title": { "fontSize": 17, "subtitleFontSize": 13 }
+  },
+  "spec": {
+    "width": 120,
+    "height": 100,
+    "encoding": {
+      "x": {
+        "field": "iteration",
+        "type": "quantitative",
+        "title": "Iteration",
+        "scale": { "domain": [0, 100] },
+        "axis": { "values": [0, 50, 100] }
+      }
+    },
+    "layer": [
+      {
+        "mark": { "type": "area", "opacity": 0.14 },
+        "encoding": {
+          "color": {
+            "field": "method",
+            "type": "nominal",
+            "title": "Method",
+            "scale": {
+              "domain": ["Method A", "Method B", "Method C", "Method D", "Method E"],
+              "range": ["#6929C4", "#0072B2", "#005D5D", "#9F1853", "#9F580A"]
+            },
+            "legend": { "orient": "bottom", "columns": 5, "symbolOpacity": 1 }
+          },
+          "y": {
+            "field": "low",
+            "type": "quantitative",
+            "title": "Regret",
+            "axis": { "tickCount": 3 }
+          },
+          "y2": { "field": "high" }
+        }
+      },
+      {
+        "mark": { "type": "line", "strokeWidth": 1.7 },
+        "encoding": {
+          "color": {
+            "field": "method",
+            "type": "nominal",
+            "title": "Method",
+            "scale": {
+              "domain": ["Method A", "Method B", "Method C", "Method D", "Method E"],
+              "range": ["#6929C4", "#0072B2", "#005D5D", "#9F1853", "#9F580A"]
+            },
+            "legend": { "orient": "bottom", "columns": 5, "symbolOpacity": 1 }
+          },
+          "y": {
+            "field": "estimate",
+            "type": "quantitative",
+            "title": "Regret",
+            "axis": { "tickCount": 3 }
+          }
+        }
+      }
+    ]
+  }
+}

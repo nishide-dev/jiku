@@ -1,0 +1,71 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "spacing": 11,
+  "resolve": { "scale": { "x": "independent", "y": "independent" } },
+  "config": {
+    "axis": { "labelFontSize": 14, "titleFontSize": 14 },
+    "title": { "fontSize": 14, "frame": "group", "offset": 12 }
+  },
+  "hconcat": [
+    {
+      "data": {
+        "url": "chunks.csv",
+        "format": { "type": "csv", "parse": { "chunks": "number", "accuracy": "number" } }
+      },
+      "mark": {
+        "type": "line",
+        "point": { "filled": true, "color": "#005D5D" },
+        "color": "#005D5D"
+      },
+      "width": 112,
+      "height": 100,
+      "encoding": {
+        "x": {
+          "field": "chunks",
+          "type": "quantitative",
+          "title": "Chunks",
+          "scale": { "type": "linear", "domain": [-8, 136], "nice": false },
+          "axis": { "values": [0, 32, 64, 96, 128] }
+        },
+        "y": {
+          "field": "accuracy",
+          "type": "quantitative",
+          "title": "Accuracy",
+          "scale": { "domain": [0.44, 0.62], "nice": false, "zero": false },
+          "axis": { "values": [0.45, 0.5, 0.55, 0.6], "format": ".0%" }
+        }
+      },
+      "title": { "text": "(a) Context", "anchor": "start" }
+    },
+    {
+      "data": {
+        "url": "subtasks.csv",
+        "format": { "type": "csv", "parse": { "subtasks": "number", "accuracy": "number" } }
+      },
+      "mark": {
+        "type": "line",
+        "point": { "filled": true, "color": "#005D5D" },
+        "color": "#005D5D"
+      },
+      "width": 112,
+      "height": 100,
+      "encoding": {
+        "x": {
+          "field": "subtasks",
+          "type": "quantitative",
+          "title": "Subtasks",
+          "scale": { "type": "linear", "domain": [0.75, 4.25], "nice": false },
+          "axis": { "values": [1, 2, 3, 4] }
+        },
+        "y": {
+          "field": "accuracy",
+          "type": "quantitative",
+          "title": "Accuracy",
+          "scale": { "domain": [0, 0.9], "nice": false },
+          "axis": { "values": [0, 0.2, 0.4, 0.6, 0.8], "format": ".0%" }
+        }
+      },
+      "title": { "text": "(b) Tasks", "anchor": "start" }
+    }
+  ]
+}

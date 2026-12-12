@@ -1,0 +1,69 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "data": {
+    "url": "synthetic.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "iteration": "number",
+        "estimate": "number",
+        "se": "number",
+        "low": "number",
+        "high": "number"
+      }
+    }
+  },
+  "facet": {
+    "field": "panel",
+    "type": "nominal"
+  },
+  "spec": {
+    "width": 120,
+    "height": 95,
+    "layer": [
+      {
+        "mark": {
+          "type": "errorband",
+          "extent": "stderr",
+          "opacity": 0.25
+        },
+        "encoding": {
+          "x": {
+            "field": "iteration",
+            "type": "quantitative"
+          },
+          "y": {
+            "field": "estimate",
+            "type": "quantitative"
+          },
+          "color": {
+            "field": "method",
+            "type": "nominal"
+          },
+          "yError": {
+            "field": "se",
+            "type": "quantitative"
+          }
+        }
+      },
+      {
+        "mark": "line",
+        "encoding": {
+          "x": {
+            "field": "iteration",
+            "type": "quantitative"
+          },
+          "y": {
+            "field": "estimate",
+            "type": "quantitative"
+          },
+          "color": {
+            "field": "method",
+            "type": "nominal"
+          }
+        }
+      }
+    ]
+  },
+  "title": "Synthetic regret curves"
+}
