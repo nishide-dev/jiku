@@ -110,6 +110,26 @@ jiku render figures/f1.vl.json \
 jiku lint figures/f1.vl.json --profile paper
 ```
 
+### Check figures at their publication size
+
+Add `--rendered` to standalone `lint` to render and measure the figure in memory. Use the
+same theme as in `render`, and set `--width-mm` to the final placed width (for example,
+your LaTeX column width):
+
+```bash
+jiku lint figures/f1.vl.json --rendered --theme paper-clean --width-mm 85
+```
+
+This adds warnings for legends spanning at least 35% of figure width or 40% of figure
+height, axis tick labels tilted 45° or more, and overlapping tick-label bounding boxes.
+With `--width-mm`, it also checks the smallest visible text against `--min-font-pt`
+(default: 8 pt). That estimate uses the whole exported width, including guides and
+padding. Font metrics can vary with the runtime and available fonts.
+
+Apply the suggested change and rerun the same command to confirm the warning clears.
+Use `--json` for machine-readable diagnostics or `--strict` to fail on warnings.
+Without `--rendered`, `lint` checks only the specification.
+
 ### `template` highlights
 
 - **Templates:** `benchmark-heatmap`, `pareto-frontier`, `scaling-law`, `calibration-curve`, `violin`, `ecdf`, `multipanel`
