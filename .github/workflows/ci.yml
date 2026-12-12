@@ -25,6 +25,11 @@ jobs:
       - name: Test
         run: bun test
 
+      - name: Verify dogfood SVG fixtures
+        run: |
+          python3 research/60-figure-dogfood/narayan-fig3/verify.py
+          python3 research/60-figure-dogfood/verify-synthetic.py
+
       - name: Typecheck
         run: bun run typecheck
 

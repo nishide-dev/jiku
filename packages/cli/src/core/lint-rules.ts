@@ -74,20 +74,34 @@ function checkAxisTitles({ spec, specType }: LintRuleContext): LintIssue[] {
     for (const channelName of ["x", "y"] as const) {
       const channel = encoding ? getObject(encoding, channelName) : undefined;
 
-      if (!channel || typeof channel.field !== "string") {
+      if (
+        !channel ||
+        typeof channel.field !== "string" ||
+        channel.axis === null ||
+        channel.axis === false
+      ) {
         continue;
       }
 
-      if (hasExplicitTitle(channel)) {
+      const axis = getObject(channel, "axis");
+      const title = axis?.title !== undefined ? axis.title : channel.title;
+      if (
+        title !== undefined &&
+        (getTitleText(title)?.trim() || (isPlainObject(title) && typeof title.expr === "string"))
+      ) {
         continue;
       }
 
+      const axisName = channelName.toUpperCase();
       issues.push({
         severity: "warning",
-        ruleId: "axis-title-missing",
+        ruleId: title === undefined ? "axis-title-generated" : "axis-title-missing",
         path: joinJsonPath(unit.path, `encoding.${channelName}`),
-        message: `${channelName.toUpperCase()} axis is missing a title.`,
-        suggestion: `Add encoding.${channelName}.title.`,
+        message:
+          title === undefined
+            ? `${axisName} axis uses a generated title for field "${channel.field}".`
+            : `${axisName} axis is missing a title.`,
+        suggestion: `Set a descriptive title on encoding.${channelName}${axis?.title !== undefined ? ".axis" : ""}.title.`,
       });
     }
   }
@@ -95,7 +109,30 @@ function checkAxisTitles({ spec, specType }: LintRuleContext): LintIssue[] {
   return issues;
 }
 
-function checkSizePresence({ spec }: LintRuleContext): LintIssue[] {
+function checkSizePresence({ spec, specType }: LintRuleContext): LintIssue[] {
+  const issues: LintIssue[] = [];
+  const visit = (view: JsonObject, path: string) => {
+    let hasChildren = false;
+    const visitChild = (child: JsonObject, childPath: string) => {
+      hasChildren = true;
+      visit(child, childPath);
+    };
+    if (specType === "vega-lite") {
+      for (const key of ["concat", "hconcat", "vconcat"]) {
+        visitArrayChildren(view, key, path, visitChild);
+      }
+      if (view.facet !== undefined || view.repeat !== undefined) {
+        visitObjectChild(view, "spec", path, visitChild);
+      }
+    }
+    // Layer children share the dimensions of their enclosing view.
+    if (!hasChildren) issues.push(...checkViewSize(view, path));
+  };
+  visit(spec, "$");
+  return issues;
+}
+
+function checkViewSize(spec: JsonObject, path: string): LintIssue[] {
   const missing = ["width", "height"].filter((key) => spec[key] === undefined);
 
   if (missing.length === 0) {
@@ -112,7 +149,7 @@ function checkSizePresence({ spec }: LintRuleContext): LintIssue[] {
     {
       severity: "warning",
       ruleId: "size-missing",
-      path: "$",
+      path,
       message,
       suggestion: "Set explicit width and height for reproducible paper figures.",
     },
@@ -866,19 +903,6 @@ function getTitleText(title: unknown): string | undefined {
   }
 
   return undefined;
-}
-
-function hasExplicitTitle(channel: JsonObject): boolean {
-  const channelTitle = getTitleText(channel.title);
-
-  if (channelTitle !== undefined && channelTitle.trim() !== "") {
-    return true;
-  }
-
-  const axis = getObject(channel, "axis");
-  const axisTitle = axis ? getTitleText(axis.title) : undefined;
-
-  return axisTitle !== undefined && axisTitle.trim() !== "";
 }
 
 function isBarMark(mark: unknown): boolean {
