@@ -3,6 +3,7 @@ import { resolve } from "node:path";
 import { Command } from "commander";
 import { registerLintCommand } from "../src/commands/lint";
 import { lintRenderedSpec } from "../src/core/rendered-lint";
+import { measureSvgText } from "../src/core/svg-text-size";
 
 const themeName = "paper-clean";
 const rotation = "rendered-axis-label-rotation";
@@ -154,6 +155,18 @@ test("native Vega uses the exported width including padding in point conversion"
     lintRenderedSpec(spec, "vega", "chart.json", { widthMm: 25.4, minFontPt });
   expect((await measure(7))[0]?.message).toContain('"Test") is 6.00 pt');
   expect(await measure(6)).toEqual([]);
+});
+
+test("SVG text measurement uses the viewBox and ignores empty or hidden labels", () => {
+  const svg = `<svg width="240" height="180" viewBox="0 0 120 90">
+    <text font-size="2px" opacity="0">hidden</text>
+    <g opacity="0"><text font-size="3px">hidden in group</text></g>
+    <defs><clipPath id="clip"><rect width="120" height="90"/></clipPath></defs>
+    <text font-size="4px"> </text>
+    <text font-size="14px">Title</text>
+    <text font-size="10px"><tspan>Tick</tspan></text>
+  </svg>`;
+  expect(measureSvgText(svg, 25.4)).toEqual({ text: "Tick", pt: 6 });
 });
 
 test("failed external data loads are reported as measurement errors", async () => {

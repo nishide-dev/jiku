@@ -4,6 +4,7 @@ import { compile, type TopLevelSpec } from "vega-lite";
 import type { LintIssue } from "./lint";
 import { DEFAULT_MIN_FONT_PT } from "./placement-profiles";
 import { applyThemeToSpec, type JsonObject, type SpecType } from "./spec";
+import { measureExportedText } from "./svg-text-size";
 import { getCliTheme } from "./theme";
 
 export type RenderedLintOptions = {
@@ -83,7 +84,22 @@ export async function lintRenderedSpec(
       throw new Error("The rendered figure has no measurable width or height.");
     }
     const { root } = view.scenegraph() as unknown as { root: SceneNode };
-    return measureScene(root, width, height, options, legendScaleSources(vegaSpec));
+    const issues = measureScene(root, width, height, legendScaleSources(vegaSpec));
+    if (options.widthMm !== undefined) {
+      const smallest = await measureExportedText(themedSpec, specType, inputPath, options.widthMm);
+      const minFontPt = options.minFontPt ?? DEFAULT_MIN_FONT_PT;
+      if (smallest && smallest.pt < minFontPt) {
+        issues.push({
+          severity: "warning",
+          ruleId: "rendered-text-too-small",
+          path: "$",
+          message: `Smallest text (${JSON.stringify(smallest.text)}) is ${smallest.pt.toFixed(2)} pt at ${options.widthMm} mm; minimum is ${minFontPt} pt.`,
+          suggestion:
+            "Increase text sizes relative to the canvas, simplify the layout, or use a wider placement.",
+        });
+      }
+    }
+    return issues;
   } catch (error) {
     return [
       {
@@ -103,14 +119,9 @@ function measureScene(
   root: SceneNode,
   width: number,
   height: number,
-  options: RenderedLintOptions,
   scaleSources: Map<string, string | undefined>,
 ): LintIssue[] {
   const issues: LintIssue[] = [];
-  const minFontPt = options.minFontPt ?? DEFAULT_MIN_FONT_PT;
-  const pointsPerUnit =
-    options.widthMm === undefined ? undefined : (options.widthMm / 25.4 / width) * 72;
-  let smallest: { pt: number; text: string; path: string } | undefined;
   const legendGroups = new Map<string, { title: string; panels: Map<string, string> }>();
   const warn = (ruleId: string, path: string, message: string, suggestion: string) => {
     issues.push({ severity: "warning", ruleId, path, message, suggestion });
@@ -161,12 +172,6 @@ function measureScene(
           );
         }
       }
-      if (pointsPerUnit !== undefined) {
-        for (const label of labels) {
-          const pt = (label.fontSize ?? 11) * pointsPerUnit;
-          if (!smallest || pt < smallest.pt) smallest = { pt, text: quoteText(label), path };
-        }
-      }
     } else if (node.marktype === "group" || node.marktype === undefined) {
       node.items?.forEach((child, index) => {
         const name = child.role ?? child.marktype;
@@ -186,14 +191,6 @@ function measureScene(
         "If the keys describe the same series across panels, use one shared legend.",
       );
     }
-  }
-  if (smallest && smallest.pt < minFontPt) {
-    warn(
-      "rendered-text-too-small",
-      smallest.path,
-      `Smallest text (${smallest.text}) is ${smallest.pt.toFixed(2)} pt at ${options.widthMm} mm; minimum is ${minFontPt} pt.`,
-      "Increase text sizes relative to the canvas, simplify the layout, or use a wider placement.",
-    );
   }
   return issues;
 }

@@ -21,6 +21,7 @@
   "dependencies": {
     "@jiku/themes": "workspace:*",
     "commander": "latest",
+    "saxes": "^6",
     "vega": "latest",
     "vega-cli": "latest",
     "vega-lite": "latest",

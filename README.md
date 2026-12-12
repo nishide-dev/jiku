@@ -134,7 +134,8 @@ across panels use matching scales or source fields and show the same ordered
 entries and symbol styles, it suggests sharing one key if they describe the same series.
 With `--width-mm` or `--placement`, it also checks the smallest visible text against `--min-font-pt`
 (default: 8 pt). That estimate uses the whole exported width, including guides and
-padding. Font metrics can vary with the runtime and available fonts.
+padding. The text-size check uses the same SVG renderer as `jiku render`, so
+it requires `vl2svg` or `vg2svg` (see `jiku doctor`).
 
 Apply the suggested change and rerun the same command to confirm the warning clears.
 Use `--json` for machine-readable diagnostics or `--strict` to fail on warnings.
