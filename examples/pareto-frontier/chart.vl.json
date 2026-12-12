@@ -11,8 +11,28 @@
       }
     }
   },
-  "width": 360,
-  "height": 240,
+  "width": 220,
+  "height": 225,
+  "config": {
+    "axis": { "labelFontSize": 14, "titleFontSize": 14 },
+    "legend": { "labelFontSize": 14, "titleFontSize": 14 },
+    "title": { "fontSize": 15 }
+  },
+  "encoding": {
+    "x": {
+      "field": "latency_ms",
+      "type": "quantitative",
+      "title": "Latency (ms)",
+      "scale": { "type": "log", "domain": [10, 65] },
+      "axis": { "values": [10, 20, 40, 60] }
+    },
+    "y": {
+      "field": "score",
+      "type": "quantitative",
+      "title": "Score",
+      "scale": { "zero": false }
+    }
+  },
   "layer": [
     {
       "data": {
@@ -38,22 +58,6 @@
           4,
           3
         ]
-      },
-      "encoding": {
-        "x": {
-          "field": "latency_ms",
-          "type": "quantitative",
-          "scale": {
-            "type": "log"
-          }
-        },
-        "y": {
-          "field": "score",
-          "type": "quantitative",
-          "scale": {
-            "zero": false
-          }
-        }
       }
     },
     {
@@ -62,52 +66,28 @@
         "filled": true
       },
       "encoding": {
-        "x": {
-          "field": "latency_ms",
-          "type": "quantitative",
-          "scale": {
-            "type": "log"
-          }
-        },
-        "y": {
-          "field": "score",
-          "type": "quantitative",
-          "scale": {
-            "zero": false
-          }
-        },
         "color": {
           "field": "family",
-          "type": "nominal"
+          "type": "nominal",
+          "title": "Model family"
         },
         "size": {
           "field": "params_b",
-          "type": "quantitative"
+          "type": "quantitative",
+          "title": "Parameters (B)",
+          "legend": { "values": [2, 6, 12] }
         }
       }
     },
     {
       "mark": {
         "type": "text",
+        "fontSize": 14,
         "align": "left",
         "dx": 6,
         "dy": -6
       },
       "encoding": {
-        "x": {
-          "field": "latency_ms",
-          "type": "quantitative",
-          "scale": {
-            "type": "log"
-          }
-        },
-        "y": {
-          "field": "score",
-          "type": "quantitative",
-          "scale": {
-            "zero": false
-          }
-        },
         "text": {
           "field": "model",
           "type": "nominal"

@@ -1,5 +1,11 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "resolve": { "scale": { "color": "independent" } },
+  "config": {
+    "axis": { "labelFontSize": 15, "titleFontSize": 15 },
+    "legend": { "labelFontSize": 15, "titleFontSize": 15, "orient": "bottom" },
+    "title": { "fontSize": 16, "frame": "group", "offset": 16 }
+  },
   "hconcat": [
     {
       "title": {
@@ -16,18 +22,21 @@
       "encoding": {
         "x": {
           "field": "epoch",
-          "type": "quantitative"
+          "type": "quantitative",
+          "title": "Epoch"
         },
         "y": {
           "field": "f1",
           "type": "quantitative",
+          "title": "F1",
           "scale": {
             "zero": false
           }
         },
         "color": {
           "field": "model",
-          "type": "nominal"
+          "type": "nominal",
+          "title": "Model"
         }
       }
     },
@@ -42,22 +51,26 @@
       "data": {
         "url": "ablation.csv"
       },
-      "mark": "bar",
+      "mark": { "type": "point", "filled": true, "size": 65, "color": "#005D5D" },
       "encoding": {
         "x": {
-          "field": "component",
-          "type": "nominal",
-          "sort": null
+          "field": "score",
+          "type": "quantitative",
+          "title": "Score",
+          "scale": { "domain": [80, 87], "zero": false },
+          "axis": { "values": [80, 82, 84, 86] }
         },
         "y": {
-          "field": "score",
-          "type": "quantitative"
+          "field": "component",
+          "type": "nominal",
+          "title": "Variant",
+          "sort": null
         }
       }
     },
     {
       "title": {
-        "text": "(c) Quality vs latency",
+        "text": "(c) Latency trade-off",
         "anchor": "start",
         "fontWeight": "bold"
       },
@@ -66,22 +79,24 @@
       "data": {
         "url": "pareto.csv"
       },
-      "mark": "point",
+      "mark": { "type": "point", "filled": true, "size": 65 },
       "encoding": {
         "x": {
           "field": "latency_ms",
-          "type": "quantitative"
+          "type": "quantitative",
+          "title": "Latency (ms)"
         },
         "y": {
           "field": "score",
           "type": "quantitative",
-          "scale": {
-            "zero": false
-          }
+          "title": "Score",
+          "scale": { "domain": [67.5, 78.5], "nice": false, "zero": false },
+          "axis": { "values": [68, 70, 72, 74, 76, 78] }
         },
         "color": {
           "field": "family",
-          "type": "nominal"
+          "type": "nominal",
+          "title": "Family"
         }
       }
     }

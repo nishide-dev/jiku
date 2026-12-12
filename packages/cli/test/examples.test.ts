@@ -318,8 +318,10 @@ describe("examples", () => {
         { latency_ms: 42, score: 77.2 },
       ],
     });
-    expect(layer[1]?.encoding).toMatchObject({
+    expect(spec.encoding).toMatchObject({
       x: { field: "latency_ms", type: "quantitative", scale: { type: "log" } },
+    });
+    expect(layer[1]?.encoding).toMatchObject({
       size: { field: "params_b", type: "quantitative" },
     });
     expect(layer[2]?.encoding).toMatchObject({
