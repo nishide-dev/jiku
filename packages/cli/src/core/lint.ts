@@ -2,6 +2,7 @@ import { JikuError } from "./errors";
 import { loadLintDataRows } from "./lint-data";
 import { getLintProfile } from "./lint-profiles";
 import { runLintRules } from "./lint-rules";
+import type { RenderedLintOptions } from "./rendered-lint";
 import { detectSpecType, loadJsonSpec } from "./spec";
 
 export type LintSeverity = "error" | "warning";
@@ -39,6 +40,7 @@ export type LintRequest = {
   inputPath: string;
   profileName?: string | undefined;
   domain?: LintDomain | undefined;
+  rendered?: RenderedLintOptions | undefined;
 };
 
 export async function lintSpec(request: LintRequest): Promise<LintResult> {
@@ -87,16 +89,19 @@ export async function lintSpec(request: LintRequest): Promise<LintResult> {
   const externalDataRows =
     request.domain === "ml" ? await loadLintDataRows(spec, request.inputPath) : undefined;
 
-  return createLintResult(
-    runLintRules({
-      inputPath: request.inputPath,
-      spec,
-      specType,
-      profile,
-      domain: request.domain,
-      externalDataRows,
-    }),
-  );
+  const issues = runLintRules({
+    inputPath: request.inputPath,
+    spec,
+    specType,
+    profile,
+    domain: request.domain,
+    externalDataRows,
+  });
+  if (request.rendered !== undefined) {
+    const { lintRenderedSpec } = await import("./rendered-lint");
+    issues.push(...(await lintRenderedSpec(spec, specType, request.inputPath, request.rendered)));
+  }
+  return createLintResult(issues);
 }
 
 export function createLintResult(issues: LintIssue[]): LintResult {
