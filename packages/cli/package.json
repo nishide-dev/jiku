@@ -23,6 +23,7 @@
     "commander": "latest",
     "vega": "latest",
     "vega-cli": "latest",
-    "vega-lite": "latest"
+    "vega-lite": "latest",
+    "yaml": "^2"
   }
 }

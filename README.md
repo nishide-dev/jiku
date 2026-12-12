@@ -138,7 +138,27 @@ padding. Font metrics can vary with the runtime and available fonts.
 
 Apply the suggested change and rerun the same command to confirm the warning clears.
 Use `--json` for machine-readable diagnostics or `--strict` to fail on warnings.
-Without `--rendered`, `lint` checks only the specification.
+For Vega or Vega-Lite JSON, `lint` checks only the specification unless `--rendered` is set.
+
+### Keep a figure in one YAML file
+
+For a single-panel line, scatter, or bar chart, put the data path, encodings,
+theme, and intended placement in a versioned `.jiku.yaml` file. See the
+[`training-curve` example](examples/training-curve/figure.jiku.yaml).
+
+```bash
+jiku lint examples/training-curve/figure.jiku.yaml --strict
+jiku render examples/training-curve/figure.jiku.yaml --out training.svg
+```
+
+Version `1` requires `data` (a local CSV or JSON array), `chart`, `encoding.x`,
+`encoding.y`, `theme`, and `placement`. Encodings take a `field` and optional
+`type` and `title`; `encoding.color`, figure `title`, pixel `width` and `height`,
+and line `points` are optional. Data and custom JSON theme paths are relative to
+the YAML file. `lint` measures YAML figures automatically. `render` records the
+resolved theme and intended placement in the sidecar; set the physical width
+when placing the output in your document. An explicit `--theme` takes precedence
+over the YAML theme, and lint placement flags can be used to check alternate sizes.
 
 ### `template` highlights
 
