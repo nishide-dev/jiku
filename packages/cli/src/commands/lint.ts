@@ -11,6 +11,7 @@ import {
 } from "../core/lint";
 import { getLintProfile } from "../core/lint-profiles";
 import { getPlacementProfile } from "../core/placement-profiles";
+import type { PlacedLayout } from "../core/svg-layout";
 
 type LintOptions = {
   json?: boolean;
@@ -22,6 +23,7 @@ type LintOptions = {
   placement?: string;
   widthMm?: string;
   minFontPt?: string;
+  layout?: boolean;
 };
 
 type WriteOutput = (value: string) => void;
@@ -52,6 +54,7 @@ export function registerLintCommand(
     .option("--profile <name>", "lint profile: paper, web, acl, or print")
     .option("--domain <name>", "lint domain: ml (adds ML paper figure rules)")
     .option("--rendered", "also measure the rendered figure")
+    .option("--layout", "report plot and legend dimensions at the placed width")
     .option("--theme <nameOrPath>", "apply the render theme before measuring")
     .option("--placement <name>", "publication placement: paper-single or paper-double")
     .option("--width-mm <mm>", "final placed width for checking print text size")
@@ -74,6 +77,7 @@ export function registerLintCommand(
       } else {
         writeOutput(formatHumanLintResult(result));
       }
+      if (!options.json && result.layout) writeOutput(formatLayout(result.layout));
 
       if (exitCode !== 0) {
         setExitCode(exitCode);
@@ -87,10 +91,11 @@ function parseRenderedOptions(options: LintOptions, figureFile: boolean): LintRe
       options.theme !== undefined ||
       options.placement !== undefined ||
       options.widthMm !== undefined ||
-      options.minFontPt !== undefined
+      options.minFontPt !== undefined ||
+      options.layout
     ) {
       throw new JikuError(
-        "--theme, --placement, --width-mm, and --min-font-pt require --rendered.",
+        "--theme, --placement, --width-mm, --min-font-pt, and --layout require --rendered.",
       );
     }
     return undefined;
@@ -101,12 +106,40 @@ function parseRenderedOptions(options: LintOptions, figureFile: boolean): LintRe
   if (options.minFontPt !== undefined && widthMm === undefined && !figureFile) {
     throw new JikuError("--min-font-pt requires --width-mm or --placement.");
   }
+  if (options.layout && widthMm === undefined && !figureFile) {
+    throw new JikuError("--layout requires --width-mm or --placement.");
+  }
 
   return {
     themeName: options.theme,
     widthMm,
     minFontPt: parsePositiveNumber(options.minFontPt, "--min-font-pt") ?? placement?.minFontPt,
+    ...(options.layout ? { layout: true } : {}),
   };
+}
+
+function formatLayout(layout: PlacedLayout): string {
+  const { canvasMm, plotsMm, legendsMm, plotGaps, plotInsetsMm } = layout;
+  const lines = [`\nPlaced layout: ${canvasMm.width} × ${canvasMm.height} mm`];
+  for (const [index, plot] of plotsMm.entries()) {
+    lines.push(`  Plot ${index + 1}: ${plot.width} × ${plot.height} mm at (${plot.x}, ${plot.y})`);
+  }
+  for (const [index, legend] of legendsMm.entries()) {
+    const gap = legend.nearestPlot;
+    lines.push(
+      `  Legend ${index + 1}: ${legend.width} × ${legend.height} mm at (${legend.x}, ${legend.y})${gap ? `; ${gap.gapMm} mm from plot ${gap.plot}` : ""}`,
+    );
+  }
+  for (const gap of plotGaps) {
+    lines.push(`  Plots ${gap.from} → ${gap.to}: ${gap.gapMm} mm ${gap.axis} gap`);
+  }
+  if (plotInsetsMm) {
+    const { top, right, bottom, left } = plotInsetsMm;
+    lines.push(
+      `  Plot insets (including axes and guides): top ${top}, right ${right}, bottom ${bottom}, left ${left} mm`,
+    );
+  }
+  return `${lines.join("\n")}\n`;
 }
 
 function parsePositiveNumber(value: string | undefined, flag: string): number | undefined {
