@@ -94,4 +94,4 @@ Start with **`bisht25a` Fig. 2** for a repeated-to-shared legend comparison. Use
 
 ### Gaps
 
-- These are candidates from four papers, not survey-wide priorities. Their rank still depends on the remaining papers and a check of existing tooling coverage under the [survey plan](../../research/58-figure-survey/README.md).
+- These are candidates from four papers, not survey-wide priorities. Their rank still depends on the remaining papers and a check of existing tooling coverage under the [survey plan](../README.md).
