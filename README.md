@@ -141,6 +141,17 @@ Apply the suggested change and rerun the same command to confirm the warning cle
 Use `--json` for machine-readable diagnostics or `--strict` to fail on warnings.
 For Vega or Vega-Lite JSON, `lint` checks only the specification unless `--rendered` is set.
 
+Add `--layout` to inspect the placed canvas, plot and legend frames, plot-to-plot
+and legend-to-plot gaps, and the distance from plot frames to the canvas edges.
+All dimensions are in millimeters; the insets and gaps include space used by
+axes, titles, and other guides. The report is informational. `--json` exposes it
+as `layout`; frames not recognized in the SVG are omitted.
+
+```bash
+jiku lint examples/multipanel-paper-figure/chart.vl.json \
+  --rendered --layout --placement paper-double --theme paper-clean
+```
+
 ### Keep a figure in one YAML file
 
 For a single-panel line, scatter, or bar chart, put the data path, encodings,

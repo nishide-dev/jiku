@@ -5,6 +5,7 @@ import { getLintProfile } from "./lint-profiles";
 import { runLintRules } from "./lint-rules";
 import type { RenderedLintOptions } from "./rendered-lint";
 import { detectSpecType } from "./spec";
+import type { PlacedLayout } from "./svg-layout";
 
 export type LintSeverity = "error" | "warning";
 
@@ -21,6 +22,7 @@ export type LintResult = {
   errorCount: number;
   warningCount: number;
   issues: LintIssue[];
+  layout?: PlacedLayout;
 };
 
 export type LintDomain = "ml";
@@ -103,14 +105,15 @@ export async function lintSpec(request: LintRequest): Promise<LintResult> {
     externalDataRows,
   });
   if (request.rendered !== undefined || placement !== undefined) {
-    const { lintRenderedSpec } = await import("./rendered-lint");
-    issues.push(
-      ...(await lintRenderedSpec(spec, specType, request.inputPath, {
-        widthMm: request.rendered?.widthMm ?? placement?.widthMm,
-        minFontPt: request.rendered?.minFontPt ?? placement?.minFontPt,
-        themeName: request.rendered?.themeName ?? themeName,
-      })),
-    );
+    const { inspectRenderedSpec } = await import("./rendered-lint");
+    const result = await inspectRenderedSpec(spec, specType, request.inputPath, {
+      widthMm: request.rendered?.widthMm ?? placement?.widthMm,
+      minFontPt: request.rendered?.minFontPt ?? placement?.minFontPt,
+      themeName: request.rendered?.themeName ?? themeName,
+      layout: request.rendered?.layout,
+    });
+    issues.push(...result.issues);
+    if (result.layout) return { ...createLintResult(issues), layout: result.layout };
   }
   return createLintResult(issues);
 }

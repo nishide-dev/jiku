@@ -4,13 +4,15 @@ import { compile, type TopLevelSpec } from "vega-lite";
 import type { LintIssue } from "./lint";
 import { DEFAULT_MIN_FONT_PT } from "./placement-profiles";
 import { applyThemeToSpec, type JsonObject, type SpecType } from "./spec";
-import { measureExportedText } from "./svg-text-size";
+import { measureSvgLayout, type PlacedLayout } from "./svg-layout";
+import { measureSvgText, renderSvgForMeasurement } from "./svg-text-size";
 import { getCliTheme } from "./theme";
 
 export type RenderedLintOptions = {
   themeName?: string | undefined;
   widthMm?: number | undefined;
   minFontPt?: number | undefined;
+  layout?: boolean | undefined;
 };
 
 const LEGEND_HEIGHT_LIMIT = 0.4;
@@ -48,6 +50,15 @@ export async function lintRenderedSpec(
   inputPath: string,
   options: RenderedLintOptions,
 ): Promise<LintIssue[]> {
+  return (await inspectRenderedSpec(spec, specType, inputPath, options)).issues;
+}
+
+export async function inspectRenderedSpec(
+  spec: JsonObject,
+  specType: SpecType,
+  inputPath: string,
+  options: RenderedLintOptions,
+): Promise<{ issues: LintIssue[]; layout?: PlacedLayout }> {
   let view: View | undefined;
   try {
     const theme = options.themeName ? await getCliTheme(options.themeName) : undefined;
@@ -86,7 +97,8 @@ export async function lintRenderedSpec(
     const { root } = view.scenegraph() as unknown as { root: SceneNode };
     const issues = measureScene(root, width, height, legendScaleSources(vegaSpec));
     if (options.widthMm !== undefined) {
-      const smallest = await measureExportedText(themedSpec, specType, inputPath, options.widthMm);
+      const exported = await renderSvgForMeasurement(themedSpec, specType, inputPath);
+      const smallest = measureSvgText(exported, options.widthMm);
       const minFontPt = options.minFontPt ?? DEFAULT_MIN_FONT_PT;
       if (smallest && smallest.pt < minFontPt) {
         issues.push({
@@ -98,18 +110,21 @@ export async function lintRenderedSpec(
             "Increase text sizes relative to the canvas, simplify the layout, or use a wider placement.",
         });
       }
+      if (options.layout) return { issues, layout: measureSvgLayout(exported, options.widthMm) };
     }
-    return issues;
+    return { issues };
   } catch (error) {
-    return [
-      {
-        severity: "error",
-        ruleId: "rendered-unmeasurable",
-        path: "$",
-        message: `Could not measure the rendered figure: ${error instanceof Error ? error.message : error}`,
-        suggestion: "Check the specification, theme and data paths, then run lint again.",
-      },
-    ];
+    return {
+      issues: [
+        {
+          severity: "error",
+          ruleId: "rendered-unmeasurable",
+          path: "$",
+          message: `Could not measure the rendered figure: ${error instanceof Error ? error.message : error}`,
+          suggestion: "Check the specification, theme and data paths, then run lint again.",
+        },
+      ],
+    };
   } finally {
     view?.finalize();
   }

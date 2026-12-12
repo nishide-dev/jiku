@@ -2,6 +2,7 @@ import { expect, test } from "bun:test";
 import { resolve } from "node:path";
 import { Command } from "commander";
 import { registerLintCommand } from "../src/commands/lint";
+import { lintSpec } from "../src/core/lint";
 import { lintRenderedSpec } from "../src/core/rendered-lint";
 import { measureSvgText } from "../src/core/svg-text-size";
 
@@ -49,6 +50,41 @@ test("the multipanel gallery is legible at its double-column width", async () =>
   const narrow = await lintRenderedSpec(spec, "vega-lite", path, { themeName, widthMm: 85 });
   expect(ruleIds(narrow)).toEqual([smallText]);
   expect(await lintRenderedSpec(spec, "vega-lite", path, { themeName, widthMm: 180 })).toEqual([]);
+});
+
+test("placed layout separates plot frames from legend internals", async () => {
+  const { path } = await gallery("multipanel-paper-figure");
+  const result = await lintSpec({
+    inputPath: path,
+    rendered: { layout: true, widthMm: 180, themeName },
+  });
+  expect(result.issues).toEqual([]);
+  expect(result.layout?.canvasMm.width).toBe(180);
+  expect(result.layout?.plotsMm).toHaveLength(3);
+  expect(result.layout?.legendsMm).toHaveLength(2);
+  expect(result.layout?.plotGaps).toMatchObject([
+    { from: 1, to: 2, axis: "horizontal" },
+    { from: 2, to: 3, axis: "horizontal" },
+  ]);
+  expect(result.layout?.plotGaps[0]?.gapMm).toBeGreaterThan(result.layout?.plotGaps[1]?.gapMm ?? 0);
+});
+
+test("layout reports sparse and square plots without adding new lint warnings", async () => {
+  const { path: pareto } = await gallery("pareto-frontier");
+  const heatmap = resolve(
+    import.meta.dir,
+    "../../../research/paper-figure-benchmark/cases/multipanel-kornblith-similarity/revised.vl.json",
+  );
+  for (const [inputPath, widthMm, count] of [
+    [pareto, 85, 1],
+    [heatmap, 180, 2],
+  ] as const) {
+    const rendered = { widthMm, themeName };
+    const normal = await lintSpec({ inputPath, rendered });
+    const reported = await lintSpec({ inputPath, rendered: { ...rendered, layout: true } });
+    expect(reported.layout?.plotsMm).toHaveLength(count);
+    expect(reported.issues).toEqual(normal.issues);
+  }
 });
 
 test("wide top and bottom legends do not warn based on width alone", async () => {
@@ -181,6 +217,7 @@ test("failed external data loads are reported as measurement errors", async () =
 test("standalone lint rejects misplaced or invalid rendered options", async () => {
   for (const [args, message] of [
     [["--width-mm", "85"], "require --rendered"],
+    [["--rendered", "--layout"], "--layout requires --width-mm or --placement"],
     [["--placement", "paper-single"], "require --rendered"],
     [["--rendered", "--placement", "unknown"], 'Unknown placement profile "unknown"'],
     [["--rendered", "--min-font-pt", "8"], "requires --width-mm"],

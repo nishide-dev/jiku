@@ -5,17 +5,16 @@ import { SaxesParser } from "saxes";
 import { renderPreparedSpec } from "./render";
 import type { JsonObject, SpecType } from "./spec";
 
-export async function measureExportedText(
+export async function renderSvgForMeasurement(
   spec: JsonObject,
   specType: SpecType,
   inputPath: string,
-  widthMm: number,
-): Promise<{ pt: number; text: string } | undefined> {
+): Promise<string> {
   const workspace = await mkdtemp(join(tmpdir(), "jiku-rendered-lint-"));
   try {
     const outputPath = join(workspace, "figure.svg");
     await renderPreparedSpec(spec, specType, { inputPath, outputPath, format: "svg" });
-    return measureSvgText(await Bun.file(outputPath).text(), widthMm);
+    return await Bun.file(outputPath).text();
   } finally {
     await rm(workspace, { recursive: true, force: true });
   }
