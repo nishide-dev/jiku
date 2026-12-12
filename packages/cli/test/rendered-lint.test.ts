@@ -168,6 +168,8 @@ test("failed external data loads are reported as measurement errors", async () =
 test("standalone lint rejects misplaced or invalid rendered options", async () => {
   for (const [args, message] of [
     [["--width-mm", "85"], "require --rendered"],
+    [["--placement", "paper-single"], "require --rendered"],
+    [["--rendered", "--placement", "unknown"], 'Unknown placement profile "unknown"'],
     [["--rendered", "--min-font-pt", "8"], "requires --width-mm"],
     [["--rendered", "--width-mm", "0"], "must be a positive number"],
   ] as const) {
@@ -177,4 +179,29 @@ test("standalone lint rejects misplaced or invalid rendered options", async () =
       program.parseAsync(["lint", "chart.vl.json", ...args], { from: "user" }),
     ).rejects.toThrow(message);
   }
+});
+
+test("placement presets drive the rendered font-size check and allow explicit overrides", async () => {
+  const { path } = await gallery("multipanel-paper-figure");
+  const lint = async (...args: string[]) => {
+    let output = "";
+    const program = new Command();
+    registerLintCommand(program, (value) => {
+      output += value;
+    });
+    await program.parseAsync(
+      ["lint", path, "--rendered", "--theme", themeName, "--json", ...args],
+      { from: "user" },
+    );
+    return JSON.parse(output).issues.find(
+      (issue: { ruleId: string }) => issue.ruleId === smallText,
+    );
+  };
+  expect((await lint("--placement", "paper-single"))?.message).toContain(
+    "at 85 mm; minimum is 8 pt",
+  );
+  expect(await lint("--placement", "paper-double")).toBeUndefined();
+  expect(
+    (await lint("--placement", "paper-double", "--width-mm", "95", "--min-font-pt", "10"))?.message,
+  ).toContain("at 95 mm; minimum is 10 pt");
 });

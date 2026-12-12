@@ -120,12 +120,19 @@ your LaTeX column width):
 jiku lint figures/f1.vl.json --rendered --theme paper-clean --width-mm 85
 ```
 
+Use `--placement paper-single` (85 mm) or `--placement paper-double` (180 mm) for
+common paper layouts. Both use an 8 pt minimum. Explicit `--width-mm` and
+`--min-font-pt` override the corresponding preset values independently. These
+are layout defaults: use the actual width and minimum from your venue when they
+differ. Placement is separate from the style theme (`--theme`) and the static
+lint profile (`--profile`).
+
 This adds warnings for legends spanning at least 40% of figure height (or 35% of
 width when not placed above or below the plot), axis tick labels tilted 45° or
 more, and overlapping tick-label bounding boxes. When titled symbol legends
 across panels use matching scales or source fields and show the same ordered
 entries and symbol styles, it suggests sharing one key if they describe the same series.
-With `--width-mm`, it also checks the smallest visible text against `--min-font-pt`
+With `--width-mm` or `--placement`, it also checks the smallest visible text against `--min-font-pt`
 (default: 8 pt). That estimate uses the whole exported width, including guides and
 padding. Font metrics can vary with the runtime and available fonts.
 

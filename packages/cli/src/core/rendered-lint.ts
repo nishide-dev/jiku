@@ -2,6 +2,7 @@ import { dirname, resolve, sep } from "node:path";
 import { loader, None, parse, type Spec, View, logger as vegaLogger } from "vega";
 import { compile, type TopLevelSpec } from "vega-lite";
 import type { LintIssue } from "./lint";
+import { DEFAULT_MIN_FONT_PT } from "./placement-profiles";
 import { applyThemeToSpec, type JsonObject, type SpecType } from "./spec";
 import { getCliTheme } from "./theme";
 
@@ -11,7 +12,6 @@ export type RenderedLintOptions = {
   minFontPt?: number | undefined;
 };
 
-const DEFAULT_MIN_FONT_PT = 8;
 const LEGEND_HEIGHT_LIMIT = 0.4;
 const LEGEND_WIDTH_LIMIT = 0.35;
 const AXIS_ROTATION_LIMIT = 45;
