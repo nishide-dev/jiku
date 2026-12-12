@@ -1,9 +1,10 @@
 import { JikuError } from "./errors";
+import { isFigureFile, loadFigureInput } from "./figure-input";
 import { loadLintDataRows } from "./lint-data";
 import { getLintProfile } from "./lint-profiles";
 import { runLintRules } from "./lint-rules";
 import type { RenderedLintOptions } from "./rendered-lint";
-import { detectSpecType, loadJsonSpec } from "./spec";
+import { detectSpecType } from "./spec";
 
 export type LintSeverity = "error" | "warning";
 
@@ -45,25 +46,29 @@ export type LintRequest = {
 
 export async function lintSpec(request: LintRequest): Promise<LintResult> {
   const profile = getLintProfile(request.profileName);
-  let spec: Awaited<ReturnType<typeof loadJsonSpec>>;
+  let figure: Awaited<ReturnType<typeof loadFigureInput>>;
 
   try {
-    spec = await loadJsonSpec(request.inputPath);
+    figure = await loadFigureInput(request.inputPath);
   } catch (error) {
     if (error instanceof JikuError) {
       return createLintResult([
         {
           severity: "error",
-          ruleId: "spec-unreadable",
+          ruleId: isFigureFile(request.inputPath) ? "figure-invalid" : "spec-unreadable",
           path: "$",
           message: `Could not read ${request.inputPath}: ${error.message}`,
-          suggestion: "Provide a readable JSON object file.",
+          suggestion: isFigureFile(request.inputPath)
+            ? "Check the YAML figure fields and its data path."
+            : "Provide a readable JSON object file.",
         },
       ]);
     }
 
     throw error;
   }
+
+  const { spec, placement, themeName } = figure;
 
   let specType: ReturnType<typeof detectSpecType>;
 
@@ -97,9 +102,15 @@ export async function lintSpec(request: LintRequest): Promise<LintResult> {
     domain: request.domain,
     externalDataRows,
   });
-  if (request.rendered !== undefined) {
+  if (request.rendered !== undefined || placement !== undefined) {
     const { lintRenderedSpec } = await import("./rendered-lint");
-    issues.push(...(await lintRenderedSpec(spec, specType, request.inputPath, request.rendered)));
+    issues.push(
+      ...(await lintRenderedSpec(spec, specType, request.inputPath, {
+        widthMm: request.rendered?.widthMm ?? placement?.widthMm,
+        minFontPt: request.rendered?.minFontPt ?? placement?.minFontPt,
+        themeName: request.rendered?.themeName ?? themeName,
+      })),
+    );
   }
   return createLintResult(issues);
 }

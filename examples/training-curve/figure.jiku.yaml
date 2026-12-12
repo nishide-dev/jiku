@@ -1,0 +1,13 @@
+version: 1
+data: data.csv
+chart: line
+title: Training F1
+points: true
+width: 260
+height: 160
+theme: paper-clean
+placement: paper-double
+encoding:
+  x: { field: epoch, type: quantitative, title: Epoch }
+  y: { field: f1, type: quantitative, title: F1 }
+  color: { field: model, type: nominal, title: Model }

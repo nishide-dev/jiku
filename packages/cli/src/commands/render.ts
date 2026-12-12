@@ -50,7 +50,7 @@ export function registerRenderCommand(
 ): void {
   program
     .command("render")
-    .argument("<spec>", "Vega or Vega-Lite JSON input path")
+    .argument("<spec>", "Jiku figure YAML, Vega JSON, or Vega-Lite JSON input path")
     .option("--format <format>", "output format: svg, png, or pdf")
     .option("--out <path>", "output file path")
     .option("--scale <factor>", "resolution scale for png or pdf (default 1)")
@@ -66,7 +66,8 @@ export function registerRenderCommand(
       const meta = buildRenderFigureMeta({
         inputPath,
         outputPath: request.outputPath,
-        themeName: request.themeName,
+        themeName: result.figure?.themeName ?? request.themeName,
+        placement: result.figure?.placement,
         format: request.format,
         scale: request.scale,
         versions,

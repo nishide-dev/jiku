@@ -1,5 +1,6 @@
 import type { Command } from "commander";
 import { JikuError } from "../core/errors";
+import { isFigureFile } from "../core/figure-input";
 import { formatTable, toPrettyJson } from "../core/format";
 import {
   type LintDomain,
@@ -45,7 +46,7 @@ export function registerLintCommand(
 ): void {
   program
     .command("lint")
-    .argument("<spec>", "Vega or Vega-Lite JSON input path")
+    .argument("<spec>", "Jiku figure YAML, Vega JSON, or Vega-Lite JSON input path")
     .description("Check a Vega or Vega-Lite spec for paper figure issues")
     .option("--json", "print JSON")
     .option("--profile <name>", "lint profile: paper, web, acl, or print")
@@ -62,7 +63,7 @@ export function registerLintCommand(
       }
 
       const domain = options.domain === undefined ? undefined : parseLintDomain(options.domain);
-      const rendered = parseRenderedOptions(options);
+      const rendered = parseRenderedOptions(options, isFigureFile(inputPath));
       const result = await runLint(inputPath, options.profile, domain, rendered);
       const exitCode = getLintExitCode(result, Boolean(options.strict));
 
@@ -80,8 +81,8 @@ export function registerLintCommand(
     });
 }
 
-function parseRenderedOptions(options: LintOptions): LintRequest["rendered"] {
-  if (!options.rendered) {
+function parseRenderedOptions(options: LintOptions, figureFile: boolean): LintRequest["rendered"] {
+  if (!options.rendered && !figureFile) {
     if (
       options.theme !== undefined ||
       options.placement !== undefined ||
@@ -97,7 +98,7 @@ function parseRenderedOptions(options: LintOptions): LintRequest["rendered"] {
   const placement =
     options.placement === undefined ? undefined : getPlacementProfile(options.placement);
   const widthMm = parsePositiveNumber(options.widthMm, "--width-mm") ?? placement?.widthMm;
-  if (options.minFontPt !== undefined && widthMm === undefined) {
+  if (options.minFontPt !== undefined && widthMm === undefined && !figureFile) {
     throw new JikuError("--min-font-pt requires --width-mm or --placement.");
   }
 

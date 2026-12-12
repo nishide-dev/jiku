@@ -1,6 +1,7 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join, parse } from "node:path";
 import { JikuError } from "./errors";
+import type { FigurePlacement } from "./figure-input";
 import type { InferAggregateMethod, InferChartType, VegaLiteFieldType } from "./infer";
 import {
   resolveCliNodeModulesDirectory,
@@ -53,6 +54,7 @@ export type RenderFigureMeta = {
   vegaVersion: string;
   vegaLiteVersion: string;
   theme?: string;
+  placement?: FigurePlacement;
   format: RenderFormat;
   scale?: number;
 };
@@ -100,6 +102,7 @@ export type BuildRenderFigureMetaInput = {
   inputPath: string;
   outputPath: string;
   themeName?: string | undefined;
+  placement?: FigurePlacement | undefined;
   format: RenderFormat;
   scale?: number | undefined;
   createdAt?: Date;
@@ -261,6 +264,7 @@ export function buildRenderFigureMeta(input: BuildRenderFigureMetaInput): Render
     meta.theme = input.themeName;
   }
 
+  if (input.placement !== undefined) meta.placement = input.placement;
   applyOutputFormatMeta(meta, input.format, input.scale ?? 1);
 
   return meta;
