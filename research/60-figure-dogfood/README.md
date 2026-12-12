@@ -1,6 +1,6 @@
 # Figure dogfood baseline (#60)
 
-| Case | Target | First pass → comparison | Observed result |
+| Case | Target | First pass → comparison | Historical observation before #62 |
 | --- | ---: | --- | --- |
 | [Narayan Fig. 3](narayan-fig3/README.md) | 85 mm | Inferred lines → marked lines with explicit domains | All 9 coordinates match Tables 5–6; the exported SVG has 9.19 pt minimum text. No rendered warnings after revision. |
 | [Micheli Fig. 2](https://raw.githubusercontent.com/mlresearch/v258/main/assets/micheli25a/micheli25a.pdf#page=8) | 180 mm | [Inferred facet](micheli-fig2/baseline.svg) → [four-column layout](micheli-fig2/shared.svg) | Seven panels, 35 lines and 35 overlapping synthetic SE bands, independent y scales and one shared key below the grid. The 4.36 pt text warning clears; the bottom key still triggers `rendered-legend-large` (70% width, 7% height). |
@@ -27,7 +27,25 @@ Use the same CSV, theme, and placement for the next run so the effect of the too
 - **Layout:** legends apply to the intended panels without unnecessary copies, and axes and marks do not collide.
 - **Reproducibility:** the inputs, settings, commands and verification regenerate the figure.
 
-Record the evidence and scores for the first pass and repeat run. Independent scores are pending.
+### Independent scores
+
+A separate AI reviewer inspected all six SVGs and regenerated them byte-for-byte
+in its review environment. The minimum font size below is measured from each
+published SVG (`font-size / viewBox width × target mm × 72 / 25.4`), so it can
+differ from the historical lint estimates.
+
+| Variant | Fidelity | Readability | Layout | Reproducibility | Total | Min. text |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Narayan baseline | 2 | 1 | 2 | 2 | 7/8 | 6.01 pt |
+| Narayan revised | 2 | 2 | 2 | 2 | 8/8 | 9.19 pt |
+| Micheli baseline | 2 | 0 | 1 | 2 | 5/8 | 4.48 pt |
+| Micheli shared | 2 | 2 | 2 | 2 | 8/8 | 8.92 pt |
+| Bisht repeated | 2 | 2 | 1 | 2 | 7/8 | 11.52 pt |
+| Bisht shared | 2 | 2 | 2 | 2 | 8/8 | 12.15 pt |
+
+- **Narayan:** Both versions preserve all nine coordinates from Tables 5–6. The revision marks observations and clarifies accuracy using percent ticks.
+- **Micheli:** Both versions preserve all 35 curves and interval bounds. The baseline gives the smallest-range scenarios almost no vertical space and does not explain the shading. The revision uses independent y scales and labels the synthetic standard error.
+- **Bisht:** Both versions preserve all 135 marker positions and colors. The bottom shared legend removes two copies and places the x-axes directly below the marks.
 
 ### #62 repeat run
 
@@ -38,3 +56,5 @@ Rebuilt Jiku with the legend changes and reran `jiku lint --rendered --theme pap
 | Narayan, initial / revised | Small text / none | Small text / none; 9 SVG coordinates still match the tables |
 | Micheli, inferred / shared | Large side legend and small text / large bottom legend | Large side legend and small text / none |
 | Bisht, repeated / shared | None / large bottom legend | Equivalent legend repeated 3 times / none |
+
+Follow-ups: [compound dimensions and generated axis titles](https://github.com/nishide-dev/jiku/issues/67) and [automated coordinate checks for baseline lines and uncertainty bands](https://github.com/nishide-dev/jiku/issues/68).

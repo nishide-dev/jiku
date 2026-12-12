@@ -5,13 +5,13 @@ one qualifying figure; 67 of 86 numbered main-text figures qualify (AISTATS
 32/43; ICML 35/47). The final report supersedes the pilot for counts, harmonized
 coding, and prioritization. The sampling and coding protocol remains below.
 
-Final synthesis: [ML 論文 図版調査 (Japanese)](../../reports/ML%20論文%20図版調査.md).
+Final synthesis: [ML figure survey (Japanese)](report.md).
 Figure-level audit notes (with published PDF page links, exclusions, and data checks):
-[AISTATS A](../../research_notes/ML%20論文%20図版調査/aistats-a.md),
-[AISTATS B](../../research_notes/ML%20論文%20図版調査/aistats-b.md),
-[ICML A](../../research_notes/ML%20論文%20図版調査/icml-a.md),
-[ICML B](../../research_notes/ML%20論文%20図版調査/icml-b.md), and
-[ICML C](../../research_notes/ML%20論文%20図版調査/icml-c.md).
+[AISTATS A](notes/aistats-a.md),
+[AISTATS B](notes/aistats-b.md),
+[ICML A](notes/icml-a.md),
+[ICML B](notes/icml-b.md), and
+[ICML C](notes/icml-c.md).
 
 ## Sample
 
