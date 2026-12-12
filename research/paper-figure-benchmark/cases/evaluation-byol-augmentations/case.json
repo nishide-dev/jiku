@@ -1,0 +1,9 @@
+{
+  "title": "BYOL: accuracy changes under augmentation ablations",
+  "source": "https://arxiv.org/pdf/2006.07733v3#page=8",
+  "figure": "Figure 3(b)",
+  "widthMm": 85,
+  "dataStatus": "table",
+  "manualEdits": 2,
+  "notes": "Replot of the five Figure 3(b) settings using top-1 central values from Table 17 (PDF p. 26); each method's own full-augmentation score is subtracted. Crop only uses the literal table row, consistent with the central values quoted in Section 5. Two manual layout passes: initial publishing layout, then shorter labels in response to rendered-lint overlap."
+}

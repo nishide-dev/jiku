@@ -1,0 +1,394 @@
+{
+  "theme": "paper-clean",
+  "cases": {
+    "efficiency-efficientnet-size": {
+      "title": "EfficientNet model size versus ImageNet accuracy",
+      "source": "https://arxiv.org/html/1905.11946v5#S0.F1",
+      "figure": "Figure 1, size–accuracy plot (table-matched subset)",
+      "widthMm": 180,
+      "dataStatus": "table",
+      "manualEdits": 1,
+      "notes": "Hand-authored Vega-Lite layered trade-off chart: EfficientNet-B0–B7 and the four plotted comparators identified in the figure's inset, with values from Table 2 of arXiv v5. The line connects only EfficientNet variants; it is not a computed frontier. One design pass emphasizes the scaling series and adds selective direct labels and redundant shapes.",
+      "baseline": {
+        "heightMm": 90.0,
+        "minTextPt": 8.4,
+        "legendCount": 1,
+        "largestPlotWidthMm": 140.12,
+        "plotAreaSharePct": 58.3,
+        "diagnostics": [
+          {
+            "severity": "warning",
+            "ruleId": "rendered-text-too-small",
+            "path": "scene.items[0].items[2](axis).items[0].items[1](axis-label)",
+            "message": "Smallest text (\"0\") is 7.86 pt at 180 mm; minimum is 8 pt.",
+            "suggestion": "Increase text sizes relative to the canvas, simplify the layout, or use a wider placement."
+          }
+        ]
+      },
+      "revised": {
+        "heightMm": 106.57,
+        "minTextPt": 9.66,
+        "legendCount": 1,
+        "largestPlotWidthMm": 164.2,
+        "plotAreaSharePct": 62.8,
+        "diagnostics": []
+      }
+    },
+    "efficiency-flashattention-runtime": {
+      "title": "FlashAttention runtime by sequence length",
+      "source": "https://arxiv.org/html/2205.14135v2#S4.F3",
+      "figure": "Figure 3, left (three-method subset)",
+      "widthMm": 85,
+      "dataStatus": "table",
+      "manualEdits": 1,
+      "notes": "Hand-authored Vega-Lite multi-series log–log line chart; exact Appendix E.6 Table 11 runtimes for three selected methods, with no imputation. Forward + backward on an A100, not end-to-end inference. One design pass adds sample markers, redundant dashes, and compact axes and legend.",
+      "baseline": {
+        "heightMm": 48.5,
+        "minTextPt": 5.42,
+        "legendCount": 1,
+        "largestPlotWidthMm": 52.15,
+        "plotAreaSharePct": 42.9,
+        "diagnostics": [
+          {
+            "severity": "warning",
+            "ruleId": "rendered-text-too-small",
+            "path": "scene.items[0].items[2](axis).items[0].items[1](axis-label)",
+            "message": "Smallest text (\"128\") is 4.75 pt at 85 mm; minimum is 8 pt.",
+            "suggestion": "Increase text sizes relative to the canvas, simplify the layout, or use a wider placement."
+          }
+        ]
+      },
+      "revised": {
+        "heightMm": 81.08,
+        "minTextPt": 8.16,
+        "legendCount": 1,
+        "largestPlotWidthMm": 69.31,
+        "plotAreaSharePct": 45.8,
+        "diagnostics": [
+          {
+            "severity": "warning",
+            "ruleId": "rendered-text-too-small",
+            "path": "scene.items[0].items[1](axis).items[0].items[1](axis-label)",
+            "message": "Smallest text (\"128\") is 7.12 pt at 85 mm; minimum is 8 pt.",
+            "suggestion": "Increase text sizes relative to the canvas, simplify the layout, or use a wider placement."
+          }
+        ]
+      }
+    },
+    "evaluation-byol-augmentations": {
+      "title": "BYOL: accuracy changes under augmentation ablations",
+      "source": "https://arxiv.org/pdf/2006.07733v3#page=8",
+      "figure": "Figure 3(b)",
+      "widthMm": 85,
+      "dataStatus": "table",
+      "manualEdits": 2,
+      "notes": "Replot of the five Figure 3(b) settings using top-1 central values from Table 17 (PDF p. 26); each method's own full-augmentation score is subtracted. Crop only uses the literal table row, consistent with the central values quoted in Section 5. Two manual layout passes: initial publishing layout, then shorter labels in response to rendered-lint overlap.",
+      "baseline": {
+        "heightMm": 51.7,
+        "minTextPt": 4.19,
+        "legendCount": 1,
+        "largestPlotWidthMm": 62.44,
+        "plotAreaSharePct": 45.8,
+        "diagnostics": [
+          {
+            "severity": "warning",
+            "ruleId": "rendered-axis-label-rotation",
+            "path": "scene.items[0].items[1](axis).items[0].items[1](axis-label)",
+            "message": "Axis labels are tilted by up to 90° from horizontal.",
+            "suggestion": "Shorten the labels, use fewer ticks, or swap axes for long category names."
+          },
+          {
+            "severity": "warning",
+            "ruleId": "rendered-text-too-small",
+            "path": "scene.items[0].items[1](axis).items[0].items[1](axis-label)",
+            "message": "Smallest text (\"Baseline\") is 3.86 pt at 85 mm; minimum is 8 pt.",
+            "suggestion": "Increase text sizes relative to the canvas, simplify the layout, or use a wider placement."
+          }
+        ]
+      },
+      "revised": {
+        "heightMm": 71.96,
+        "minTextPt": 9.24,
+        "legendCount": 1,
+        "largestPlotWidthMm": 68.98,
+        "plotAreaSharePct": 45.3,
+        "diagnostics": [
+          {
+            "severity": "warning",
+            "ruleId": "rendered-axis-label-overlap",
+            "path": "scene.items[0].items[1](axis).items[0].items[1](axis-label)",
+            "message": "Axis label bounds overlap: \"Baseline\" and \"No grayscale\".",
+            "suggestion": "Use fewer ticks, shorten the labels, increase spacing, or let Vega omit overlapping labels."
+          }
+        ]
+      }
+    },
+    "evaluation-dino-collapse": {
+      "title": "DINO: centering and sharpening collapse study",
+      "source": "https://arxiv.org/pdf/2104.14294v2#page=9",
+      "figure": "Figure 7 (left and right)",
+      "widthMm": 180,
+      "dataStatus": "synthetic",
+      "manualEdits": 1,
+      "notes": "Hand-authored illustrative traces, not measured or digitized. Both panels use identical records and domains across versions. One manual publishing-layout pass from the baseline.",
+      "baseline": {
+        "heightMm": 58.97,
+        "minTextPt": 6.05,
+        "legendCount": 1,
+        "largestPlotWidthMm": 67.89,
+        "plotAreaSharePct": 54.6,
+        "diagnostics": [
+          {
+            "severity": "warning",
+            "ruleId": "rendered-text-too-small",
+            "path": "scene.items[0].items[0](scope).items[0].items[2](axis).items[0].items[1](axis-label)",
+            "message": "Smallest text (\"0\") is 5.66 pt at 180 mm; minimum is 8 pt.",
+            "suggestion": "Increase text sizes relative to the canvas, simplify the layout, or use a wider placement."
+          }
+        ]
+      },
+      "revised": {
+        "heightMm": 82.45,
+        "minTextPt": 9.51,
+        "legendCount": 1,
+        "largestPlotWidthMm": 75.47,
+        "plotAreaSharePct": 42.6,
+        "diagnostics": []
+      }
+    },
+    "multipanel-kornblith-similarity": {
+      "title": "Layer correspondence across model runs",
+      "source": "https://arxiv.org/html/1905.00414#S6.F2",
+      "figure": "Figure 2, CCA and linear CKA heatmaps (two-panel subset)",
+      "widthMm": 180,
+      "dataStatus": "synthetic",
+      "manualEdits": 1,
+      "notes": "Synthetic layout analogue: two invented 4 × 4 similarity matrices, not calculated from model activations. One layout pass squares the matrices, makes ticks horizontal, and replaces the duplicate colorbars with one shared bottom guide. Both specs retain the same cell values, axes, order, and 0–1 color mapping.",
+      "baseline": {
+        "heightMm": 63.27,
+        "minTextPt": 6.62,
+        "legendCount": 2,
+        "largestPlotWidthMm": null,
+        "plotAreaSharePct": null,
+        "diagnostics": [
+          {
+            "severity": "warning",
+            "ruleId": "rendered-axis-label-rotation",
+            "path": "scene.items[0].items[2](column-footer).items[0].items[0](axis).items[0].items[1](axis-label)",
+            "message": "Axis labels are tilted by up to 90° from horizontal.",
+            "suggestion": "Shorten the labels, use fewer ticks, or swap axes for long category names."
+          },
+          {
+            "severity": "warning",
+            "ruleId": "rendered-axis-label-rotation",
+            "path": "scene.items[0].items[2](column-footer).items[1].items[0](axis).items[0].items[1](axis-label)",
+            "message": "Axis labels are tilted by up to 90° from horizontal.",
+            "suggestion": "Shorten the labels, use fewer ticks, or swap axes for long category names."
+          },
+          {
+            "severity": "warning",
+            "ruleId": "rendered-legend-large",
+            "path": "scene.items[0].items[3](scope).items[0].items[1](legend)",
+            "message": "Legend spans 11% of figure width and 65% of figure height.",
+            "suggestion": "Use fewer legend entries, arrange them in columns, or label the series directly."
+          },
+          {
+            "severity": "warning",
+            "ruleId": "rendered-legend-large",
+            "path": "scene.items[0].items[3](scope).items[1].items[1](legend)",
+            "message": "Legend spans 11% of figure width and 65% of figure height.",
+            "suggestion": "Use fewer legend entries, arrange them in columns, or label the series directly."
+          },
+          {
+            "severity": "warning",
+            "ruleId": "rendered-text-too-small",
+            "path": "scene.items[0].items[1](column-header).items[0].items[0](title).items[0].items[0](title-text)",
+            "message": "Smallest text (\"(a) CCA\") is 5.97 pt at 180 mm; minimum is 8 pt.",
+            "suggestion": "Increase text sizes relative to the canvas, simplify the layout, or use a wider placement."
+          }
+        ]
+      },
+      "revised": {
+        "heightMm": 143.34,
+        "minTextPt": 12.47,
+        "legendCount": 1,
+        "largestPlotWidthMm": null,
+        "plotAreaSharePct": null,
+        "diagnostics": []
+      }
+    },
+    "multipanel-ovadia-shift": {
+      "title": "Brier score under dataset shift",
+      "source": "https://arxiv.org/html/1906.02530#S4.F1",
+      "figure": "Figure 1(a–b), Brier-score views only",
+      "widthMm": 180,
+      "dataStatus": "synthetic",
+      "manualEdits": 1,
+      "notes": "Synthetic layout analogue: two generic methods across five normalized shift levels per panel. The means and illustrative ±1 SE bounds are hand-authored, not estimated. One layout pass changes stacked facets to aligned columns, moves the shared legend below, and improves header and tick typography. Both specs retain the same rows, scales, and line/ribbon encodings.",
+      "baseline": {
+        "heightMm": 95.76,
+        "minTextPt": 6.4,
+        "legendCount": 1,
+        "largestPlotWidthMm": 140.03,
+        "plotAreaSharePct": 58.7,
+        "diagnostics": [
+          {
+            "severity": "warning",
+            "ruleId": "rendered-text-too-small",
+            "path": "scene.items[0].items[0](row-header).items[0].items[1](title).items[0].items[0](title-text)",
+            "message": "Smallest text (\"(a) Rotation\") is 6.02 pt at 180 mm; minimum is 8 pt.",
+            "suggestion": "Increase text sizes relative to the canvas, simplify the layout, or use a wider placement."
+          }
+        ]
+      },
+      "revised": {
+        "heightMm": 103.49,
+        "minTextPt": 10.8,
+        "legendCount": 1,
+        "largestPlotWidthMm": 74.92,
+        "plotAreaSharePct": 41.9,
+        "diagnostics": []
+      }
+    },
+    "scaling-chinchilla-projections": {
+      "title": "Chinchilla: compute-optimal parameter and token projections",
+      "source": "https://arxiv.org/html/2203.15556v1#S3.F2",
+      "figure": "Figure 2, center and right panels",
+      "widthMm": 180,
+      "dataStatus": "table",
+      "manualEdits": 1,
+      "notes": "Handwritten baseline, then one layout pass: panel height 224 to 150 px and gap 34 to 20 px; widths, fonts, ticks, scales, and data unchanged. Uses all nine Approach 1 projections in Table 3 (https://arxiv.org/html/2203.15556v1#S3.T3), converted from the printed units to raw counts, without refitting. Points are tabulated projections, not measured runs; connecting segments guide the eye. Scope excludes the training traces and the source's separate projection styling. Both variants pass rendered lint at 180 mm with no issues.",
+      "baseline": {
+        "heightMm": 84.12,
+        "minTextPt": 9.08,
+        "legendCount": 0,
+        "largestPlotWidthMm": 66.77,
+        "plotAreaSharePct": 52.8,
+        "diagnostics": []
+      },
+      "revised": {
+        "heightMm": 65.73,
+        "minTextPt": 9.28,
+        "legendCount": 0,
+        "largestPlotWidthMm": 68.18,
+        "plotAreaSharePct": 47.2,
+        "diagnostics": []
+      }
+    },
+    "scaling-pythia-epoch": {
+      "title": "Pythia: training curves across the deduplicated Pile epoch boundary",
+      "source": "https://arxiv.org/html/2304.01373v2#A7.SS4",
+      "figure": "Figure 10(b), right (deduplicated)",
+      "widthMm": 85,
+      "dataStatus": "synthetic",
+      "manualEdits": 2,
+      "notes": "Handwritten baseline, followed by one shared render repair (safe field keys for Vega fold) and one revised-layout pass. Three illustrative accuracy trajectories, not extracted observations; progress is expressed in billions of training tokens. The dashed rule uses the paper's approximate 207B-token deduplicated epoch size (Section 2.4). Plot height drops from 220 to 157 px and the legend moves from the right to a horizontal row above the plot. Data, scales, line encodings, epoch marker and disclosure are identical. At 85 mm the baseline triggers a 7.89 pt text warning; the revision passes with no issues.",
+      "baseline": {
+        "heightMm": 67.02,
+        "minTextPt": 7.89,
+        "legendCount": 1,
+        "largestPlotWidthMm": 53.1,
+        "plotAreaSharePct": 43.9,
+        "diagnostics": [
+          {
+            "severity": "warning",
+            "ruleId": "rendered-text-too-small",
+            "path": "scene.items[0].items[2](axis).items[0].items[1](axis-label)",
+            "message": "Smallest text (\"0\") is 7.14 pt at 85 mm; minimum is 8 pt.",
+            "suggestion": "Increase text sizes relative to the canvas, simplify the layout, or use a wider placement."
+          }
+        ]
+      },
+      "revised": {
+        "heightMm": 76.1,
+        "minTextPt": 9.94,
+        "legendCount": 1,
+        "largestPlotWidthMm": 66.92,
+        "plotAreaSharePct": 43.8,
+        "diagnostics": [
+          {
+            "severity": "warning",
+            "ruleId": "rendered-text-too-small",
+            "path": "scene.items[0].items[2](axis).items[0].items[1](axis-label)",
+            "message": "Smallest text (\"0\") is 7.18 pt at 85 mm; minimum is 8 pt.",
+            "suggestion": "Increase text sizes relative to the canvas, simplify the layout, or use a wider placement."
+          }
+        ]
+      }
+    },
+    "statistical-gal-fig2": {
+      "title": "Predictive uncertainty beyond the observed range",
+      "source": "https://proceedings.mlr.press/v48/gal16.pdf",
+      "figure": "Figure 2(c)",
+      "widthMm": 85,
+      "dataStatus": "synthetic",
+      "manualEdits": 1,
+      "notes": "Hand-authored trend, observations and symmetric ±2 SD bounds; no CO2 measurements or fitted dropout model. Both variants preserve the same mean, band, points and observation cutoff. Uses one outer band rather than the paper's nested bands; no distant test-point marker. See ../../notes/statistical.md for the layout pass and lint workflow.",
+      "baseline": {
+        "heightMm": 64.93,
+        "minTextPt": 5.44,
+        "legendCount": 0,
+        "largestPlotWidthMm": 75.05,
+        "plotAreaSharePct": 61.7,
+        "diagnostics": [
+          {
+            "severity": "warning",
+            "ruleId": "rendered-text-too-small",
+            "path": "scene.items[0].items[2](axis).items[0].items[1](axis-label)",
+            "message": "Smallest text (\"0\") is 5.33 pt at 85 mm; minimum is 8 pt.",
+            "suggestion": "Increase text sizes relative to the canvas, simplify the layout, or use a wider placement."
+          }
+        ]
+      },
+      "revised": {
+        "heightMm": 83.11,
+        "minTextPt": 10.71,
+        "legendCount": 0,
+        "largestPlotWidthMm": 67.46,
+        "plotAreaSharePct": 43.8,
+        "diagnostics": []
+      }
+    },
+    "statistical-guo-fig1": {
+      "title": "Reliability diagram with calibration gaps",
+      "source": "https://proceedings.mlr.press/v70/guo17a/guo17a.pdf",
+      "figure": "Figure 1, bottom right",
+      "widthMm": 85,
+      "dataStatus": "synthetic",
+      "manualEdits": 1,
+      "notes": "Eight hand-authored nonempty confidence bins illustrate overconfidence. Both variants show the same bin edges, mean confidence, accuracy, positive gap and identity line. This single-panel analog omits the confidence histogram, other model and sample-weighted ECE. See ../../notes/statistical.md for the layout pass and lint workflow.",
+      "baseline": {
+        "heightMm": 90.06,
+        "minTextPt": 5.64,
+        "legendCount": 0,
+        "largestPlotWidthMm": 72.34,
+        "plotAreaSharePct": 68.4,
+        "diagnostics": [
+          {
+            "severity": "warning",
+            "ruleId": "rendered-text-too-small",
+            "path": "scene.items[0].items[2](axis).items[0].items[1](axis-label)",
+            "message": "Smallest text (\"0%\") is 5.57 pt at 85 mm; minimum is 8 pt.",
+            "suggestion": "Increase text sizes relative to the canvas, simplify the layout, or use a wider placement."
+          }
+        ]
+      },
+      "revised": {
+        "heightMm": 97.0,
+        "minTextPt": 10.13,
+        "legendCount": 0,
+        "largestPlotWidthMm": 64.32,
+        "plotAreaSharePct": 50.2,
+        "diagnostics": [
+          {
+            "severity": "warning",
+            "ruleId": "rendered-text-too-small",
+            "path": "scene.items[0].items[1](axis).items[0].items[1](axis-label)",
+            "message": "Smallest text (\"0%\") is 7.96 pt at 85 mm; minimum is 8 pt.",
+            "suggestion": "Increase text sizes relative to the canvas, simplify the layout, or use a wider placement."
+          }
+        ]
+      }
+    }
+  }
+}

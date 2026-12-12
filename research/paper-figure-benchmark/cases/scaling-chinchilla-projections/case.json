@@ -1,0 +1,9 @@
+{
+  "title": "Chinchilla: compute-optimal parameter and token projections",
+  "source": "https://arxiv.org/html/2203.15556v1#S3.F2",
+  "figure": "Figure 2, center and right panels",
+  "widthMm": 180,
+  "dataStatus": "table",
+  "manualEdits": 1,
+  "notes": "Handwritten baseline, then one layout pass: panel height 224 to 150 px and gap 34 to 20 px; widths, fonts, ticks, scales, and data unchanged. Uses all nine Approach 1 projections in Table 3 (https://arxiv.org/html/2203.15556v1#S3.T3), converted from the printed units to raw counts, without refitting. Points are tabulated projections, not measured runs; connecting segments guide the eye. Scope excludes the training traces and the source's separate projection styling. Both variants pass rendered lint at 180 mm with no issues."
+}

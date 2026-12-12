@@ -1,0 +1,9 @@
+{
+  "title": "Predictive uncertainty beyond the observed range",
+  "source": "https://proceedings.mlr.press/v48/gal16.pdf",
+  "figure": "Figure 2(c)",
+  "widthMm": 85,
+  "dataStatus": "synthetic",
+  "manualEdits": 1,
+  "notes": "Hand-authored trend, observations and symmetric ±2 SD bounds; no CO2 measurements or fitted dropout model. Both variants preserve the same mean, band, points and observation cutoff. Uses one outer band rather than the paper's nested bands; no distant test-point marker. See ../../notes/statistical.md for the layout pass and lint workflow."
+}

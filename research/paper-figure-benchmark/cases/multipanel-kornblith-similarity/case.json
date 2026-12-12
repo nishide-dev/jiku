@@ -1,0 +1,9 @@
+{
+  "title": "Layer correspondence across model runs",
+  "source": "https://arxiv.org/html/1905.00414#S6.F2",
+  "figure": "Figure 2, CCA and linear CKA heatmaps (two-panel subset)",
+  "widthMm": 180,
+  "dataStatus": "synthetic",
+  "manualEdits": 1,
+  "notes": "Synthetic layout analogue: two invented 4 × 4 similarity matrices, not calculated from model activations. One layout pass squares the matrices, makes ticks horizontal, and replaces the duplicate colorbars with one shared bottom guide. Both specs retain the same cell values, axes, order, and 0–1 color mapping."
+}

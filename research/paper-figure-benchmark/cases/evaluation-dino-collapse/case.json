@@ -1,0 +1,9 @@
+{
+  "title": "DINO: centering and sharpening collapse study",
+  "source": "https://arxiv.org/pdf/2104.14294v2#page=9",
+  "figure": "Figure 7 (left and right)",
+  "widthMm": 180,
+  "dataStatus": "synthetic",
+  "manualEdits": 1,
+  "notes": "Hand-authored illustrative traces, not measured or digitized. Both panels use identical records and domains across versions. One manual publishing-layout pass from the baseline."
+}

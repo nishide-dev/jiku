@@ -1,0 +1,74 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "LAMBADA during training",
+    "subtitle": "Synthetic data; dashed line: second epoch",
+    "anchor": "start",
+    "fontSize": 16,
+    "subtitleFontSize": 13
+  },
+  "width": 248,
+  "height": 157,
+  "data": {
+    "values": [
+      { "tokensB": 0, "small": 0.01, "medium": 0.01, "large": 0.01 },
+      { "tokensB": 12, "small": 0.21, "medium": 0.31, "large": 0.41 },
+      { "tokensB": 36, "small": 0.3, "medium": 0.43, "large": 0.54 },
+      { "tokensB": 72, "small": 0.36, "medium": 0.5, "large": 0.61 },
+      { "tokensB": 120, "small": 0.4, "medium": 0.55, "large": 0.65 },
+      { "tokensB": 168, "small": 0.43, "medium": 0.58, "large": 0.68 },
+      { "tokensB": 216, "small": 0.45, "medium": 0.59, "large": 0.69 },
+      { "tokensB": 252, "small": 0.46, "medium": 0.61, "large": 0.71 },
+      { "tokensB": 300, "small": 0.47, "medium": 0.62, "large": 0.72 }
+    ]
+  },
+  "encoding": {
+    "x": {
+      "field": "tokensB",
+      "type": "quantitative",
+      "title": "Training tokens (billions)",
+      "scale": { "domain": [0, 300], "nice": false },
+      "axis": { "values": [0, 100, 200, 300] }
+    }
+  },
+  "layer": [
+    {
+      "data": { "values": [{ "tokensB": 207 }] },
+      "mark": { "type": "rule", "color": "#555555", "strokeDash": [5, 3], "strokeWidth": 1.3 }
+    },
+    {
+      "transform": [
+        { "fold": ["small", "medium", "large"], "as": ["size", "accuracy"] },
+        {
+          "calculate": "datum.size === 'small' ? '410M' : datum.size === 'medium' ? '1.4B' : '6.9B'",
+          "as": "model"
+        }
+      ],
+      "mark": { "type": "line", "strokeWidth": 2 },
+      "encoding": {
+        "y": {
+          "field": "accuracy",
+          "type": "quantitative",
+          "title": "Zero-shot accuracy",
+          "scale": { "domain": [0, 0.8], "nice": false },
+          "axis": { "format": ".0%", "values": [0, 0.2, 0.4, 0.6, 0.8] }
+        },
+        "color": {
+          "field": "model",
+          "type": "nominal",
+          "title": "Model size",
+          "scale": {
+            "domain": ["410M", "1.4B", "6.9B"],
+            "range": ["#265885", "#A14D16", "#207463"]
+          },
+          "legend": { "orient": "top", "direction": "horizontal", "offset": 6 }
+        }
+      }
+    }
+  ],
+  "config": {
+    "axis": { "labelFontSize": 13, "titleFontSize": 13 },
+    "legend": { "labelFontSize": 13, "titleFontSize": 13 },
+    "view": { "stroke": null }
+  }
+}

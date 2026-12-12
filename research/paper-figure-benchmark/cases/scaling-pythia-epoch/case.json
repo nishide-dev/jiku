@@ -1,0 +1,9 @@
+{
+  "title": "Pythia: training curves across the deduplicated Pile epoch boundary",
+  "source": "https://arxiv.org/html/2304.01373v2#A7.SS4",
+  "figure": "Figure 10(b), right (deduplicated)",
+  "widthMm": 85,
+  "dataStatus": "synthetic",
+  "manualEdits": 2,
+  "notes": "Handwritten baseline, followed by one shared render repair (safe field keys for Vega fold) and one revised-layout pass. Three illustrative accuracy trajectories, not extracted observations; progress is expressed in billions of training tokens. The dashed rule uses the paper's approximate 207B-token deduplicated epoch size (Section 2.4). Plot height drops from 220 to 157 px and the legend moves from the right to a horizontal row above the plot. Data, scales, line encodings, epoch marker and disclosure are identical. At 85 mm the baseline triggers a 7.89 pt text warning; the revision passes with no issues."
+}

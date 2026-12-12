@@ -1,0 +1,210 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "Brier score under dataset shift",
+    "subtitle": "Synthetic data · ribbons show illustrative ±1 SE"
+  },
+  "data": {
+    "values": [
+      {
+        "panel": "(a) Rotation",
+        "shift": 0,
+        "method": "Single model",
+        "mean": 0.04,
+        "lo": 0.03,
+        "hi": 0.05
+      },
+      {
+        "panel": "(a) Rotation",
+        "shift": 0.25,
+        "method": "Single model",
+        "mean": 0.13,
+        "lo": 0.11,
+        "hi": 0.15
+      },
+      {
+        "panel": "(a) Rotation",
+        "shift": 0.5,
+        "method": "Single model",
+        "mean": 0.3,
+        "lo": 0.27,
+        "hi": 0.33
+      },
+      {
+        "panel": "(a) Rotation",
+        "shift": 0.75,
+        "method": "Single model",
+        "mean": 0.53,
+        "lo": 0.49,
+        "hi": 0.57
+      },
+      {
+        "panel": "(a) Rotation",
+        "shift": 1,
+        "method": "Single model",
+        "mean": 0.75,
+        "lo": 0.7,
+        "hi": 0.8
+      },
+      {
+        "panel": "(a) Rotation",
+        "shift": 0,
+        "method": "Ensemble",
+        "mean": 0.03,
+        "lo": 0.02,
+        "hi": 0.04
+      },
+      {
+        "panel": "(a) Rotation",
+        "shift": 0.25,
+        "method": "Ensemble",
+        "mean": 0.1,
+        "lo": 0.09,
+        "hi": 0.11
+      },
+      {
+        "panel": "(a) Rotation",
+        "shift": 0.5,
+        "method": "Ensemble",
+        "mean": 0.23,
+        "lo": 0.21,
+        "hi": 0.25
+      },
+      {
+        "panel": "(a) Rotation",
+        "shift": 0.75,
+        "method": "Ensemble",
+        "mean": 0.4,
+        "lo": 0.37,
+        "hi": 0.43
+      },
+      {
+        "panel": "(a) Rotation",
+        "shift": 1,
+        "method": "Ensemble",
+        "mean": 0.58,
+        "lo": 0.54,
+        "hi": 0.62
+      },
+      {
+        "panel": "(b) Translation",
+        "shift": 0,
+        "method": "Single model",
+        "mean": 0.04,
+        "lo": 0.03,
+        "hi": 0.05
+      },
+      {
+        "panel": "(b) Translation",
+        "shift": 0.25,
+        "method": "Single model",
+        "mean": 0.09,
+        "lo": 0.08,
+        "hi": 0.1
+      },
+      {
+        "panel": "(b) Translation",
+        "shift": 0.5,
+        "method": "Single model",
+        "mean": 0.18,
+        "lo": 0.16,
+        "hi": 0.2
+      },
+      {
+        "panel": "(b) Translation",
+        "shift": 0.75,
+        "method": "Single model",
+        "mean": 0.38,
+        "lo": 0.35,
+        "hi": 0.41
+      },
+      {
+        "panel": "(b) Translation",
+        "shift": 1,
+        "method": "Single model",
+        "mean": 0.62,
+        "lo": 0.58,
+        "hi": 0.66
+      },
+      {
+        "panel": "(b) Translation",
+        "shift": 0,
+        "method": "Ensemble",
+        "mean": 0.03,
+        "lo": 0.02,
+        "hi": 0.04
+      },
+      {
+        "panel": "(b) Translation",
+        "shift": 0.25,
+        "method": "Ensemble",
+        "mean": 0.07,
+        "lo": 0.06,
+        "hi": 0.08
+      },
+      {
+        "panel": "(b) Translation",
+        "shift": 0.5,
+        "method": "Ensemble",
+        "mean": 0.14,
+        "lo": 0.12,
+        "hi": 0.16
+      },
+      {
+        "panel": "(b) Translation",
+        "shift": 0.75,
+        "method": "Ensemble",
+        "mean": 0.29,
+        "lo": 0.27,
+        "hi": 0.31
+      },
+      {
+        "panel": "(b) Translation",
+        "shift": 1,
+        "method": "Ensemble",
+        "mean": 0.47,
+        "lo": 0.44,
+        "hi": 0.5
+      }
+    ]
+  },
+  "facet": { "row": { "field": "panel", "type": "nominal", "title": null } },
+  "spec": {
+    "width": 620,
+    "height": 160,
+    "encoding": {
+      "x": {
+        "field": "shift",
+        "type": "quantitative",
+        "title": "Normalized shift (0 = clean)",
+        "scale": { "domain": [0, 1] }
+      },
+      "color": { "field": "method", "type": "nominal", "title": "Method" }
+    },
+    "layer": [
+      {
+        "mark": { "type": "area", "opacity": 0.22 },
+        "encoding": {
+          "y": {
+            "field": "lo",
+            "type": "quantitative",
+            "title": "Brier score",
+            "scale": { "domain": [0, 0.8] }
+          },
+          "y2": { "field": "hi" }
+        }
+      },
+      {
+        "mark": "line",
+        "encoding": {
+          "y": {
+            "field": "mean",
+            "type": "quantitative",
+            "title": "Brier score",
+            "scale": { "domain": [0, 0.8] }
+          }
+        }
+      }
+    ]
+  }
+}

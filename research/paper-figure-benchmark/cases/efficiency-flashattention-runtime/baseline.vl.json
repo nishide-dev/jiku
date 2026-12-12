@@ -1,0 +1,41 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Selected FlashAttention Fig. 3 (left) methods, arXiv:2205.14135v2 Table 11, with dropout and masking. Null means no runtime reported.",
+  "title": { "text": "Attention runtime", "subtitle": "A100 · forward + backward" },
+  "width": 300,
+  "height": 195,
+  "data": {
+    "values": [
+      { "tokens": 128, "PyTorch": 0.84, "FlashAttention": 0.43, "Block-sparse FA": 0.44 },
+      { "tokens": 256, "PyTorch": 0.86, "FlashAttention": 0.41, "Block-sparse FA": 0.44 },
+      { "tokens": 512, "PyTorch": 2.35, "FlashAttention": 0.95, "Block-sparse FA": 0.45 },
+      { "tokens": 1024, "PyTorch": 8.29, "FlashAttention": 2.55, "Block-sparse FA": 0.89 },
+      { "tokens": 2048, "PyTorch": 31.75, "FlashAttention": 9.56, "Block-sparse FA": 1.95 },
+      { "tokens": 4096, "PyTorch": 124.19, "FlashAttention": 37.49, "Block-sparse FA": 4.12 },
+      { "tokens": 8192, "PyTorch": null, "FlashAttention": 147.75, "Block-sparse FA": 7.64 },
+      { "tokens": 16384, "PyTorch": null, "FlashAttention": 586.61, "Block-sparse FA": 16.6 },
+      { "tokens": 32768, "PyTorch": null, "FlashAttention": 2339.11, "Block-sparse FA": 32.73 },
+      { "tokens": 65536, "PyTorch": null, "FlashAttention": 9341.3, "Block-sparse FA": 64.11 }
+    ]
+  },
+  "transform": [
+    { "fold": ["PyTorch", "FlashAttention", "Block-sparse FA"], "as": ["Method", "ms"] },
+    { "filter": "isValid(datum.ms)" }
+  ],
+  "mark": "line",
+  "encoding": {
+    "x": {
+      "field": "tokens",
+      "type": "quantitative",
+      "title": "Sequence length (tokens)",
+      "scale": { "type": "log", "base": 2, "domain": [128, 65536] }
+    },
+    "y": {
+      "field": "ms",
+      "type": "quantitative",
+      "title": "Runtime (ms)",
+      "scale": { "type": "log", "domain": [0.3, 10000], "nice": false }
+    },
+    "color": { "field": "Method", "type": "nominal" }
+  }
+}

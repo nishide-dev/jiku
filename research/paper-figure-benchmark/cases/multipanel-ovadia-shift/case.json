@@ -1,0 +1,9 @@
+{
+  "title": "Brier score under dataset shift",
+  "source": "https://arxiv.org/html/1906.02530#S4.F1",
+  "figure": "Figure 1(a–b), Brier-score views only",
+  "widthMm": 180,
+  "dataStatus": "synthetic",
+  "manualEdits": 1,
+  "notes": "Synthetic layout analogue: two generic methods across five normalized shift levels per panel. The means and illustrative ±1 SE bounds are hand-authored, not estimated. One layout pass changes stacked facets to aligned columns, moves the shared legend below, and improves header and tick typography. Both specs retain the same rows, scales, and line/ribbon encodings."
+}
