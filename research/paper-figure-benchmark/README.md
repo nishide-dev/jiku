@@ -23,7 +23,7 @@ Each case has the source, figure/panel reference, chart-making notes and edit co
 
 - All 10 revisions reach 8 pt in the exported SVG, compared with 2 baselines. Nine revisions grow taller at fixed width. Chinchilla is the compact positive control: the tighter panel gap and shorter plot trim 18.39 mm while keeping text above the minimum and the log scales intact.
 - The Kornblith case trades height for square cells and a shared colorbar. A simple height target would miss that context. For the next diagnostic, measure plot width, visible guides and overall placed height separately; an empty corner or sparse data should not count as a defect by itself.
-- Keep collision findings even when text size passes. The installed CLI's repeat run still reports tick-label overlap in revised BYOL and estimates text below 8 pt in revised FlashAttention, Pythia and Guo despite the exported SVG measurements. Compare both renderers' measured canvases before using those discrepancies to choose thresholds.
+- Keep collision findings even when text size passes: the original repeat run reported tick-label overlap in revised BYOL. In that run, revised FlashAttention, Pythia, and Guo also warned about text despite meeting 8 pt in the exported SVG. With the [SVG measurement fix](https://github.com/nishide-dev/jiku/issues/72), the installed CLI no longer warns about text for those three revisions; it still warns for their undersized baselines (5.42, 7.89, and 5.64 pt respectively). The saved measurements record the original benchmark run.
 - Reserve [MAE Fig. 5](notes/evaluation.md), [FlashAttention-2 Fig. 5(c)](notes/efficiency.md), and [t-SNE Fig. 2](notes/statistical.md) for a future pass with fixed rules. They have not been used to tune these ten revisions.
 
 ## Rerun

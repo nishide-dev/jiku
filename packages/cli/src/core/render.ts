@@ -4,7 +4,7 @@ import { dirname, join, resolve } from "node:path";
 import { renderWithExternalVegaCli } from "../backends/external-vega-cli";
 import { type FigurePlacement, loadFigureInput } from "./figure-input";
 import type { RenderFormat } from "./render-format";
-import { applyThemeToSpec, detectSpecType } from "./spec";
+import { applyThemeToSpec, detectSpecType, type JsonObject, type SpecType } from "./spec";
 import { getCliTheme } from "./theme";
 
 export type { RenderFormat } from "./render-format";
@@ -30,6 +30,20 @@ export async function renderChart(request: RenderRequest): Promise<RenderResult>
   const theme = themeName ? await getCliTheme(themeName) : undefined;
   const renderedSpec = theme ? applyThemeToSpec(spec, theme.config) : spec;
 
+  await renderPreparedSpec(renderedSpec, specType, request);
+
+  return {
+    outputPath: request.outputPath,
+    warnings: [],
+    ...(placement ? { figure: { placement, themeName } } : {}),
+  };
+}
+
+export async function renderPreparedSpec(
+  spec: JsonObject,
+  specType: SpecType,
+  request: Omit<RenderRequest, "themeName">,
+): Promise<void> {
   await mkdir(dirname(request.outputPath), { recursive: true });
 
   const specDirectory = dirname(resolve(request.inputPath));
@@ -38,7 +52,7 @@ export async function renderChart(request: RenderRequest): Promise<RenderResult>
     `.jiku-render-${randomBytes(8).toString("hex")}.${specType === "vega-lite" ? "vl" : "vg"}.json`,
   );
 
-  await writeFile(tempSpecPath, `${JSON.stringify(renderedSpec, null, 2)}\n`, "utf8");
+  await writeFile(tempSpecPath, `${JSON.stringify(spec, null, 2)}\n`, "utf8");
 
   try {
     await renderWithExternalVegaCli({
@@ -51,10 +65,4 @@ export async function renderChart(request: RenderRequest): Promise<RenderResult>
   } finally {
     await rm(tempSpecPath, { force: true });
   }
-
-  return {
-    outputPath: request.outputPath,
-    warnings: [],
-    ...(placement ? { figure: { placement, themeName } } : {}),
-  };
 }
