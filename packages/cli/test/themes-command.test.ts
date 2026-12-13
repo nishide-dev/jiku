@@ -26,6 +26,7 @@ describe("themes command", () => {
 
     expect(themes.map((theme) => theme.name)).toEqual([
       "paper-clean",
+      "paper-compact",
       "acl-clean",
       "neurips-clean",
       "shadcn-light",
