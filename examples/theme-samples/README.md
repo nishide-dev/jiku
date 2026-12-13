@@ -22,6 +22,7 @@ Replace `--theme` and `--out` with any row from the table.
 | `--theme` | Typical use |
 |-----------|-------------|
 | `paper-clean` | General academic paper (default) |
+| `paper-compact` | Paper Clean typography and palette with tighter spacing |
 | `acl-clean` | ACL / EMNLP narrow two-column layout |
 | `neurips-clean` | NeurIPS / ICML single-column ML paper |
 | `shadcn-light` | Light web / dashboard |

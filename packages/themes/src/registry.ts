@@ -4,6 +4,7 @@ import { natureSoft } from "./nature-soft";
 import { neuripsClean } from "./neurips-clean";
 import type { PaletteAttribution } from "./palettes/types";
 import { paperClean } from "./paper-clean";
+import { paperCompact } from "./paper-compact";
 import { posterDark } from "./poster-dark";
 import { shadcnDark } from "./shadcn-dark";
 import { shadcnLight } from "./shadcn-light";
@@ -24,6 +25,7 @@ export interface JikuTheme {
 
 export const themes = [
   paperClean,
+  paperCompact,
   aclClean,
   neuripsClean,
   shadcnLight,

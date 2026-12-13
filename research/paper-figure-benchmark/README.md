@@ -35,3 +35,9 @@ python3 research/paper-figure-benchmark/run.py
 ```
 
 The runner writes both SVGs and [measurements.json](measurements.json), including separate lint diagnostics and SVG-derived dimensions. `--measure-only` reuses the saved SVGs. Physical dimensions come from scaling the SVG's viewBox to the declared width. Plot coverage is an estimate from recognized Vega plot frames; `null` means the frame pattern was not recognized. The footprint measures and edit counts support comparison, not a single quality score.
+
+## Paper Compact theme comparison (#74)
+
+Run `python3 research/paper-figure-benchmark/compare-compact.py` to compare both themes on exactly the same ten revised specs and two gallery examples. The [results](compact-measurements.json) combine placed dimensions from lint with the minimum font size from exported SVG. All 12 cases stayed above 8 pt and gained plot width; 9 used less vertical space. No new label collision warning appeared. The existing BYOL warning remained.
+
+At 180 mm, the multipanel gallery shrank from 64.05 to 62.64 mm tall while each plot gained 1.57 mm of width. At 85 mm, the Pareto plot widened from 47.58 to 49.87 mm, but the figure grew from 65.75 to 67.55 mm tall and the installed CLI flagged a large legend. These trade-offs make the theme suitable as an opt-in choice that can be checked at the final placement width.

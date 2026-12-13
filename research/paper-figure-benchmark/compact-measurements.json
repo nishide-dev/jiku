@@ -1,0 +1,194 @@
+{
+  "gallery-pareto": {
+    "spec": "examples/pareto-frontier/chart.vl.json",
+    "widthMm": 85,
+    "paper-clean": {
+      "heightMm": 65.75,
+      "largestPlotWidthMm": 47.58,
+      "minTextPt": 8.58,
+      "renderedWarnings": []
+    },
+    "paper-compact": {
+      "heightMm": 67.55,
+      "largestPlotWidthMm": 49.87,
+      "minTextPt": 9.0,
+      "renderedWarnings": ["rendered-legend-large"]
+    }
+  },
+  "gallery-multipanel": {
+    "spec": "examples/multipanel-paper-figure/chart.vl.json",
+    "widthMm": 180,
+    "paper-clean": {
+      "heightMm": 64.05,
+      "largestPlotWidthMm": 41.19,
+      "minTextPt": 8.76,
+      "renderedWarnings": []
+    },
+    "paper-compact": {
+      "heightMm": 62.64,
+      "largestPlotWidthMm": 42.76,
+      "minTextPt": 9.09,
+      "renderedWarnings": []
+    }
+  },
+  "efficiency-efficientnet-size": {
+    "spec": "research/paper-figure-benchmark/cases/efficiency-efficientnet-size/revised.vl.json",
+    "widthMm": 180,
+    "paper-clean": {
+      "heightMm": 106.57,
+      "largestPlotWidthMm": 164.2,
+      "minTextPt": 9.66,
+      "renderedWarnings": []
+    },
+    "paper-compact": {
+      "heightMm": 103.04,
+      "largestPlotWidthMm": 166.49,
+      "minTextPt": 9.8,
+      "renderedWarnings": []
+    }
+  },
+  "efficiency-flashattention-runtime": {
+    "spec": "research/paper-figure-benchmark/cases/efficiency-flashattention-runtime/revised.vl.json",
+    "widthMm": 85,
+    "paper-clean": {
+      "heightMm": 81.08,
+      "largestPlotWidthMm": 69.31,
+      "minTextPt": 8.16,
+      "renderedWarnings": []
+    },
+    "paper-compact": {
+      "heightMm": 78.83,
+      "largestPlotWidthMm": 71.06,
+      "minTextPt": 8.36,
+      "renderedWarnings": []
+    }
+  },
+  "evaluation-byol-augmentations": {
+    "spec": "research/paper-figure-benchmark/cases/evaluation-byol-augmentations/revised.vl.json",
+    "widthMm": 85,
+    "paper-clean": {
+      "heightMm": 71.96,
+      "largestPlotWidthMm": 68.98,
+      "minTextPt": 9.24,
+      "renderedWarnings": ["rendered-axis-label-overlap"]
+    },
+    "paper-compact": {
+      "heightMm": 71.34,
+      "largestPlotWidthMm": 70.79,
+      "minTextPt": 9.48,
+      "renderedWarnings": ["rendered-axis-label-overlap"]
+    }
+  },
+  "evaluation-dino-collapse": {
+    "spec": "research/paper-figure-benchmark/cases/evaluation-dino-collapse/revised.vl.json",
+    "widthMm": 180,
+    "paper-clean": {
+      "heightMm": 82.45,
+      "largestPlotWidthMm": 75.47,
+      "minTextPt": 9.51,
+      "renderedWarnings": []
+    },
+    "paper-compact": {
+      "heightMm": 82.05,
+      "largestPlotWidthMm": 76.66,
+      "minTextPt": 9.66,
+      "renderedWarnings": []
+    }
+  },
+  "multipanel-kornblith-similarity": {
+    "spec": "research/paper-figure-benchmark/cases/multipanel-kornblith-similarity/revised.vl.json",
+    "widthMm": 180,
+    "paper-clean": {
+      "heightMm": 143.34,
+      "largestPlotWidthMm": 77.72,
+      "minTextPt": 12.47,
+      "renderedWarnings": []
+    },
+    "paper-compact": {
+      "heightMm": 139.01,
+      "largestPlotWidthMm": 79.01,
+      "minTextPt": 12.68,
+      "renderedWarnings": []
+    }
+  },
+  "multipanel-ovadia-shift": {
+    "spec": "research/paper-figure-benchmark/cases/multipanel-ovadia-shift/revised.vl.json",
+    "widthMm": 180,
+    "paper-clean": {
+      "heightMm": 103.49,
+      "largestPlotWidthMm": 74.92,
+      "minTextPt": 10.8,
+      "renderedWarnings": []
+    },
+    "paper-compact": {
+      "heightMm": 99.18,
+      "largestPlotWidthMm": 75.99,
+      "minTextPt": 10.95,
+      "renderedWarnings": []
+    }
+  },
+  "scaling-chinchilla-projections": {
+    "spec": "research/paper-figure-benchmark/cases/scaling-chinchilla-projections/revised.vl.json",
+    "widthMm": 180,
+    "paper-clean": {
+      "heightMm": 65.73,
+      "largestPlotWidthMm": 68.18,
+      "minTextPt": 9.28,
+      "renderedWarnings": []
+    },
+    "paper-compact": {
+      "heightMm": 65.08,
+      "largestPlotWidthMm": 69.23,
+      "minTextPt": 9.42,
+      "renderedWarnings": []
+    }
+  },
+  "scaling-pythia-epoch": {
+    "spec": "research/paper-figure-benchmark/cases/scaling-pythia-epoch/revised.vl.json",
+    "widthMm": 85,
+    "paper-clean": {
+      "heightMm": 76.1,
+      "largestPlotWidthMm": 66.92,
+      "minTextPt": 9.94,
+      "renderedWarnings": []
+    },
+    "paper-compact": {
+      "heightMm": 76.42,
+      "largestPlotWidthMm": 68.66,
+      "minTextPt": 10.2,
+      "renderedWarnings": []
+    }
+  },
+  "statistical-gal-fig2": {
+    "spec": "research/paper-figure-benchmark/cases/statistical-gal-fig2/revised.vl.json",
+    "widthMm": 85,
+    "paper-clean": {
+      "heightMm": 83.11,
+      "largestPlotWidthMm": 67.46,
+      "minTextPt": 10.71,
+      "renderedWarnings": []
+    },
+    "paper-compact": {
+      "heightMm": 83.07,
+      "largestPlotWidthMm": 68.77,
+      "minTextPt": 10.92,
+      "renderedWarnings": []
+    }
+  },
+  "statistical-guo-fig1": {
+    "spec": "research/paper-figure-benchmark/cases/statistical-guo-fig1/revised.vl.json",
+    "widthMm": 85,
+    "paper-clean": {
+      "heightMm": 97,
+      "largestPlotWidthMm": 64.32,
+      "minTextPt": 10.13,
+      "renderedWarnings": []
+    },
+    "paper-compact": {
+      "heightMm": 97.22,
+      "largestPlotWidthMm": 65.5,
+      "minTextPt": 10.32,
+      "renderedWarnings": []
+    }
+  }
+}

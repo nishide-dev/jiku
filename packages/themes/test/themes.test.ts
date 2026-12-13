@@ -3,6 +3,7 @@ import { getPalette, getTheme, listThemes } from "../src";
 
 const THEMES_WITH_PALETTES: Array<{ name: string; paletteId: string }> = [
   { name: "paper-clean", paletteId: "carbon-categorical" },
+  { name: "paper-compact", paletteId: "carbon-categorical" },
   { name: "acl-clean", paletteId: "carbon-categorical" },
   { name: "neurips-clean", paletteId: "ft-line-web" },
   { name: "nature-soft", paletteId: "ft-line-web" },
@@ -15,6 +16,7 @@ describe("theme registry", () => {
   test("lists the initial themes in stable order", () => {
     expect(listThemes().map((theme) => theme.name)).toEqual([
       "paper-clean",
+      "paper-compact",
       "acl-clean",
       "neurips-clean",
       "shadcn-light",

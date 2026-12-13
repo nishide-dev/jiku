@@ -152,6 +152,21 @@ jiku lint examples/multipanel-paper-figure/chart.vl.json \
   --rendered --layout --placement paper-double --theme paper-clean
 ```
 
+### Use a compact paper theme
+
+`--theme paper-compact` uses the Paper Clean fonts and palette with tighter
+canvas, panel, axis, title, and legend spacing. Explicit spacing in the spec
+takes precedence. Check the result with `--layout` at the intended width before
+using it in a paper.
+
+```bash
+jiku lint examples/multipanel-paper-figure/chart.vl.json \
+  --rendered --layout --placement paper-double --theme paper-compact
+```
+
+See the [fixed-width comparison](research/paper-figure-benchmark/compact-measurements.json)
+against `paper-clean`.
+
 ### Keep a figure in one YAML file
 
 For a single-panel line, scatter, or bar chart, put the data path, encodings,
