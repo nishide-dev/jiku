@@ -25,6 +25,12 @@ jobs:
       - name: Test
         run: bun test
 
+      - name: Lint publication gallery
+        run: bun run render:gallery --check
+
+      - name: Check generated reference specs
+        run: bun run examples:regenerate --check
+
       - name: Verify dogfood SVG fixtures
         run: |
           python3 research/60-figure-dogfood/narayan-fig3/verify.py

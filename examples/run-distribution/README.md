@@ -66,4 +66,4 @@ jiku template ecdf examples/run-distribution/runs.csv \
   --spec-out examples/run-distribution/chart-ecdf.vl.json
 ```
 
-`chart-boxplot.vl.json` is regenerated with `bun run infer:run-distribution-boxplot` from the repo root; `chart-violin.vl.json` and `chart-ecdf.vl.json` with `bun run template:violin` and `bun run template:ecdf` (both included in `bun run template:examples`). `chart-points.vl.json` is hand-written and NOT overwritten by `bun run infer:examples`. `output*.svg` files are local only.
+Use `bun run examples:regenerate run-distribution` from the repo root to rebuild the boxplot, violin, and ECDF references. `chart-points.vl.json` is the hand-written example. `output*.svg` files are local only.

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "title": { "text": "Training F1", "subtitle": "Shading: ±1 standard error", "anchor": "start" },
+  "data": {
+    "url": "data-with-error.csv",
+    "format": { "type": "csv", "parse": { "epoch": "number", "f1": "number", "f1_se": "number" } }
+  },
+  "width": 200,
+  "height": 120,
+  "encoding": {
+    "x": { "field": "epoch", "type": "quantitative", "title": "Epoch", "axis": { "values": [1, 2, 3] } },
+    "y": { "field": "f1", "type": "quantitative", "title": "F1", "scale": { "zero": false } },
+    "color": { "field": "model", "type": "nominal", "title": "Model", "legend": { "orient": "bottom" } }
+  },
+  "layer": [
+    {
+      "mark": { "type": "errorband", "extent": "stderr", "opacity": 0.2 },
+      "encoding": { "yError": { "field": "f1_se" } }
+    },
+    { "mark": { "type": "line", "point": true } }
+  ]
+}

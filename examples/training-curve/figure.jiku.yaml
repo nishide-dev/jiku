@@ -3,10 +3,10 @@ data: data.csv
 chart: line
 title: Training F1
 points: true
-width: 260
-height: 160
-theme: paper-clean
-placement: paper-double
+width: 185
+height: 120
+theme: paper-compact
+placement: paper-single
 encoding:
   x: { field: epoch, type: quantitative, title: Epoch }
   y: { field: f1, type: quantitative, title: F1 }

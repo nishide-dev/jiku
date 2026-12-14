@@ -98,8 +98,8 @@ placement width to check the complete figure.
 | Double column / full page width (~700pt) | `paper` (180–720 width range) | ≤ 700 | 2–3 | 180–220 | 150–200 |
 
 Lint the composed spec with the profile matching the layout target:
-`jiku lint figure.vl.json --lint-profile acl` for single-column,
-`--lint-profile paper` (the default) for double-column figures.
+`jiku lint figure.vl.json --profile acl` for single-column,
+`--profile paper` (the default) for double-column figures.
 
 - More than 3 panels in one row is rarely readable at paper scale — switch to
   `vconcat`, a 2×2 grid (`vconcat` of `hconcat` rows), or separate files.

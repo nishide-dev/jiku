@@ -1,6 +1,29 @@
-# Training curve (infer)
+# Training curve
 
-CSV inputs for `jiku infer` line charts. `data.csv` has one row per epoch and model. `runs.csv` has duplicate keys so `--aggregate` is meaningful. `data-with-error.csv` adds a symmetric standard-error column for `--error-band`.
+The gallery starts from `figure.jiku.yaml`, which defines the columns, theme,
+and 85 mm placement. Commands below run from the repository root.
+
+```bash
+jiku lint examples/training-curve/figure.jiku.yaml --layout --strict
+jiku render examples/training-curve/figure.jiku.yaml --out examples/training-curve/output.svg
+```
+
+## Publication uncertainty band
+
+`gallery-uncertainty.vl.json` layers lines and a band from the supplied `f1_se`
+column. The ribbon represents ±1 standard error, not a confidence interval.
+
+```bash
+jiku lint examples/training-curve/gallery-uncertainty.vl.json \
+  --rendered --layout --placement paper-single --theme paper-compact --strict
+jiku render examples/training-curve/gallery-uncertainty.vl.json \
+  --theme paper-compact --out examples/training-curve/output.svg
+```
+
+## `infer` reference examples
+
+`data.csv` has one row per epoch and model. `runs.csv` has replicate rows for
+`--aggregate`; `data-with-error.csv` contains precomputed standard errors.
 
 ## Line chart (clean data)
 
@@ -54,7 +77,7 @@ jiku render examples/training-curve/chart.vl.json \
 ## Lint
 
 ```bash
-jiku lint examples/training-curve/chart.vl.json --lint-profile paper
+jiku lint examples/training-curve/chart.vl.json --profile paper
 ```
 
 Committed `.vl.json` files are reference outputs from the commands above. `output.svg` is generated locally and not committed.

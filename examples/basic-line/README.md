@@ -5,12 +5,6 @@ Hand-written Vega-Lite spec with inline `data.values`. Use this example to try `
 ## Render
 
 ```bash
-bun run render:example
-```
-
-Or:
-
-```bash
 jiku render examples/basic-line/chart.vl.json \
   --theme paper-clean \
   --format svg \
@@ -20,7 +14,7 @@ jiku render examples/basic-line/chart.vl.json \
 ## Lint
 
 ```bash
-jiku lint examples/basic-line/chart.vl.json --lint-profile paper
+jiku lint examples/basic-line/chart.vl.json --profile paper
 ```
 
 Generated `output.svg` is not committed; create it locally with the commands above.
