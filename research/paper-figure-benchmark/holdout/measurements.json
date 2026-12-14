@@ -1,0 +1,167 @@
+{
+  "mae": {
+    "widthMm": 85,
+    "paper-clean": {
+      "minTextPt": 10.08,
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "issues": [],
+      "layout": {
+        "canvasMm": { "width": 85, "height": 92.43 },
+        "plotsMm": [
+          { "x": 14.87, "y": 12.93, "width": 67.87, "height": 21.01 },
+          { "x": 14.87, "y": 57.85, "width": 67.87, "height": 21.01 }
+        ],
+        "legendsMm": [],
+        "plotGaps": [{ "from": 1, "to": 2, "axis": "vertical", "gapMm": 23.92 }],
+        "plotInsetsMm": { "top": 12.93, "right": 2.26, "bottom": 13.57, "left": 14.87 }
+      }
+    },
+    "paper-compact": {
+      "minTextPt": 10.39,
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "issues": [],
+      "layout": {
+        "canvasMm": { "width": 85, "height": 90.67 },
+        "plotsMm": [
+          { "x": 13.67, "y": 13.67, "width": 70, "height": 21.67 },
+          { "x": 13.67, "y": 56.67, "width": 70, "height": 21.67 }
+        ],
+        "legendsMm": [],
+        "plotGaps": [{ "from": 1, "to": 2, "axis": "vertical", "gapMm": 21.33 }],
+        "plotInsetsMm": { "top": 13.67, "right": 1.33, "bottom": 12.33, "left": 13.67 }
+      }
+    }
+  },
+  "flashattention2": {
+    "widthMm": 85,
+    "paper-clean": {
+      "minTextPt": 7.98,
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 1,
+      "issues": [
+        {
+          "severity": "warning",
+          "ruleId": "rendered-text-too-small",
+          "path": "$",
+          "message": "Smallest text (\"512\") is 7.98 pt at 85 mm; minimum is 8 pt.",
+          "suggestion": "Increase text sizes relative to the canvas, simplify the layout, or use a wider placement."
+        }
+      ],
+      "layout": {
+        "canvasMm": { "width": 85, "height": 75.27 },
+        "plotsMm": [{ "x": 13.31, "y": 10.75, "width": 70.41, "height": 34.82 }],
+        "legendsMm": [
+          {
+            "x": 13.31,
+            "y": 59.65,
+            "width": 49.16,
+            "height": 14.34,
+            "label": "Symbol legend titled 'Implementation' for fill color with 5 values: PyTorch, FlashAttention, xFormers, FA Triton, FlashAttention-2",
+            "nearestPlot": { "plot": 1, "gapMm": 14.08 }
+          }
+        ],
+        "plotGaps": [],
+        "plotInsetsMm": { "top": 10.75, "right": 1.28, "bottom": 29.7, "left": 13.31 }
+      }
+    },
+    "paper-compact": {
+      "minTextPt": 8.18,
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "issues": [],
+      "layout": {
+        "canvasMm": { "width": 85, "height": 72.93 },
+        "plotsMm": [{ "x": 12.33, "y": 10.76, "width": 72.15, "height": 35.68 }],
+        "legendsMm": [
+          {
+            "x": 12.33,
+            "y": 57.72,
+            "width": 50.37,
+            "height": 14.69,
+            "label": "Symbol legend titled 'Implementation' for fill color with 5 values: PyTorch, FlashAttention, xFormers, FA Triton, FlashAttention-2",
+            "nearestPlot": { "plot": 1, "gapMm": 11.28 }
+          }
+        ],
+        "plotGaps": [],
+        "plotInsetsMm": { "top": 10.76, "right": 0.52, "bottom": 26.5, "left": 12.33 }
+      }
+    }
+  },
+  "tsne-layout": {
+    "widthMm": 180,
+    "paper-clean": {
+      "minTextPt": 13.43,
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 1,
+      "issues": [
+        {
+          "severity": "warning",
+          "ruleId": "inline-data-large",
+          "path": "$.data.values",
+          "message": "Inline data has 800 rows.",
+          "suggestion": "Use external data or pre-aggregate before rendering."
+        }
+      ],
+      "layout": {
+        "canvasMm": { "width": 180, "height": 133.58 },
+        "plotsMm": [
+          { "x": 2.37, "y": 26.53, "width": 82.89, "height": 82.89 },
+          { "x": 94.74, "y": 26.53, "width": 82.89, "height": 82.89 }
+        ],
+        "legendsMm": [
+          {
+            "x": 2.37,
+            "y": 117.95,
+            "width": 146.84,
+            "height": 13.26,
+            "label": "Symbol legend titled 'Class' for fill color with 10 values: 0, 1, 2, 3, 4, ending with 9",
+            "nearestPlot": { "plot": 1, "gapMm": 8.53 }
+          }
+        ],
+        "plotGaps": [{ "from": 1, "to": 2, "axis": "horizontal", "gapMm": 9.47 }],
+        "plotInsetsMm": { "top": 26.53, "right": 2.37, "bottom": 24.16, "left": 2.37 }
+      }
+    },
+    "paper-compact": {
+      "minTextPt": 14.02,
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 1,
+      "issues": [
+        {
+          "severity": "warning",
+          "ruleId": "inline-data-large",
+          "path": "$.data.values",
+          "message": "Inline data has 800 rows.",
+          "suggestion": "Use external data or pre-aggregate before rendering."
+        }
+      ],
+      "layout": {
+        "canvasMm": { "width": 180, "height": 132.53 },
+        "plotsMm": [
+          { "x": 0.99, "y": 27.2, "width": 86.54, "height": 86.54 },
+          { "x": 92.47, "y": 27.2, "width": 86.54, "height": 86.54 }
+        ],
+        "legendsMm": [
+          {
+            "x": 0.99,
+            "y": 117.69,
+            "width": 153.3,
+            "height": 13.85,
+            "label": "Symbol legend titled 'Class' for fill color with 10 values: 0, 1, 2, 3, 4, ending with 9",
+            "nearestPlot": { "plot": 1, "gapMm": 3.96 }
+          }
+        ],
+        "plotGaps": [{ "from": 1, "to": 2, "axis": "horizontal", "gapMm": 4.95 }],
+        "plotInsetsMm": { "top": 27.2, "right": 0.99, "bottom": 18.79, "left": 0.99 }
+      }
+    }
+  }
+}
