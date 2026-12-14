@@ -26,19 +26,18 @@ concatenated views):
 
 ```bash
 jiku render examples/multipanel-paper-figure/chart.vl.json \
-  --theme paper-clean \
+  --theme paper-compact \
   --format svg \
   --out examples/multipanel-paper-figure/output.svg
 ```
-
-Or from the repo root: `bun run render:multipanel`.
 
 The `Model` and `Family` legends have independent color scales and sit beneath
 their respective panels. The gallery is tuned for a 180 mm double-column width:
 
 ```bash
-jiku lint examples/multipanel-paper-figure/chart.vl.json --rendered --theme paper-clean --width-mm 180
-jiku render examples/multipanel-paper-figure/chart.vl.json --theme paper-clean --scale 2 \
+jiku lint examples/multipanel-paper-figure/chart.vl.json \
+  --rendered --layout --theme paper-compact --placement paper-double --strict
+jiku render examples/multipanel-paper-figure/chart.vl.json --theme paper-compact --scale 2 \
   --out docs/assets/gallery/examples/multipanel-paper-figure.png
 ```
 
@@ -58,7 +57,7 @@ jiku template multipanel \
   --spec-out examples/multipanel-paper-figure/chart-composed.vl.json
 ```
 
-Regenerate from the repo root with `bun run template:multipanel`. Add
+Regenerate from the repo root with `bun run examples:regenerate multipanel-paper-figure`. Add
 `--theme <name> --out <path>.svg` to also render and write a `.meta.json`
 sidecar. `--panel` values use `<spec-path>:<label>[:<title>]>`; the template
 takes no `<data>` argument.

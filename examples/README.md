@@ -1,73 +1,61 @@
 # Jiku examples
 
-Small datasets and reference Vega-Lite specs for trying the CLI. Each folder has a README with exact commands.
+Run these commands from the repository root with the [current checkout's Jiku](../README.md#get-started)
+on `PATH`. The publication gallery has an explicit intended width for each figure.
 
-| Folder | Demonstrates |
-|--------|----------------|
-| [basic-line/](basic-line/) | Hand-written spec; `render` and `lint` |
-| [training-curve/](training-curve/) | `infer` line chart; `--aggregate mean`; `--error-band` shaded band |
-| [confusion-matrix/](confusion-matrix/) | `infer` heatmap; sum aggregation from trial rows |
-| [faceted-training/](faceted-training/) | `infer` with `--facet` small multiples |
-| [boxplot/](boxplot/) | `infer` boxplot from raw sample rows; optional `--color` grouping |
-| [embedding-scatter/](embedding-scatter/) | `infer` scatter; 2D embedding with `--color` |
-| [multipanel-paper-figure/](multipanel-paper-figure/) | Hand-written `hconcat` spec with `(a)`/`(b)`/`(c)` panel labels; `template multipanel` composition |
-| [ablation-bar/](ablation-bar/) | `infer` bar; ablation and grouped benchmark comparison |
-| [benchmark-heatmap/](benchmark-heatmap/) | `infer` heatmap; hand-written labeled variant (rect + text) |
-| [run-distribution/](run-distribution/) | `infer` boxplot over seeds; hand-written boxplot + raw points overlay; `template` violin and ECDF |
-| [pareto-frontier/](pareto-frontier/) | `template` Pareto frontier scatter with log-x and frontier overlay |
-| [scaling-law/](scaling-law/) | `template` scaling law with log-x and optional regression fit |
-| [calibration-curve/](calibration-curve/) | `template` reliability diagram with ECE annotation |
-| [theme-samples/](theme-samples/) | Same spec rendered with every built-in theme |
+## Publication gallery
 
-## Gallery
+| Figure | Source | Placement | Preview |
+| --- | --- | --- | --- |
+| Training curve | [Figure YAML and data](training-curve/) | 85 mm · `paper-compact` | ![Training F1 by epoch and model](../docs/assets/gallery/examples/training-curve.png) |
+| Training curve with uncertainty | [Layered Vega-Lite and data](training-curve/#publication-uncertainty-band) | 85 mm · `paper-compact` | ![Training F1 with one standard error](../docs/assets/gallery/examples/training-curve-error-band.png) |
+| Ablation | [Horizontal point estimates and standard errors](ablation-bar/#publication-gallery) | 85 mm · `paper-clean` | ![Ablation with error bars and value labels](../docs/assets/gallery/examples/ablation-bar.png) |
+| Pareto frontier | [Labeled scatter and non-dominated frontier](pareto-frontier/) | 85 mm · `paper-clean` | ![Score versus latency](../docs/assets/gallery/examples/pareto-frontier.png) |
+| Multipanel figure | [Three-panel composition](multipanel-paper-figure/) | 180 mm · `paper-compact` | ![Aligned training, ablation and trade-off panels](../docs/assets/gallery/examples/multipanel-paper-figure.png) |
 
-Committed PNG previews (`paper-clean` unless noted). Theme comparison: [root README](../README.md#figure-previews).
+The gallery uses synthetic example data. For figures based on published tables
+or layouts, see the [paper-figure benchmark](../research/paper-figure-benchmark/README.md)
+and its [held-out examples](../research/paper-figure-benchmark/holdout/README.md).
 
-| Example | Preview |
-|---------|---------|
-| [basic-line/](basic-line/) | ![basic-line](../docs/assets/gallery/examples/basic-line.png) |
-| [training-curve/](training-curve/) | ![training-curve](../docs/assets/gallery/examples/training-curve.png) |
-| [training-curve/](training-curve/) error band | ![training-curve-error-band](../docs/assets/gallery/examples/training-curve-error-band.png) |
-| [confusion-matrix/](confusion-matrix/) | ![confusion-matrix](../docs/assets/gallery/examples/confusion-matrix.png) |
-| [faceted-training/](faceted-training/) | ![faceted-training](../docs/assets/gallery/examples/faceted-training.png) |
-| [boxplot/](boxplot/) | ![boxplot](../docs/assets/gallery/examples/boxplot.png) |
-| [embedding-scatter/](embedding-scatter/) | ![embedding-scatter](../docs/assets/gallery/examples/embedding-scatter.png) |
-| [ablation-bar/](ablation-bar/) | ![ablation-bar](../docs/assets/gallery/examples/ablation-bar.png) |
-| [benchmark-heatmap/](benchmark-heatmap/) | ![benchmark-heatmap](../docs/assets/gallery/examples/benchmark-heatmap.png) |
-| [run-distribution/](run-distribution/) | ![run-distribution](../docs/assets/gallery/examples/run-distribution.png) |
-| [run-distribution/](run-distribution/) violin | ![run-distribution-violin](../docs/assets/gallery/examples/run-distribution-violin.png) |
-| [run-distribution/](run-distribution/) ECDF | ![run-distribution-ecdf](../docs/assets/gallery/examples/run-distribution-ecdf.png) |
-| [pareto-frontier/](pareto-frontier/) | ![pareto-frontier](../docs/assets/gallery/examples/pareto-frontier.png) |
-| [scaling-law/](scaling-law/) | ![scaling-law](../docs/assets/gallery/examples/scaling-law.png) |
-| [calibration-curve/](calibration-curve/) | ![calibration-curve](../docs/assets/gallery/examples/calibration-curve.png) |
-| [custom-theme/](custom-theme/) | ![custom-theme](../docs/assets/gallery/examples/custom-theme.png) |
-| [multipanel-paper-figure/](multipanel-paper-figure/) | ![multipanel-paper-figure](../docs/assets/gallery/examples/multipanel-paper-figure.png) |
-
-Regenerate: `bun run render:gallery`
-
-## Quick start
+### Render the training curve
 
 ```bash
-# Render the hand-written line chart
-bun run render:example
-
-# Compare all built-in themes (writes SVGs under theme-samples/)
-bun run render:theme-samples
-
-# Generate and render a training curve from CSV
-bun run infer:training-curve
-bun run render:training-curve
+jiku lint examples/training-curve/figure.jiku.yaml --layout --strict
+jiku render examples/training-curve/figure.jiku.yaml --out examples/training-curve/output.svg
 ```
 
-## Regenerate reference specs
-
-From the repo root:
+### Inspect a composed figure
 
 ```bash
-bun run infer:examples
-bun run template:examples
+jiku lint examples/multipanel-paper-figure/chart.vl.json \
+  --rendered --layout --placement paper-double --theme paper-compact --strict
+jiku render examples/multipanel-paper-figure/chart.vl.json \
+  --theme paper-compact --out examples/multipanel-paper-figure/output.svg
 ```
 
-This overwrites committed `chart*.vl.json` files under `examples/`. See each folder README for individual commands.
+Regenerate the gallery and built-in theme previews with `bun run render:gallery`.
 
-SVG outputs (`output.svg`, `theme-samples/*.{svg,meta.json}`) are not committed. Add them locally with the `render:*` scripts or the render commands in each README.
+## CLI reference examples
+
+These small examples isolate particular flags and recipes:
+
+| Task | References |
+| --- | --- |
+| Start from an existing spec | [Basic line](basic-line/) · [Custom theme](custom-theme/) |
+| Generate charts from tabular data | [Confusion matrix](confusion-matrix/) · [Faceting](faceted-training/) · [Scatter](embedding-scatter/) · [Boxplot](boxplot/) |
+| Compare experiments | [Benchmark heatmap](benchmark-heatmap/) · [Run distributions](run-distribution/) |
+| Use a chart recipe | [Calibration](calibration-curve/) · [Scaling law](scaling-law/) · [Pareto frontier](pareto-frontier/) |
+| Compare styles | [Theme samples](theme-samples/) |
+
+Regenerate all generated reference specs with `bun run examples:regenerate`, or
+pass one or more example folder names to regenerate a subset:
+
+```bash
+bun run examples:regenerate run-distribution
+bun run examples:regenerate --check
+```
+
+`--check` compares the generated specs against the checked-in references without
+overwriting them. CI runs this check as well as linting the publication gallery
+at its target placement. Individual example READMEs show the corresponding Jiku
+commands.

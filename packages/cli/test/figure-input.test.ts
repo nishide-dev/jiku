@@ -38,8 +38,8 @@ test("one YAML figure supplies the data, theme and placement to lint and render"
     expect(result.exitCode).toBe(0);
     expect(await Bun.file(out).text()).toContain("Training F1");
     expect(await Bun.file(join(temp, "training.meta.json")).json()).toMatchObject({
-      theme: "paper-clean",
-      placement: { name: "paper-double", widthMm: 180, minFontPt: 8 },
+      theme: "paper-compact",
+      placement: { name: "paper-single", widthMm: 85, minFontPt: 8 },
     });
   } finally {
     await rm(temp, { recursive: true, force: true });

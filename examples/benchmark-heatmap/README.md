@@ -51,7 +51,7 @@ jiku template benchmark-heatmap examples/benchmark-heatmap/data.csv \
   --spec-out examples/benchmark-heatmap/chart-template.vl.json
 ```
 
-`chart-template.vl.json` is regenerated with `bun run template:benchmark-heatmap` from the repo root. Passing `--theme paper-clean --out examples/benchmark-heatmap/output.svg` directly to the `template` command renders in one step and also writes `output.meta.json` with `command: "template"` provenance.
+Passing `--theme paper-clean --out examples/benchmark-heatmap/output.svg` directly to the `template` command renders in one step and also writes `output.meta.json` with `command: "template"` provenance.
 
 ## Render / lint
 
@@ -64,4 +64,4 @@ jiku render examples/benchmark-heatmap/chart.vl.json \
 jiku lint examples/benchmark-heatmap/chart.vl.json --profile paper
 ```
 
-`chart.vl.json` is regenerated with `bun run infer:benchmark-heatmap` from the repo root. `chart-labeled.vl.json` is hand-written and NOT overwritten by `bun run infer:examples`. `output*.svg` files are local only.
+Use `bun run examples:regenerate benchmark-heatmap` from the repo root to rebuild `chart.vl.json` and `chart-template.vl.json`. `chart-labeled.vl.json` is the hand-written example. `output*.svg` files are local only.

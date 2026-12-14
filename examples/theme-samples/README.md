@@ -28,7 +28,7 @@ Replace `--theme` and `--out` with any row from the table.
 | `shadcn-light` | Light web / dashboard |
 | `shadcn-dark` | Dark web / demo |
 | `nature-soft` | Biomedical / Nature-style journal |
-| `monochrome-print` | Grayscale print (pair with `--lint-profile print`) |
+| `monochrome-print` | Grayscale print (pair with `jiku lint --profile print`) |
 | `poster-dark` | Dark poster or slide |
 
 ## Render all themes

@@ -8,7 +8,7 @@ Inspect a theme’s palette at runtime:
 jiku themes show paper-clean
 ```
 
-Visual comparison: see the [theme grid in the root README](../README.md#figure-previews) or PNG files under [`docs/assets/gallery/themes/`](./assets/gallery/themes/).
+Visual comparison: see the PNG files under [`docs/assets/gallery/themes/`](./assets/gallery/themes/) and the [theme samples](../examples/theme-samples/README.md).
 
 ## Palettes
 

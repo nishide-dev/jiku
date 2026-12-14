@@ -46,4 +46,4 @@ jiku infer your-embeddings.csv \
 
 Very large point counts (10k+) may need downsampling before render.
 
-Committed `chart.vl.json` is regenerated with `bun run infer:embedding-scatter` from the repo root. `output.svg` is local only.
+Regenerate the reference spec with `bun run examples:regenerate embedding-scatter` from the repo root. `output.svg` is local only.

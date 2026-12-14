@@ -64,4 +64,4 @@ jiku render examples/ablation-bar/gallery.vl.json --theme paper-clean --scale 2 
   --out docs/assets/gallery/examples/ablation-bar.png
 ```
 
-Regenerate the infer examples with `bun run infer:ablation-bar` and `bun run infer:ablation-bar-grouped` from the repo root. `output.svg` is local only.
+Regenerate the infer examples with `bun run examples:regenerate ablation-bar` from the repo root. `output.svg` is local only.

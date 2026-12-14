@@ -171,7 +171,7 @@ jiku template multipanel \
   --spec-out figures/composite.vl.json
 ```
 
-Regenerate committed template examples from the repo root: `bun run template:examples`. For ML-specific lint rules (panel labels, series count, log-scale hints), add `--domain ml` to standalone `lint`.
+Regenerate committed reference examples from the repo root: `bun run examples:regenerate`. For ML-specific lint rules (panel labels, series count, log-scale hints), add `--domain ml` to standalone `lint`.
 
 ## Secondary workflow (render)
 
