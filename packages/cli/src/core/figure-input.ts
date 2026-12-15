@@ -79,6 +79,7 @@ async function loadYamlFigure(path: string): Promise<FigureInput> {
     if (field) generated[name] = { ...generated[name], title: field.title ?? field.field };
   }
   if (figure.points === true) spec.mark = { type: "line", point: true };
+  if (color?.legend && generated.color) generated.color.legend = color.legend;
   return { spec, themeName: extname(theme) === ".json" ? resolve(dir, theme) : theme, placement };
 }
 
@@ -114,8 +115,11 @@ function channel(
   field: string;
   type?: VegaLiteFieldType;
   title?: string;
+  legend?: JsonObject;
 } {
-  const entry = object(value, path, ["field", "type", "title"]);
+  const keys =
+    path === "encoding.color" ? ["field", "type", "title", "legend"] : ["field", "type", "title"];
+  const entry = object(value, path, keys);
   const field = text(entry.field, `${path}.field`);
   const type = entry.type;
   if (
@@ -131,5 +135,25 @@ function channel(
     field,
     ...(type !== undefined ? { type } : {}),
     ...(entry.title !== undefined ? { title: text(entry.title, `${path}.title`) } : {}),
+    ...(entry.legend !== undefined ? { legend: colorLegend(entry.legend) } : {}),
   };
+}
+
+function colorLegend(value: unknown): JsonObject {
+  const legend = object(value, "encoding.color.legend", ["orient"]);
+  const orient = text(legend.orient, "encoding.color.legend.orient");
+  const positions = [
+    "left",
+    "right",
+    "top",
+    "bottom",
+    "top-left",
+    "top-right",
+    "bottom-left",
+    "bottom-right",
+  ];
+  if (!positions.includes(orient)) {
+    throw new JikuError(`encoding.color.legend.orient must be one of: ${positions.join(", ")}.`);
+  }
+  return { orient };
 }

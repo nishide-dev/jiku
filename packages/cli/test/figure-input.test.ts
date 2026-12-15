@@ -12,7 +12,10 @@ test("one YAML figure supplies the data, theme and placement to lint and render"
   expect(input.spec).toMatchObject({
     data: { url: "data.csv" },
     mark: { type: "line", point: true },
-    encoding: { y: { field: "f1", title: "F1" } },
+    encoding: {
+      y: { field: "f1", title: "F1" },
+      color: { legend: { orient: "bottom-right" } },
+    },
   });
   expect((await lintSpec({ inputPath: figure })).issues).toEqual([]);
   const narrower = await lintSpec({ inputPath: figure, rendered: { widthMm: 40 } });
