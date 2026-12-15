@@ -1,7 +1,8 @@
 # Training curve
 
 The gallery starts from `figure.jiku.yaml`, which defines the columns, theme,
-and 85 mm placement. Commands below run from the repository root.
+and 85 mm placement. The color legend sits inside the lower-right corner, clear
+of the data. Commands below run from the repository root.
 
 ```bash
 jiku lint examples/training-curve/figure.jiku.yaml --layout --strict

@@ -3,7 +3,15 @@
   "resolve": { "scale": { "color": "independent" } },
   "config": {
     "axis": { "labelFontSize": 15, "titleFontSize": 15 },
-    "legend": { "labelFontSize": 15, "titleFontSize": 15, "orient": "bottom" },
+    "legend": {
+      "labelFontSize": 15,
+      "titleFontSize": 15,
+      "orient": "bottom",
+      "direction": "horizontal",
+      "titleOrient": "left",
+      "titlePadding": 8,
+      "columnPadding": 8
+    },
     "title": { "fontSize": 16, "frame": "group", "offset": 16 }
   },
   "hconcat": [

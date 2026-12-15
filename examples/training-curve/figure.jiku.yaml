@@ -3,11 +3,15 @@ data: data.csv
 chart: line
 title: Training F1
 points: true
-width: 185
+width: 240
 height: 120
 theme: paper-compact
 placement: paper-single
 encoding:
   x: { field: epoch, type: quantitative, title: Epoch }
   y: { field: f1, type: quantitative, title: F1 }
-  color: { field: model, type: nominal, title: Model }
+  color:
+    field: model
+    type: nominal
+    title: Model
+    legend: { orient: bottom-right }

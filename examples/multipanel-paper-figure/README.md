@@ -32,7 +32,8 @@ jiku render examples/multipanel-paper-figure/chart.vl.json \
 ```
 
 The `Model` and `Family` legends have independent color scales and sit beneath
-their respective panels. The gallery is tuned for a 180 mm double-column width:
+their respective panels, with the title beside the entries on one line. The
+gallery is tuned for a 180 mm double-column width:
 
 ```bash
 jiku lint examples/multipanel-paper-figure/chart.vl.json \

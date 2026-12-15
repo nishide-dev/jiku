@@ -40,18 +40,22 @@ version: 1
 data: data.csv
 chart: line
 points: true
-width: 185
+width: 240
 height: 120
 theme: paper-compact
 placement: paper-single
 encoding:
   x: { field: epoch, title: Epoch }
   y: { field: f1, title: F1 }
-  color: { field: model, title: Model }
+  color:
+    field: model
+    title: Model
+    legend: { orient: bottom-right }
 ```
 
 YAML v1 supports single-panel line, scatter, and bar charts. Relative data and
-custom JSON theme paths are resolved from the figure file. See the
+custom JSON theme paths are resolved from the figure file. Use
+`encoding.color.legend.orient` to place the color key inside or outside the plot. See the
 [examples](examples/README.md) for layered plots and figure composition.
 
 ### 2. Check at the final size

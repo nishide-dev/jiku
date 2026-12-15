@@ -10,7 +10,12 @@
   "encoding": {
     "x": { "field": "epoch", "type": "quantitative", "title": "Epoch", "axis": { "values": [1, 2, 3] } },
     "y": { "field": "f1", "type": "quantitative", "title": "F1", "scale": { "zero": false } },
-    "color": { "field": "model", "type": "nominal", "title": "Model", "legend": { "orient": "bottom" } }
+    "color": {
+      "field": "model",
+      "type": "nominal",
+      "title": "Model",
+      "legend": { "orient": "bottom", "titleOrient": "left", "titlePadding": 8, "symbolOpacity": 1 }
+    }
   },
   "layer": [
     {
