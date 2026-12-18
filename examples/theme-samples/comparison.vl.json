@@ -1,0 +1,65 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "description": "Synthetic validation curves for comparing built-in Jiku themes.",
+  "title": { "text": "Validation F1", "anchor": "start" },
+  "width": 240,
+  "height": 132,
+  "data": {
+    "values": [
+      { "epoch": 1, "method": "Base", "f1": 0.52 },
+      { "epoch": 2, "method": "Base", "f1": 0.57 },
+      { "epoch": 3, "method": "Base", "f1": 0.61 },
+      { "epoch": 4, "method": "Base", "f1": 0.63 },
+      { "epoch": 5, "method": "Base", "f1": 0.65 },
+      { "epoch": 6, "method": "Base", "f1": 0.67 },
+      { "epoch": 1, "method": "Warmup", "f1": 0.59 },
+      { "epoch": 2, "method": "Warmup", "f1": 0.65 },
+      { "epoch": 3, "method": "Warmup", "f1": 0.68 },
+      { "epoch": 4, "method": "Warmup", "f1": 0.71 },
+      { "epoch": 5, "method": "Warmup", "f1": 0.72 },
+      { "epoch": 6, "method": "Warmup", "f1": 0.73 },
+      { "epoch": 1, "method": "Augment", "f1": 0.55 },
+      { "epoch": 2, "method": "Augment", "f1": 0.61 },
+      { "epoch": 3, "method": "Augment", "f1": 0.65 },
+      { "epoch": 4, "method": "Augment", "f1": 0.7 },
+      { "epoch": 5, "method": "Augment", "f1": 0.74 },
+      { "epoch": 6, "method": "Augment", "f1": 0.77 },
+      { "epoch": 1, "method": "Both", "f1": 0.62 },
+      { "epoch": 2, "method": "Both", "f1": 0.68 },
+      { "epoch": 3, "method": "Both", "f1": 0.73 },
+      { "epoch": 4, "method": "Both", "f1": 0.77 },
+      { "epoch": 5, "method": "Both", "f1": 0.8 },
+      { "epoch": 6, "method": "Both", "f1": 0.82 }
+    ]
+  },
+  "mark": { "type": "line" },
+  "encoding": {
+    "x": {
+      "field": "epoch",
+      "type": "quantitative",
+      "title": "Epoch",
+      "scale": { "domain": [0.8, 6.2], "nice": false, "zero": false },
+      "axis": { "values": [1, 2, 3, 4, 5, 6], "format": "d", "grid": false }
+    },
+    "y": {
+      "field": "f1",
+      "type": "quantitative",
+      "title": "F1 score",
+      "scale": { "domain": [0.48, 0.85], "zero": false, "nice": false },
+      "axis": { "values": [0.5, 0.6, 0.7, 0.8], "format": ".2f" }
+    },
+    "color": {
+      "field": "method",
+      "type": "nominal",
+      "sort": ["Base", "Warmup", "Augment", "Both"],
+      "legend": { "title": null, "orient": "bottom", "direction": "horizontal", "columns": 4, "symbolType": "stroke", "offset": 8 }
+    },
+    "strokeDash": {
+      "field": "method",
+      "type": "nominal",
+      "sort": ["Base", "Warmup", "Augment", "Both"],
+      "scale": { "range": [[1, 0], [5, 2], [2, 2], [7, 2, 2, 2]] },
+      "legend": { "title": null, "orient": "bottom", "direction": "horizontal", "columns": 4, "symbolType": "stroke", "offset": 8 }
+    }
+  }
+}

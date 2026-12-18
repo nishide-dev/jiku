@@ -68,11 +68,30 @@ Visual comparison: see the PNG files under [`docs/assets/gallery/themes/`](./ass
 - **Source:** [Catppuccin palette](https://catppuccin.com/palette/) (MIT)
 - **Use:** Dark web UI, posters, demos.
 
+### `sumi-llama` (curated-design)
+
+Six line colors from the [Sumi Diagram `llama` theme](https://github.com/nishide-dev/sumi-diagram/blob/cb87211ff74d9e1e4b4b78380085821d79a97766/src/core/theme/builtin.ts#L1028-L1080):
+
+| # | Hex | Sumi ink tone |
+|---|-----|---------------|
+| 1 | `#3273DB` | Blue |
+| 2 | `#465A69` | Gray (slate) |
+| 3 | `#2E7D4F` | Green |
+| 4 | `#B45309` | Orange |
+| 5 | `#6D4FC2` | Purple |
+| 6 | `#C8372D` | Red |
+
+The Jiku theme also uses Sumi's blue accent `#3880F3` for unencoded marks and
+its slate text and pale neutral colors for chart guides. See the
+[Llama preview](assets/gallery/themes/llama.png).
+
 ## Theme mapping
 
 | Theme | Palette |
 |-------|---------|
 | `paper-clean` | `carbon-categorical` |
+| `paper-compact` | `carbon-categorical` |
+| `llama` | `sumi-llama` |
 | `acl-clean` | `carbon-categorical` |
 | `neurips-clean` | `ft-line-web` |
 | `nature-soft` | `ft-line-web` |

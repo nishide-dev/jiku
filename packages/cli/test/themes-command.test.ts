@@ -34,6 +34,7 @@ describe("themes command", () => {
       "nature-soft",
       "monochrome-print",
       "poster-dark",
+      "llama",
     ]);
   });
 
