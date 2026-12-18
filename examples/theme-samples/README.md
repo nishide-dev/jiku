@@ -2,14 +2,20 @@
 
 Committed theme PNGs for README live under [`docs/assets/gallery/themes/`](../../docs/assets/gallery/themes/). This folder is for **local SVG** comparison via `bun run render:theme-samples` (gitignored).
 
-Render the same hand-written spec with **every built-in theme** to compare styling. Uses [basic-line/chart.vl.json](../basic-line/chart.vl.json) (line + color encoding).
+All previews render the same [synthetic validation curves](comparison.vl.json), so
+colors, typography, and grid styling can be compared directly. The four series
+also use different line styles so they can be distinguished in grayscale.
+
+| Llama | shadcn Dark |
+| --- | --- |
+| ![Llama theme on four validation curves](../../docs/assets/gallery/themes/llama.png) | ![shadcn Dark theme on four validation curves](../../docs/assets/gallery/themes/shadcn-dark.png) |
 
 SVG outputs in this folder are **not committed** (nor sibling `*.meta.json` sidecars). Generate them locally with the commands below or `bun run render:theme-samples` from the repo root.
 
 ## Render one theme
 
 ```bash
-jiku render examples/basic-line/chart.vl.json \
+jiku render examples/theme-samples/comparison.vl.json \
   --theme paper-clean \
   --format svg \
   --out examples/theme-samples/paper-clean.svg
@@ -23,6 +29,7 @@ Replace `--theme` and `--out` with any row from the table.
 |-----------|-------------|
 | `paper-clean` | General academic paper (default) |
 | `paper-compact` | Paper Clean typography and palette with tighter spacing |
+| `llama` | [Blue and slate from Sumi Diagram's Llama theme](../../docs/assets/gallery/themes/llama.png) |
 | `acl-clean` | ACL / EMNLP narrow two-column layout |
 | `neurips-clean` | NeurIPS / ICML single-column ML paper |
 | `shadcn-light` | Light web / dashboard |
@@ -46,7 +53,7 @@ Writes `examples/theme-samples/<theme-name>.svg` and sibling `<theme-name>.meta.
 For B&W output, lint with the print profile first:
 
 ```bash
-jiku lint examples/basic-line/chart.vl.json --profile print
+jiku lint examples/theme-samples/comparison.vl.json --profile print
 ```
 
 See [Theme catalog](../../skills/jiku/references/theme-catalog.md) for selection guidance.

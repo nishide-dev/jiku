@@ -1,3 +1,5 @@
+export const themeComparisonSpec = "examples/theme-samples/comparison.vl.json";
+
 export const publicationFigures = [
   { name: "training-curve", spec: "examples/training-curve/figure.jiku.yaml" },
   {

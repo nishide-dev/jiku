@@ -2,12 +2,13 @@ import { describe, expect, test } from "bun:test";
 import { getPalette, listPalettes } from "../src/palettes/registry";
 
 describe("palette registry", () => {
-  test("lists four palettes in stable order", () => {
+  test("lists palettes in stable order", () => {
     expect(listPalettes().map((palette) => palette.id)).toEqual([
       "carbon-categorical",
       "ft-line-web",
       "catppuccin-latte",
       "catppuccin-mocha",
+      "sumi-llama",
     ]);
   });
 

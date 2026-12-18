@@ -38,6 +38,7 @@ export const posterDark: JikuTheme = {
       titleFontSize: 15,
       symbolSize: 90,
     },
+    title: { color: "#ffffff", subtitleColor: "#f0f0f0" },
     line: {
       strokeWidth: 3.5,
     },

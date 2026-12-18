@@ -1,8 +1,8 @@
 #!/usr/bin/env bun
 
 import { listThemes } from "../packages/themes/src/index.ts";
+import { themeComparisonSpec } from "./gallery-cases";
 
-const spec = "examples/basic-line/chart.vl.json";
 const outDir = "examples/theme-samples";
 
 for (const theme of listThemes()) {
@@ -15,7 +15,7 @@ for (const theme of listThemes()) {
       "run",
       "packages/cli/src/index.ts",
       "render",
-      spec,
+      themeComparisonSpec,
       "--theme",
       theme.name,
       "--format",

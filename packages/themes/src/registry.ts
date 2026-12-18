@@ -1,4 +1,5 @@
 import { aclClean } from "./acl-clean";
+import { llama } from "./llama";
 import { monochromePrint } from "./monochrome-print";
 import { natureSoft } from "./nature-soft";
 import { neuripsClean } from "./neurips-clean";
@@ -33,6 +34,7 @@ export const themes = [
   natureSoft,
   monochromePrint,
   posterDark,
+  llama,
 ] as const;
 
 export function listThemes(): JikuTheme[] {

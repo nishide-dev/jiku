@@ -1,7 +1,7 @@
 #!/usr/bin/env bun
 
 import { listThemes } from "../packages/themes/src/index.ts";
-import { publicationFigures } from "./gallery-cases";
+import { publicationFigures, themeComparisonSpec } from "./gallery-cases";
 
 const CLI = ["bun", "run", "packages/cli/src/index.ts"];
 const GALLERY = "docs/assets/gallery";
@@ -35,7 +35,7 @@ for (const figure of publicationFigures) {
 for (const theme of listThemes()) {
   await jiku(
     "render",
-    "examples/basic-line/chart.vl.json",
+    themeComparisonSpec,
     "--theme",
     theme.name,
     "--scale",

@@ -36,6 +36,7 @@ export const shadcnDark: JikuTheme = {
       titleColor: "#f8fafc",
       titleFontSize: 12,
     },
+    title: { color: "#f8fafc", subtitleColor: "#cbd5e1" },
     line: {
       strokeWidth: 2.5,
     },

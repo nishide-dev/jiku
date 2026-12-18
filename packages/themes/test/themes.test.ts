@@ -10,6 +10,7 @@ const THEMES_WITH_PALETTES: Array<{ name: string; paletteId: string }> = [
   { name: "shadcn-light", paletteId: "catppuccin-latte" },
   { name: "shadcn-dark", paletteId: "catppuccin-mocha" },
   { name: "poster-dark", paletteId: "catppuccin-mocha" },
+  { name: "llama", paletteId: "sumi-llama" },
 ];
 
 describe("theme registry", () => {
@@ -24,6 +25,7 @@ describe("theme registry", () => {
       "nature-soft",
       "monochrome-print",
       "poster-dark",
+      "llama",
     ]);
   });
 
